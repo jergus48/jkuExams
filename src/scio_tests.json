@@ -3,7 +3,7 @@
   "id": "scio_t_vseob_2024_verb",
   "section": "medicina",
   "title": "Všeobecné texty SCIO — Test 2024, verbálna časť",
-  "description": "Scio 2024, verbálna časť (otázky 1-9 a 16-33; strany s otázkami 10-15 chýbajú v skene).",
+  "description": "Scio 2024, verbálna časť (otázky 1-33).",
   "questions": [
    {
     "q": "1. ______ mu nič, čo by nemohla vo veľmi rozumnom čase ______.",
@@ -163,6 +163,102 @@
     "multi": true,
     "contextHtml": "<div class=\"scio-instr\"><p>V každej z nasledujúcich úloh vyberte z ponúknutých možností A až D ten výraz, ktorý sa v kontexte uvedenej vety najviac približuje významu podčiarknutého výrazu (synonymum). Z možností E až H potom vyberte ten výraz, ktorý sa v kontexte uvedenej vety najviac približuje opačnému významu podčiarknutého výrazu (antonymum).</p></div>",
     "explanation": "Nepodstatné = bezvýznamné; opakom sú kľúčové úlohy."
+   },
+   {
+    "q": "10. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?",
+    "qHtml": "<p>10. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?</p>",
+    "opts": [
+     "Tiež ste si všimli, že dnes musí byť všetko buď desivá katastrofa, alebo megacool úžasná udalosť?",
+     "Nožnice sa roztvárajú a ubúda aj stredná trieda, ktorá bývala základom štátu.",
+     "Stred sa rozpadá na antagonistické extrémne skupiny.",
+     "Nikto vám už nepovie jasný názor, všetci zahmlievajú a oháňajú sa zlatou strednou cestou."
+    ],
+    "ans": [
+     3
+    ],
+    "multi": false,
+    "contextHtml": "<div class=\"scio-instr\"><p>V každom z nasledujúcich textov je práve jedna časť, ktorá svojím znením do neho nezapadá. Pri každej z úloh zvoľte možnosť, ktorá obsahuje práve tú časť textu, ktorá nie je v súlade s jeho celkovým znením.</p></div><p><strong>Text k úlohe 10</strong></p><p>Tiež ste si všimli, že dnes musí byť všetko buď desivá katastrofa, alebo megacool úžasná udalosť? Ste buď in, alebo out. Ľudia sú rozdelení na nezmerateľné protipóly, všetko sa polarizuje a vzďaľuje od seba. Nožnice sa roztvárajú a ubúda aj stredná trieda, ktorá bývala základom štátu. Stred sa rozpadá na antagonistické extrémne skupiny. Nikto vám už nepovie jasný názor, všetci zahmlievajú a oháňajú sa zlatou strednou cestou. Nevyhranená väčšina ako by už nebola a ľudia sa nechávajú vtiahnuť do vzájomných potýčok.</p>",
+    "explanation": "Text opisuje polarizáciu a rozpad stredu; tvrdenie, že všetci zahmlievajú a oháňajú sa zlatou strednou cestou, je s tým v rozpore."
+   },
+   {
+    "q": "11. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?",
+    "qHtml": "<p>11. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?</p>",
+    "opts": [
+     "To už prebehlo opakovane, vedci však dodnes nenašli nič, čím by sa Einsteinov mozog odlišoval od mozgu obyčajného človeka.",
+     "Patológ, ktorý robil pitvu Einsteina a jeho mozog odobral a uchoval, na ňom pri bežnom obhliadaní nevidel nič nenormálne.",
+     "Práve pre jej kompenzáciu bol Einsteinov temenný lalok o 15 % väčší, ako býva obyčajne.",
+     "Táto oblasť mozgu, ktorá bola u Einsteina zväčšená, je zodpovedná, okrem iného, za matematické myslenie."
+    ],
+    "ans": [
+     0
+    ],
+    "multi": false,
+    "contextHtml": "<div class=\"scio-instr\"><p>V každom z nasledujúcich textov je práve jedna časť, ktorá svojím znením do neho nezapadá. Pri každej z úloh zvoľte možnosť, ktorá obsahuje práve tú časť textu, ktorá nie je v súlade s jeho celkovým znením.</p></div><p><strong>Text k úlohe 11</strong></p><p>Geniálny fyzik a matematik Albert Einstein zomrel 18. apríla 1955 v Princetone vo veku 76 rokov na aneuryzmu brušnej aorty. Kremácia jeho tela prebehla ešte v ten týždeň. Mozog bol však zachovaný na vedecké skúmanie. To už prebehlo opakovane, vedci však dodnes nenašli nič, čím by sa Einsteinov mozog odlišoval od mozgu obyčajného človeka. Patológ, ktorý robil pitvu Einsteina a jeho mozog odobral a uchoval, na ňom pri bežnom obhliadaní nevidel nič nenormálne. Ďalšie odborné analýzy v roku 1999 na McMasterovej univerzite však odhalili, že jedna časť mozgu Einsteinovi chýbala. Práve pre jej kompenzáciu bol Einsteinov temenný lalok o 15 % väčší, ako býva obyčajne. Táto oblasť mozgu, ktorá bola u Einsteina zväčšená, je zodpovedná, okrem iného, za matematické myslenie.</p>",
+    "explanation": "Text neskôr uvádza, že analýzy odhalili chýbajúcu časť mozgu a zväčšený temenný lalok, takže tvrdenie, že vedci nenašli nič odlišné, je v rozpore s celkovým významom."
+   },
+   {
+    "q": "12. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?",
+    "qHtml": "<p>12. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?</p>",
+    "opts": [
+     "Dnešný, zhruba osemmetrový krokodíl je potomkom svojich väčších aj menších predkov.",
+     "Vzhľadom bol veľmi podobný dnešnému krokodílovi, málokedy však dorástol viac než pol metra.",
+     "V Afrike zasa žil pred 110 miliónmi rokov Sarcosuchus, ktorý mohol tiež dorastať až do 17 metrov.",
+     "Bol schopný loviť aj ryby dlhé niekoľko metrov."
+    ],
+    "ans": [
+     1
+    ],
+    "multi": false,
+    "contextHtml": "<div class=\"scio-instr\"><p>V každom z nasledujúcich textov je práve jedna časť, ktorá svojím znením do neho nezapadá. Pri každej z úloh zvoľte možnosť, ktorá obsahuje práve tú časť textu, ktorá nie je v súlade s jeho celkovým znením.</p></div><p><strong>Text k úlohe 12</strong></p><p>Dnešný, zhruba osemmetrový krokodíl je potomkom svojich väčších aj menších predkov. Planétu obývali kedysi ako veľmi veľké druhy krokodílov, tak aj tridsaťcentimetroví trpaslíci. Skutočným obrom bol napríklad Deinosuchus. Vzhľadom bol veľmi podobný dnešnému krokodílovi, málokedy však dorástol viac než pol metra. V Afrike zasa žil pred 110 miliónmi rokov Sarcosuchus, ktorý mohol tiež dorastať až do 17 metrov. Bol schopný loviť aj ryby dlhé niekoľko metrov.</p>",
+    "explanation": "Deinosuchus bol obor, preto tvrdenie, že dorástol najviac pol metra a bol podobný dnešnému krokodílovi, je v rozpore s textom."
+   },
+   {
+    "q": "13. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?",
+    "qHtml": "<p>13. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?</p>",
+    "opts": [
+     "Občania sa tak môžu tešiť na viac spojov takmer na všetkých trasách hromadnej dopravy.",
+     "Mimo špičky sa potom doba čakania predĺži z 5 na 7 minút.",
+     "Prevádzková doba hromadnej dopravy zostáva pri všetkých druhoch zachovaná.",
+     "Predĺženie intervalov oceňujú aj vodiči hromadnej dopravy, ktorí tak budú mať viac času na odpočinok medzi jednotlivými jazdami."
+    ],
+    "ans": [
+     0
+    ],
+    "multi": false,
+    "contextHtml": "<div class=\"scio-instr\"><p>V každom z nasledujúcich textov je práve jedna časť, ktorá svojím znením do neho nezapadá. Pri každej z úloh zvoľte možnosť, ktorá obsahuje práve tú časť textu, ktorá nie je v súlade s jeho celkovým znením.</p></div><p><strong>Text k úlohe 13</strong></p><p>Dopravný podnik mesta nadväzuje na doterajšie kroky na zefektívnenie hromadnej dopravy v meste predĺžením intervalov. Občania sa tak môžu tešiť na viac spojov takmer na všetkých trasách hromadnej dopravy. Na väčšine liniek dôjde k predĺženiu intervalov medzi jednotlivými spojmi z 2 na 4 minúty v špičke. Mimo špičky sa potom doba čakania predĺži z 5 na 7 minút. Prevádzková doba hromadnej dopravy zostáva pri všetkých druhoch zachovaná. Predĺženie intervalov oceňujú aj vodiči hromadnej dopravy, ktorí tak budú mať viac času na odpočinok medzi jednotlivými jazdami.</p>",
+    "explanation": "Predlžovanie intervalov znamená menej spojov, nie viac; veta o viac spojoch je v rozpore s významom textu."
+   },
+   {
+    "q": "14. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?",
+    "qHtml": "<p>14. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?</p>",
+    "opts": [
+     "Nano auto vyrobené na holandskej univerzite je šesťdesiattisíckrát menšie než hrúbka ľudského vlasu.",
+     "Je dobre viditeľné ľudským okom, ale na rozpoznanie detailov je potrebný veľmi kvalitný mikroskop.",
+     "Napríklad každé koleso je totiž tvorené len niekoľkými atómami.",
+     "Autíčko miliardukrát menšie ako škodovka má však problém, nemá spiatočku."
+    ],
+    "ans": [
+     1
+    ],
+    "multi": false,
+    "contextHtml": "<div class=\"scio-instr\"><p>V každom z nasledujúcich textov je práve jedna časť, ktorá svojím znením do neho nezapadá. Pri každej z úloh zvoľte možnosť, ktorá obsahuje práve tú časť textu, ktorá nie je v súlade s jeho celkovým znením.</p></div><p><strong>Text k úlohe 14</strong></p><p>Nano auto vyrobené na holandskej univerzite je šesťdesiattisíckrát menšie než hrúbka ľudského vlasu. Je dobre viditeľné ľudským okom, ale na rozpoznanie detailov je potrebný veľmi kvalitný mikroskop. Napríklad každé koleso je totiž tvorené len niekoľkými atómami. Mikroskopom je vozidielko aj poháňané – získava energiu z elektrónov, ktoré mu mikroskop dodáva. Autíčko miliardukrát menšie ako škodovka má však problém, nemá spiatočku. Celé je tvorené jedinou, umelo vyrobenou molekulou skonštruovanou v laboratóriách z vody a kysličníka uhličitého.</p>",
+    "explanation": "Nano auto je šesťdesiattisíckrát menšie než vlas, takže nemôže byť dobre viditeľné ľudským okom."
+   },
+   {
+    "q": "15. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?",
+    "qHtml": "<p>15. Ktorá z nasledujúcich častí uvedeného textu nie je v súlade s jeho celkovým významom?</p>",
+    "opts": [
+     "História šamotky v Opatoviciach siaha do polovice devätnásteho storočia.",
+     "Vtedy Ignác Meisel získal kutacie právo na žiaruvzdorné ílovce a založil dielňu vyrábajúcu žiaruvzdorné tehly.",
+     "Ten šamotku raz a navždy zavrel a objekt prestaval na mestské kúpele.",
+     "Žiaruvzdorné výrobky, šamotové kamene a malta sa v Opatoviciach produkujú už viac ako 150 rokov."
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "contextHtml": "<div class=\"scio-instr\"><p>V každom z nasledujúcich textov je práve jedna časť, ktorá svojím znením do neho nezapadá. Pri každej z úloh zvoľte možnosť, ktorá obsahuje práve tú časť textu, ktorá nie je v súlade s jeho celkovým znením.</p></div><p><strong>Text k úlohe 15</strong></p><p>História šamotky v Opatoviciach siaha do polovice devätnásteho storočia. Vtedy Ignác Meisel získal kutacie právo na žiaruvzdorné ílovce a založil dielňu vyrábajúcu žiaruvzdorné tehly. Po tridsiatich rokoch úspešného rozvoja predal ťažobné povolenie Eduardovi Gessnerovi. Ten šamotku raz a navždy zavrel a objekt prestaval na mestské kúpele. O sedem rokov neskôr sa už šamotka stala najvýznamnejšou továrňou v regióne. Žiaruvzdorné výrobky, šamotové kamene a malta sa v Opatoviciach produkujú už viac ako 150 rokov.</p>",
+    "explanation": "Tvrdenie, že šamotku raz a navždy zavrel, je v rozpore s tým, že sa o sedem rokov neskôr stala najvýznamnejšou továrňou v regióne."
    },
    {
     "q": "16. Pestovať v deťoch pozitívne hodnoty je pre ich vývoj kľúčové, ale ako rodičia samozrejme musíte najskôr sami vedieť, v čo veríte a v čo neveríte. Po rokoch svojej praxe, počas ktorej som pri terapeutických sedeniach hovorila so stovkami ľudí, ma neprestáva udivovať, koľko ľudí nevie, čo mi odpovedať, keď sa ich pýtam na ich „svetonázor“ alebo ich rebríček hodnôt.\nKtoré z nasledujúcich tvrdení vyplýva z uvedeného textu?",
@@ -3794,8 +3890,300 @@
   "id": "scio_t_bio_2025a",
   "section": "medicina",
   "title": "Biológia SCIO — Test 2025 A",
-  "description": "Scio 2025, biológia (otázky 20-40; strany 1-19 chýbajú v skene).",
+  "description": "Scio 2025, biológia (otázky 1-40).",
   "questions": [
+   {
+    "q": "1. Vyberte z uvedených trojíc prvkov tú, ktorá obsahuje iba prvky vyskytujúce sa v živých organizmoch ako stopové.",
+    "qHtml": "<p>1. Vyberte z uvedených trojíc prvkov tú, ktorá obsahuje iba prvky vyskytujúce sa v živých organizmoch ako stopové.</p>",
+    "opts": [
+     "síra, draslík, vápnik",
+     "sodík, chlór, fosfor",
+     "kobalt, zinok, meď",
+     "dusík, železo, mangán"
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "explanation": "Stopové prvky (mikroelementy) sú napr. Co, Zn, Cu, Mn, I. Síra, draslík, vápnik, sodík, chlór, fosfor a dusík sú makroelementy (a železo je tiež stopový prvok, ale D obsahuje dusík). Trojica kobalt, zinok, meď obsahuje iba stopové prvky."
+   },
+   {
+    "q": "2. Vyberte pravdivé tvrdenie o katabolických reakciách, ktoré prebiehajú v živých organizmoch.",
+    "qHtml": "<p>2. Vyberte pravdivé tvrdenie o katabolických reakciách, ktoré prebiehajú v živých organizmoch.</p>",
+    "opts": [
+     "Sú to také reakcie, pri ktorých dochádza k vzniku zložitejších látok z jednoduchších.",
+     "Pri katabolických reakciách dochádza k uvoľňovaniu energie.",
+     "Pri katabolických reakciách dochádza k premene anorganických látok na organické.",
+     "Zväčša prebiehajú ako redukcia substrátu."
+    ],
+    "ans": [
+     1
+    ],
+    "multi": false,
+    "explanation": "Katabolizmus je rozklad zložitých látok na jednoduchšie, pričom sa uvoľňuje energia (často ako ATP). A opisuje anabolizmus (grader wrote 'anabolizmus' next to A), C asimiláciu; katabolické reakcie sú zväčša oxidácie."
+   },
+   {
+    "q": "3. Inzulín je životne dôležitý hormón, ktorý produkuje pankreas. Ako je možné tento hormón popísať z hľadiska chemického zloženia?",
+    "qHtml": "<p>3. Inzulín je životne dôležitý hormón, ktorý produkuje pankreas. Ako je možné tento hormón popísať z hľadiska chemického zloženia?</p>",
+    "opts": [
+     "oligopeptid",
+     "mastná kyselina",
+     "derivát alkoholu s naviazanou molekulou jódu",
+     "polysacharid s naviazaným iónom železa"
+    ],
+    "ans": [
+     0
+    ],
+    "multi": false,
+    "explanation": "Inzulín je peptidový (bielkovinový) hormón (51 aminokyselín v dvoch reťazcoch), z možností je jediná peptidová A."
+   },
+   {
+    "q": "4. Ktorý z nasledujúcich komponentov nie je súčasťou cytoskeletu eukaryotických buniek?",
+    "qHtml": "<p>4. Ktorý z nasledujúcich komponentov nie je súčasťou cytoskeletu eukaryotických buniek?</p>",
+    "opts": [
+     "mikrotubuly",
+     "mikrofilamenty",
+     "intermediárne filamenty",
+     "Všetky vyššie uvedené komponenty môžu byť súčasťou cytoskeletu eukaryotickej bunky."
+    ],
+    "ans": [
+     3
+    ],
+    "multi": false,
+    "explanation": "Mikrotubuly, mikrofilamenty aj intermediárne filamenty sú súčasťou cytoskeletu, takže žiadny z A-C nie je správnou odpoveďou na 'nie je súčasťou'; zostáva D."
+   },
+   {
+    "q": "5. Ktorá z uvedených buniek má zvyčajne práve jedno jadro?",
+    "qHtml": "<p>5. Ktorá z uvedených buniek má zvyčajne práve jedno jadro?</p>",
+    "opts": [
+     "bunka v hýfe sekundárneho mycélia bazídiovej huby",
+     "bunka kostrového svalstva človeka",
+     "neurón človeka",
+     "črievička"
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "explanation": "Neurón má jedno jadro. Bunka sekundárneho mycélia bazídiovkovitých húb je dikaryotická (dve jadrá), vlákno kostrového svalu je mnohojadrové a črievička má makronukleus aj mikronukleus."
+   },
+   {
+    "q": "6. Vyberte pravdivé tvrdenie o cytoplazmatickej membráne.",
+    "qHtml": "<p>6. Vyberte pravdivé tvrdenie o cytoplazmatickej membráne.</p>",
+    "opts": [
+     "Cytoplazmatická membrána je tvorená vrstvou glykoproteínov.",
+     "Cytoplazmatická membrána je na povrchu polárna a vnútri nepolárna.",
+     "Súčasťou cytoplazmatickej membrány je cholesterol, ktorý je umiestnený iba vo vnútornej vrstve membrány.",
+     "Všetky bunky majú vždy okolo cytoplazmatickej membrány ešte bunkovú stenu."
+    ],
+    "ans": [
+     1
+    ],
+    "multi": false,
+    "explanation": "Membrána je fosfolipidová dvojvrstva: hydrofilné (polárne) hlavičky sú na povrchoch, hydrofóbne (nepolárne) chvosty vo vnútri. Cholesterol je v oboch vrstvách, bunkovú stenu majú len niektoré bunky."
+   },
+   {
+    "q": "7. Ktoré tvrdenie o genetickom kóde a mRNA je pravdivé?",
+    "qHtml": "<p>7. Ktoré tvrdenie o genetickom kóde a mRNA je pravdivé?</p>",
+    "opts": [
+     "Tri nukleotidy v mRNA kódujú jednu aminokyselinu v bielkovine.",
+     "Miesto, kde má byť syntéza bielkoviny ukončená, je označené kodónom AUG.",
+     "Pre správne dekódovanie informácie zapísanej v mRNA nezáleží na tom, ktoré trojice nukleotidov budú čítané spoločne.",
+     "Každej aminokyseline v bielkovine zodpovedá jeden nukleotid v mRNA."
+    ],
+    "ans": [
+     0
+    ],
+    "multi": false,
+    "explanation": "Kodón (tri nukleotidy) kóduje jednu aminokyselinu. AUG je štart kodón (stop: UAA, UAG, UGA), čítací rámec je pre dekódovanie rozhodujúci a jednej aminokyseline zodpovedá triplet."
+   },
+   {
+    "q": "8. Vyberte, ktorá z periód nepatrí do prvohôr.",
+    "qHtml": "<p>8. Vyberte, ktorá z periód nepatrí do prvohôr.</p>",
+    "opts": [
+     "kambrium",
+     "jura",
+     "silur",
+     "perm"
+    ],
+    "ans": [
+     1
+    ],
+    "multi": false,
+    "explanation": "Prvohory: kambrium, ordovik, silur, devón, karbón, perm. Jura patrí do druhohôr."
+   },
+   {
+    "q": "9. Epitely môžeme triediť podľa rôznych kritérií, napr. podľa množstva vrstiev, tvaru buniek či funkcie. Aké vlastnosti uvedených kritérií má epitel steny tenkého čreva človeka?",
+    "qHtml": "<p>9. Epitely môžeme triediť podľa rôznych kritérií, napr. podľa množstva vrstiev, tvaru buniek či funkcie. Aké vlastnosti uvedených kritérií má epitel steny tenkého čreva človeka?</p>",
+    "opts": [
+     "jednovrstvový – dlaždicový – krycí",
+     "jednovrstvový – cylindrický – resorpčný",
+     "viacvrstvový – cylindrický – sekrečný",
+     "jednovrstvový – kubický – riasinkový"
+    ],
+    "ans": [
+     1
+    ],
+    "multi": false,
+    "explanation": "Epitel tenkého čreva je jednovrstvový cylindrický s mikroklkmi a funkciou resorpčnou (vstrebávanie živín)."
+   },
+   {
+    "q": "10. Ktorá skupina organizmov má na povrchu tela tvrdé šupiny kryté tkanivom podobným sklovine zubov?",
+    "qHtml": "<p>10. Ktorá skupina organizmov má na povrchu tela tvrdé šupiny kryté tkanivom podobným sklovine zubov?</p>",
+    "opts": [
+     "drsnokožce (Chondrichthyes)",
+     "ryby (Osteichthyes)",
+     "obojživelníky (Amphibia)",
+     "krokodíly (Crocodilia)"
+    ],
+    "ans": [
+     0
+    ],
+    "multi": false,
+    "explanation": "Placoidné šupiny drsnokožcov (žralokov, rají) sú homologické so zubami a kryje ich vrstva podobná sklovine."
+   },
+   {
+    "q": "11. Ako sa nazývajú zrastené kľúčne kosti vtákov?",
+    "qHtml": "<p>11. Ako sa nazývajú zrastené kľúčne kosti vtákov?</p>",
+    "opts": [
+     "členok (malleolus)",
+     "lopatka (scapula)",
+     "vidlica (furcula)",
+     "lyže (narta)"
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "explanation": "Zrastené kľúčne kosti vtákov tvoria vidlicu (furcula)."
+   },
+   {
+    "q": "12. Ktoré z nasledujúcich tkaniv nepatrí medzi spojivové tkanivo?",
+    "qHtml": "<p>12. Ktoré z nasledujúcich tkaniv nepatrí medzi spojivové tkanivo?</p>",
+    "opts": [
+     "chrupavka",
+     "väzivo",
+     "kosť",
+     "kostrové svalstvo"
+    ],
+    "ans": [
+     3
+    ],
+    "multi": false,
+    "explanation": "Chrupavka, väzivo aj kosť sú spojivové tkanivá, kostrové svalstvo je svalové tkanivo."
+   },
+   {
+    "q": "13. Ktoré z nasledujúcich tvrdení o embryonálnom vývoji živočíchov nie je správne?",
+    "qHtml": "<p>13. Ktoré z nasledujúcich tvrdení o embryonálnom vývoji živočíchov nie je správne?</p>",
+    "opts": [
+     "Blastula je skoré štádium embryonálneho vývoja, ktoré je tvorené dutou guľou buniek.",
+     "Počas embryonálneho vývoja sa zygota delí mitotickým delením, čo vedie k tvorbe moruly.",
+     "Neurulácia je proces, pri ktorom sa vytvára neurálna trubica z mezodermu.",
+     "Embryonálny vývoj zahŕňa mitotické delenie, ako aj diferenciáciu buniek."
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "explanation": "Neurálna trubica vzniká z ektodermu (neuroektodermu), nie z mezodermu, preto je C nesprávne."
+   },
+   {
+    "q": "14. V akom stave sa za fyziologických podmienok nachádza atóm železa v hemoglobíne?",
+    "qHtml": "<p>14. V akom stave sa za fyziologických podmienok nachádza atóm železa v hemoglobíne?</p>",
+    "opts": [
+     "Fe<sup>II</sup>",
+     "Fe<sup>III</sup>",
+     "Fe<sup>0</sup>",
+     "Fe<sup>-III</sup>"
+    ],
+    "ans": [
+     0
+    ],
+    "multi": false,
+    "explanation": "V hemoglobíne je železo ako Fe2+ (FeII), ktoré reverzibilne viaže kyslík; Fe3+ je v methemoglobíne."
+   },
+   {
+    "q": "15. Na obrázku je vidieť schému srdca chordáta (šípky značia tok krvi). Určte správne tvrdenie vzťahujúce sa k nákresu.",
+    "qHtml": "<p>15. Na obrázku je vidieť schému srdca chordáta (šípky značia tok krvi). Určte správne tvrdenie vzťahujúce sa k nákresu.</p>",
+    "opts": [
+     "Ide o nákres srdca ropuchy bradavičnatej (Bufo bufo).",
+     "Na srdce (v smere toku krvi) nadväzujú pľúca.",
+     "Srdce vedie iba odkysličenú krv.",
+     "Srdce vedie iba okysličenú krv."
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "figures": [
+     "/medimg/scio_tests/L_q15_1.jpg"
+    ],
+    "explanation": "Schéma ukazuje jednu predsieň a jednu komoru s výtokovým úsekom, čo zodpovedá srdcu rýb, ktoré vedie iba odkysličenú krv do žiabier. Pľúca nenadväzujú a ropucha má dve predsiene."
+   },
+   {
+    "q": "16. Ktorú z nasledujúcich ľudských chorôb je možné cielene liečiť antibiotikami?",
+    "qHtml": "<p>16. Ktorú z nasledujúcich ľudských chorôb je možné cielene liečiť antibiotikami?</p>",
+    "opts": [
+     "chrípku",
+     "hepatitídu typu A",
+     "kvapavku",
+     "kliešťovú encefalitídu"
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "explanation": "Antibiotiká pôsobia na baktérie; kvapavku spôsobuje Neisseria gonorrhoeae. Ostatné sú vírusové ochorenia."
+   },
+   {
+    "q": "17. Ktoré z nasledujúcich tvrdení o vírusoch je pravdivé?",
+    "qHtml": "<p>17. Ktoré z nasledujúcich tvrdení o vírusoch je pravdivé?</p>",
+    "opts": [
+     "Telo vírusu je tvorené jednou prokaryotickou bunkou.",
+     "Vírusy napádajú výhradne eukaryotické organizmy, baktérie nenapádajú.",
+     "Genetická informácia vírusu môže byť kódovaná aj jednovláknovou DNA alebo dvojvláknovou RNA.",
+     "Vírusy nenesú žiadnu genetickú informáciu uloženú v podobe nukleových kyselín, keďže ich kapsid sa skladá iba z proteínov."
+    ],
+    "ans": [
+     2
+    ],
+    "multi": false,
+    "explanation": "Vírusy majú rôzne genómy, vrátane ssDNA (parvovírusy) a dsRNA (rotavírusy). Vírus nie je bunka, bakteriofágy napádajú baktérie a genóm je vždy nukleová kyselina."
+   },
+   {
+    "q": "18. Vyberte, ktoré ochorenie je spôsobené Plasmodium falciparum (rod Plasmodium) z triedy krvinkoviek (Haematozoea).",
+    "qHtml": "<p>18. Vyberte, ktoré ochorenie je spôsobené Plasmodium falciparum (rod Plasmodium) z triedy krvinkoviek (Haematozoea).</p>",
+    "opts": [
+     "zápal mozgových blán",
+     "malária",
+     "cholera",
+     "detská obrna"
+    ],
+    "ans": [
+     1
+    ],
+    "multi": false,
+    "explanation": "Plasmodium falciparum je pôvodca najzávažnejšej formy malárie."
+   },
+   {
+    "q": "19. Pomocou uvedeného textu a priloženého obrázka vyberte nepravdivé tvrdenie o baktérii Escherichia coli.",
+    "qHtml": "<p>19. Pomocou uvedeného textu a priloženého obrázka vyberte nepravdivé tvrdenie o baktérii Escherichia coli.</p>",
+    "opts": [
+     "Niektoré kmene baktérie E. coli môžu byť patogénne.",
+     "Baktéria E. coli žije bežne v telách vtákov a cicavcov vrátane človeka.",
+     "Niektoré kmene E. coli syntetizujú pre telo esenciálne látky.",
+     "Baktéria E. coli sa pohybuje pomocou panôžok."
+    ],
+    "ans": [
+     3
+    ],
+    "multi": false,
+    "contextHtml": "<p><strong>Text k úlohe 19</strong></p><p>„Baktéria <i>Escherichia coli</i> sa bežne vyskytuje v črevách človeka aj ostatných teplokrvných živočíchov. Väčšina kmeňov <i>E. coli</i> je nepatogénnych, niektoré sa pozitívne podieľajú na tráviacom procese a na tvorbe vitamínov, napr. vitamínu K. Niektoré kmene sa dokonca používajú ako probiotiká, napr. pri tráviacich problémoch alebo ku kolonizácii čreva, ktorá zabraňuje prieniku a rozšíreniu patogénnych mikroorganizmov. Iba malá časť kmeňov <i>E. coli</i> vyvoláva hnačkové ochorenia. Tieto kmene prenikajú do čreva s potravinami alebo vodou (alimentárnou cestou).“ (prebrané a upravené podľa SZPI)</p><p><img src=\"/medimg/scio_tests/L_q19_1.jpg\" alt=\"obrázok\"/></p>",
+    "figures": [
+     "/medimg/scio_tests/L_q19_1.jpg"
+    ],
+    "explanation": "E. coli sa pohybuje pomocou bičíkov (na obrázku dlhé vlákna); panôžky (pseudopódiá) baktérie nemajú, fimbrie slúžia na pripevnenie."
+   },
    {
     "q": "20. Na základe akej vlastnosti baktérií funguje Gramovo farbenie? Vyberte pravdivé tvrdenie.",
     "qHtml": "<p>20. Na základe akej vlastnosti baktérií funguje Gramovo farbenie? Vyberte pravdivé tvrdenie.</p>",
