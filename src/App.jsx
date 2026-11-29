@@ -5,6 +5,7 @@ import "./App.css";
 import groupedQuizzes from "./quizzes_grouped.json";
 import medQuizzes from "./med_quizzes.json";
 import scioQuizzes from "./scio_quizzes.json";
+import scioTests from "./scio_tests.json";
 
 const QUIZ_BANK_OLD = [
   {
@@ -7729,7 +7730,7 @@ const QUIZ_BANK_OLD = [
   }
 ];
 
-const rawQuizBank = [...QUIZ_BANK_OLD, ...groupedQuizzes, ...medQuizzes, ...scioQuizzes];
+const rawQuizBank = [...QUIZ_BANK_OLD, ...groupedQuizzes, ...medQuizzes, ...scioQuizzes, ...scioTests];
 const QUIZ_BANK = Array.from(new Map(rawQuizBank.map(q => [q.id, q])).values());
 
 function getSubject(title) {
