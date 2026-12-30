@@ -1,0 +1,825 @@
+[
+  {
+    "section": "semester3",
+    "id": "s3-algorithms",
+    "title": "Algorithms — Trees, game search and hashing",
+    "description": "Past-paper adaptations · worked answers and PDF references",
+    "questions": [
+      {
+        "q": "Insert 1 into the tree rooted at 9 with left branch 7 → 3. Where does it attach before rotations?",
+        "opts": [
+          "Left of 7",
+          "Right of 3",
+          "Left of 3"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Follow smaller keys at 9, 7 and 3. • algo&ds 2 WS 25_26 EXAM · PDF p. 2"
+      },
+      {
+        "q": "After inserting 1 under 3 on the path 9 → 7 → 3, which repair comes first?",
+        "opts": [
+          "Rotate right at 7",
+          "Rotate left at 3",
+          "Rotate right at 9"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "7 is the lowest unbalanced ancestor. The new subtree has root 3 with children 1 and 7. • algo&ds 2 WS 25_26 EXAM · PDF p. 2"
+      },
+      {
+        "q": "Insert 41 under root 40 with right child 65 and 65’s left child 52. Its parent?",
+        "opts": [
+          "65",
+          "40",
+          "52"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Go right once and left twice. 41 lies between 40 and 52. • Algo2 · PDF p. 1"
+      },
+      {
+        "q": "While deleting 52 and 70 in an AVL tree, when should heights be checked?",
+        "opts": [
+          "Only at the root",
+          "Only after both deletions",
+          "On the path back after each deletion"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "A height decrease can propagate through several ancestors and change the next search path. • 2nd retry exam 14.05.2025 8_30 - 10_00 hrs (Seite 1 von 6) _ JKU Moodle · PDF p. 2"
+      },
+      {
+        "q": "A starts at MAX. If the MIN branches below it have leaves (3,7) and (5,8), what does A receive?",
+        "opts": [
+          "8",
+          "3",
+          "5"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Take the two minima 3 and 5, then their maximum. • 2nd retry exam 14.05.2025 8_30 - 10_00 hrs (Seite 1 von 6) _ JKU Moodle · PDF p. 3"
+      },
+      {
+        "q": "Which keys among 21, 0, 24, 31, 19, 17 hash to slot 3 modulo 7?",
+        "opts": [
+          "24, 31, 19",
+          "21, 0",
+          "24, 31, 17"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Subtract 21, 28 and 14 respectively. All three remainders are 3. • Algo2 · PDF p. 12"
+      },
+      {
+        "q": "Use linear probing in seven slots for 21,0,24,31,19,17 in that order. Where does 17 land?",
+        "opts": [
+          "6",
+          "2",
+          "5"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Earlier keys occupy 0,1,3,4,5. Probe from 3 to the first free slot. • Algo2 · PDF p. 12"
+      }
+    ]
+  },
+  {
+    "section": "semester3",
+    "id": "s3-artificial-intelligence",
+    "title": "Artificial Intelligence — Search and probability",
+    "description": "Past-paper adaptations · worked answers and PDF references",
+    "questions": [
+      {
+        "q": "In the two-room vacuum graph both rooms are dirty in state 1 and the cleaner is left. Shortest action sequence to clean both?",
+        "opts": [
+          "S, L, S",
+          "S, R, S",
+          "R, S, L"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "S cleans the current room. Move right between the two cleaning actions. • AI_Exam_WS24 · PDF p. 1"
+      },
+      {
+        "q": "What is the effect of action L in state 1 at the left wall?",
+        "opts": [
+          "Self-loop",
+          "Moves to the right room",
+          "Cleans the left room"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The diagram returns to the same state. A visited set prevents repeated expansion. • AI_Exam_WS24 · PDF p. 1"
+      },
+      {
+        "q": "D generates F then G. Which is removed first from a LIFO frontier if both are pushed in generation order?",
+        "opts": [
+          "G",
+          "Whichever has lower cost",
+          "F"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The last item pushed is on top. Reverse insertion if alphabetical removal is desired. • AI WS 25_26 EXAM ANSWERED · PDF p. 1"
+      },
+      {
+        "q": "Which condition makes minimum-depth BFS solutions automatically minimum-cost?",
+        "opts": [
+          "Finite branching alone",
+          "Equal positive step costs",
+          "An admissible heuristic"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "With cost c per edge the path cost is depth times c. • AI_Theory_Exam2021W_-_25012022_Mark-up · PDF p. 1"
+      },
+      {
+        "q": "True remaining cost is 7. Which estimate violates admissibility?",
+        "opts": [
+          "0",
+          "8",
+          "7"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "An admissible h never exceeds the true remaining cost. • AI_Theory_Exam2021W_-_25012022_Mark-up · PDF p. 2"
+      },
+      {
+        "q": "In the Wumpus model P(e given wd)=1 and P(e,wd)=0.1. Find P(wd).",
+        "opts": [
+          "0.9",
+          "1",
+          "0.1"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Divide the joint probability by the conditional probability. • AI WS 25_26 EXAM ANSWERED · PDF p. 21"
+      },
+      {
+        "q": "The model has P(e given wd)=1 and P(¬e given ¬wd)=1. Which event has zero probability?",
+        "opts": [
+          "e and ¬wd",
+          "¬e and ¬wd, given P(wd)=0.1",
+          "e and wd"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "An earthquake cannot occur in the surviving branch. • AI WS 25_26 EXAM ANSWERED · PDF p. 21"
+      }
+    ]
+  },
+  {
+    "section": "semester3",
+    "id": "s3-computational-logic",
+    "title": "Computational Logic — Resolution, terms and theories",
+    "description": "Past-paper adaptations · worked answers and PDF references",
+    "questions": [
+      {
+        "q": "Count models of a ∧ b ∧ (c ∨ d) ∧ (¬c ∨ d) over a,b,c,d.",
+        "opts": [
+          "2",
+          "1",
+          "4"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Resolving on c forces d. Both values of c work with a,b,d true. • exam25a · PDF p. 2"
+      },
+      {
+        "q": "Resolve a ∨ b with ¬a ∨ c on a.",
+        "opts": [
+          "a ∨ ¬a",
+          "b ∨ c",
+          "b ∧ c"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Remove the pivot pair and join the remaining literals into one clause. • Computation Logic Sat · PDF p. 1"
+      },
+      {
+        "q": "Negating (p ∧ (¬p ∨ q ∨ s)) ⇒ (¬q ⇒ s) forces which pair from the consequent?",
+        "opts": [
+          "q and ¬s",
+          "¬q and ¬s",
+          "q and s"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "A false implication has true antecedent and false consequent. All three disjuncts then conflict with branch literals. • 2024-01-29-exam-solutions · PDF p. 1"
+      },
+      {
+        "q": "Unify f(g(X,Y),X) and f(Z,h(h(Y))). What is X?",
+        "opts": [
+          "g(X,Y)",
+          "Z",
+          "h(h(Y))"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Match second arguments first. Substitute into the first to get Z = g(h(h(Y)),Y). • exam25a · PDF p. 3"
+      },
+      {
+        "q": "Can f(X,h(h(X))) instantiate to f(g(A,B),h(h(A))) for distinct target variables A,B?",
+        "opts": [
+          "Yes, X = g(A,B)",
+          "Yes, X = A",
+          "No, X must match incompatible terms"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "The two occurrences demand g(A,B) and A simultaneously. • exam25a · PDF p. 3"
+      },
+      {
+        "q": "In ∀X ∃U ∀V, which earlier universal variable can the standard Skolem term for U use?",
+        "opts": [
+          "X and V",
+          "X alone",
+          "V alone"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "V is introduced later. Use a fresh function of X. • exam25a · PDF p. 4"
+      },
+      {
+        "q": "Which instance of universally quantified p(X) ∨ p(Y) immediately simplifies to p(a)?",
+        "opts": [
+          "X = Y = a",
+          "X = b and Y = c",
+          "X = a and Y = b"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Repeated disjuncts collapse. Repeat for b,c to contradict the negative clause. • exam25a · PDF p. 4"
+      },
+      {
+        "q": "Is the set of all valid formulas closed under logical consequence?",
+        "opts": [
+          "Only for propositional formulas",
+          "Yes",
+          "Only in finite domains"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Any model satisfies all valid premises, so it satisfies every consequence. • exam25a · PDF p. 5"
+      }
+    ]
+  },
+  {
+    "section": "semester3",
+    "id": "s3-computer-vision",
+    "title": "Computer Vision — Capture, geometry and motion",
+    "description": "Past-paper adaptations · worked answers and PDF references",
+    "questions": [
+      {
+        "q": "Which distribution models photon shot noise?",
+        "opts": [
+          "Uniform",
+          "Bernoulli",
+          "Poisson"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Independent arrivals over a fixed exposure produce Poisson counts. • CV_ExamWS2324 · PDF p. 1"
+      },
+      {
+        "q": "Which mapping can be affine while failing to preserve lengths?",
+        "opts": [
+          "Translation",
+          "Rigid rotation",
+          "Shear"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Shearing preserves parallelism but can stretch a segment. • CV_ExamWS2324 · PDF p. 1"
+      },
+      {
+        "q": "Three cameras each observe all 20 points. How many scalar image-coordinate equations?",
+        "opts": [
+          "120",
+          "180",
+          "60"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Each observation gives two measured coordinates. Multiply 2 × 3 × 20. • CVexamW2025FirstTry · PDF p. 1"
+      },
+      {
+        "q": "An f/8 lens has aperture diameter 16 mm. Find its focal length.",
+        "opts": [
+          "2 mm",
+          "128 mm",
+          "24 mm"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The f-number equals focal length divided by aperture diameter. • CVexamW2025FirstTry · PDF p. 1"
+      },
+      {
+        "q": "How many epipolar lines in camera B correspond to a generic pixel in camera A?",
+        "opts": [
+          "2",
+          "1",
+          "Infinitely many"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The viewing ray projects to a line in B. Depth selects a point along it. • Computer Vision Online Retry-Exam, 24.02.2026_ Überprüfung des Testversuchs _ JKU Moodle · PDF p. 2"
+      },
+      {
+        "q": "Does orthographic projection make parallel receding rails meet at a finite vanishing point?",
+        "opts": [
+          "No",
+          "Yes, at the principal point",
+          "Only for long rails"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Parallel projection has no depth division. • Computer Vision Online Retry-Exam, 24.02.2026_ Überprüfung des Testversuchs _ JKU Moodle · PDF p. 2"
+      },
+      {
+        "q": "Why can repeated k-means runs differ on fixed data?",
+        "opts": [
+          "The distance formula changes",
+          "Random center initialization",
+          "The mean is random for fixed memberships"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Different initial centers can lead to different local optima. • Computer Vision Online Retry-Exam, 24.02.2026_ Überprüfung des Testversuchs _ JKU Moodle · PDF p. 2"
+      },
+      {
+        "q": "Compute ReLU(−1234).",
+        "opts": [
+          "1234",
+          "−1234",
+          "0"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Take the maximum of zero and the input. • Computer_Vision_Online_Retry-Exam_25.02.2025_Attempt_review · PDF p. 2"
+      },
+      {
+        "q": "How can Lucas–Kanade handle large displacements?",
+        "opts": [
+          "Use a single pixel",
+          "Increase brightness",
+          "Coarse-to-fine image pyramid"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Estimate a smaller motion on a downsampled image, scale it up and refine. • Computer_Vision_Online_Retry-Exam_25.02.2025_Attempt_review · PDF p. 2"
+      }
+    ]
+  },
+  {
+    "section": "semester3",
+    "id": "s3-math-iii",
+    "title": "Math III — Short exam and quizzes 1–3",
+    "description": "Past-paper adaptations · worked answers and PDF references",
+    "questions": [
+      {
+        "q": "Domain of exp(y) log x + x³/3 − x cos y over real inputs?",
+        "opts": [
+          "x ≥ 0, any y",
+          "x > 0, any y",
+          "All real pairs"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Only log x restricts the domain. All terms are smooth there. • Sample Short Exam · PDF p. 3"
+      },
+      {
+        "q": "Hessian of cos(2y) − 2xy − 3x³ at (1,0)?",
+        "opts": [
+          "[−9,−2 / −2,−2]",
+          "[−18,−2 / −2,−4]",
+          "[−18,0 / 0,−4]"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Differentiate twice. The diagonal is −18x and −4 cos(2y). Both mixed entries equal −2. • Math3_Q1_2024 · PDF p. 1"
+      },
+      {
+        "q": "For the 2×2 all-ones matrix, which vector has eigenvalue zero?",
+        "opts": [
+          "(1,−1)",
+          "(1,0)",
+          "(1,1)"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Both output coordinates equal the sum of input coordinates. • Math3_Q1_2024 · PDF p. 1"
+      },
+      {
+        "q": "First-order Taylor polynomial of y + 2 exp(2x) cos y at the origin?",
+        "opts": [
+          "2 + 2x + y",
+          "2 + 4x + y",
+          "4x + y"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Value 2 and gradient (4,1) determine the affine approximation. • Math3_Q1_2024 · PDF p. 1"
+      },
+      {
+        "q": "Make (9/25,12/25,b) orthogonal to (12/25,16/25,−3/5). Find b.",
+        "opts": [
+          "3/5",
+          "4/5",
+          "−4/5"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The dot product is 300/625 − 3b/5. Set it to zero. • Math3_Q2_2024W · PDF p. 1"
+      },
+      {
+        "q": "Which is a basis for polynomials of degree at most three?",
+        "opts": [
+          "1,x,x²,x³,2x",
+          "1,2x,3x²,4x³",
+          "1,x,x²"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Four independent monomials span this space. Five vectors are dependent. • Math3_Q2_2024W · PDF p. 1"
+      },
+      {
+        "q": "Integrate 6ix − x exp(x) from 0 to 1.",
+        "opts": [
+          "−1 + 6i",
+          "−1 + 3i",
+          "1 + 3i"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The real antiderivative is (1−x)exp(x). The imaginary coefficient integrates to 3. • Math3_Q3_2024W · PDF p. 1"
+      },
+      {
+        "q": "Which function has 1 as a period?",
+        "opts": [
+          "sin(πx)",
+          "cos(8πx)",
+          "exp(8πx)"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Adding 1 adds four full cycles to the cosine. • Math3_Q3_2024W · PDF p. 1"
+      },
+      {
+        "q": "Zero-frequency Fourier coefficient of −12x² + 12x − 3 on [0,1)?",
+        "opts": [
+          "1",
+          "−1",
+          "0"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "At frequency zero integrate directly to get −4 + 6 − 3. • Math3_Q3_2024W · PDF p. 1"
+      },
+      {
+        "q": "Extend f(x)=2x+6 from [0,4) with period 4 in this variant. Evaluate f(25.5).",
+        "opts": [
+          "9",
+          "57",
+          "13"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "25.5 modulo 4 is 1.5, giving 9. • All_weekly_quizes_W25 · PDF p. 2"
+      }
+    ]
+  },
+  {
+    "section": "semester3",
+    "id": "s3-ml-basic",
+    "title": "ML Basic — Probability and uncertainty",
+    "description": "Past-paper adaptations · worked answers and PDF references",
+    "questions": [
+      {
+        "q": "For the symmetric matrix with rows (3,−2) and (−2,−1), what guarantees an orthonormal eigenbasis?",
+        "opts": [
+          "Real symmetry",
+          "Positive trace alone",
+          "Nonzero determinant alone"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The spectral theorem applies. Its characteristic polynomial is λ² − 2λ − 7. • prf_basic_methods · PDF p. 3"
+      },
+      {
+        "q": "53% are male. Cigar smoking rates are 9.5% for men and 1.7% for women. Find P(male given smoker).",
+        "opts": [
+          "86.3%",
+          "53%",
+          "9.5%"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Divide 0.53×0.095 by 0.05035 + 0.47×0.017. The result is about 0.863. • prf_basic_methods · PDF p. 3"
+      },
+      {
+        "q": "Find E(abs Z) for standard normal Z.",
+        "opts": [
+          "1",
+          "0",
+          "√(2/π)"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "By symmetry integrate twice the positive half of z times the density. The integral of z exp(−z²/2) there is 1. • prf_basic_methods · PDF p. 3"
+      },
+      {
+        "q": "Which expression gives E(T) by iterated expectation?",
+        "opts": [
+          "E(K given T)",
+          "E[E(T given K)]",
+          "E(T)E(K)"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Weight each conditional mean by its group probability and sum to recover the marginal mean. • prf_basic_methods · PDF p. 3"
+      },
+      {
+        "q": "Which quantity does Gram–Schmidt subtract from a second vector?",
+        "opts": [
+          "Projection onto the first direction",
+          "The whole first vector regardless of scale",
+          "Its own norm"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Subtract (v·u)/(u·u) times u before normalizing the residual. • prf_basic_methods · PDF p. 3"
+      },
+      {
+        "q": "Gaussian observation noise has precision β. Its contribution to predictive variance?",
+        "opts": [
+          "β",
+          "1/β",
+          "1/β²"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Precision is reciprocal variance. This term captures aleatoric uncertainty. • BasicMethodsRetryExam_WS23 · PDF p. 1"
+      },
+      {
+        "q": "For features φ and posterior weight covariance S, what is the epistemic variance of the linear prediction?",
+        "opts": [
+          "1/β",
+          "φᵀSφ",
+          "Trace of S for every input"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Use the variance rule for a linear combination of random weights. • BasicMethodsRetryExam_WS23 · PDF p. 1"
+      },
+      {
+        "q": "Which task is directly supported by modeling the joint distribution of inputs and labels?",
+        "opts": [
+          "Guaranteeing zero test error",
+          "Eliminating all modeling assumptions",
+          "Sampling synthetic labeled observations"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Sample a class and then an input conditional on it. • BasicMethodsRetryExam_WS23 · PDF p. 1"
+      }
+    ]
+  },
+  {
+    "section": "semester3",
+    "id": "s3-ml-supervised",
+    "title": "ML Supervised — Classification and learning",
+    "description": "Past-paper adaptations · worked answers and PDF references",
+    "questions": [
+      {
+        "q": "Positive scores 0.1, 2, 1.5, −0.3. Negative scores −0.2, −0.8, −1.2, 0.9. ROC AUC rounded to two decimals?",
+        "opts": [
+          "0.81",
+          "0.75",
+          "0.88"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The positives win 3, 4, 4 and 2 comparisons. Divide 13 by 16 to get 0.8125. • Exam_ Überprüfung des Testversuchs _ JKU Moodle · PDF p. 1"
+      },
+      {
+        "q": "At fixed x the label distribution is N(μ,σ²) and independently trained predictions follow N(a,b²). Expected squared test loss?",
+        "opts": [
+          "(μ−a)² alone",
+          "σ² + b²",
+          "σ² + (μ−a)² + b²"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Add irreducible noise, squared bias and prediction variance. • Exam_WS_29.01.2025 · PDF p. 1"
+      },
+      {
+        "q": "Which sampling assumption supports estimating a fixed predictor’s population risk by average test loss?",
+        "opts": [
+          "Uniform inputs only",
+          "Identical labels",
+          "Independent draws from the target distribution"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Each held-out loss has the target expectation. Independence helps concentration. • RetryExam_Kofler_WS2324 · PDF p. 1"
+      },
+      {
+        "q": "When does zero-one loss favor predicting class 1 over class 0?",
+        "opts": [
+          "Posterior for 1 exceeds 0.5",
+          "Likelihood for 1 exceeds zero",
+          "Prior for 1 exceeds 0.5 regardless of evidence"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Conditional risk of choosing 1 equals the posterior probability of 0. • RetryExam_Kofler_WS2324 · PDF p. 1"
+      },
+      {
+        "q": "Which split statistic is commonly aggregated for forest feature importance?",
+        "opts": [
+          "Number of training epochs",
+          "Weighted decrease in Gini impurity",
+          "Root depth alone"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Sum impurity reductions credited to the splitting feature and average over trees. • Exam_Part_2_2024-01-31 · PDF p. 2"
+      },
+      {
+        "q": "Which binary AdaBoost learner receives more weight, with errors 0.1 and 0.4?",
+        "opts": [
+          "Error 0.1",
+          "Error 0.4",
+          "Equal weights"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The vote is half the log of (1−error)/error and decreases with error. • Exam_Part_2_2024-01-31 · PDF p. 2"
+      },
+      {
+        "q": "Three successes and one failure at probability 0.5. Total negative log likelihood?",
+        "opts": [
+          "2.773",
+          "0.0625",
+          "0.693"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Compute −4 ln(0.5). Dividing by four instead gives mean loss. • exam2-qa · PDF p. 15"
+      },
+      {
+        "q": "For three successes and one failure which Bernoulli parameter maximizes likelihood?",
+        "opts": [
+          "0.75",
+          "0.5",
+          "0.58"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Differentiate 3 ln p + ln(1−p) and solve 3/p = 1/(1−p). • exam2-qa · PDF p. 15"
+      },
+      {
+        "q": "What is the shape of unregularized binary logistic negative log likelihood in linear weights?",
+        "opts": [
+          "Always strictly concave",
+          "Periodic",
+          "Convex"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Its Hessian is XᵀWX with nonnegative diagonal weights p(1−p). • Machine Learning Supervised Exams Compilation · PDF p. 19"
+      },
+      {
+        "q": "Why can a recurrent hidden state carry information from earlier inputs?",
+        "opts": [
+          "It only sees the output bias",
+          "It resets at every time step",
+          "It depends on the preceding hidden state"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "Unroll h(t) = f(Wx(t) + Uh(t−1) + b) to see the dependency. • Machine Learning Supervised Exams Compilation · PDF p. 41"
+      }
+    ]
+  }
+]

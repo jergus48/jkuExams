@@ -1,3 +1,5 @@
+import semester3 from "./semester3.json";
+import studyNotes from "./semester3Notes.json";
 import { useState, useEffect } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
@@ -7730,10 +7732,12 @@ const QUIZ_BANK_OLD = [
   }
 ];
 
-const rawQuizBank = [...QUIZ_BANK_OLD, ...groupedQuizzes, ...medQuizzes, ...scioQuizzes, ...scioTests];
+const rawQuizBank = [...QUIZ_BANK_OLD, ...groupedQuizzes, ...medQuizzes, ...scioQuizzes, ...scioTests, ...semester3];
 const QUIZ_BANK = Array.from(new Map(rawQuizBank.map(q => [q.id, q])).values());
 
 function getSubject(title) {
+  const subject = title.split(" — ")[0];
+  if (Object.hasOwn(studyNotes, subject)) return subject;
   // Scio kurzy dostavaju vlastne chipy, preto musia byt pred vseobecnou
   // Chemiou/Biologiou - inak by sa zliali s prijimackami z LF UK.
   if (title.includes("Chémia SCIO")) return "Chémia SCIO";
@@ -8225,14 +8229,14 @@ export default function App() {
           {SECTIONS.map(section => {
             const count = QUIZ_BANK.filter(q => getSection(q) === section.id).length;
             return (
-              <div key={section.id} onClick={() => section.id === "semester3" ? window.location.assign("./Semester%203/") : setActiveSection(section.id)} className="quiz-card">
+              <div key={section.id} onClick={() => setActiveSection(section.id)} className="quiz-card">
                 <div className="quiz-card-inner">
                   <div>
                     <div className="quiz-card-title">{section.icon} {section.title}</div>
                     <div className="quiz-card-desc">{section.desc}</div>
                   </div>
                   <div className="quiz-card-footer">
-                    <div className="quiz-card-meta">{section.id === "semester3" ? "7 subjects · 28 questions" : count + (count === 1 ? " quiz" : " quizzes")}</div>
+                    <div className="quiz-card-meta">{count + (count === 1 ? " quiz" : " quizzes")}</div>
                   </div>
                 </div>
               </div>
@@ -8251,6 +8255,23 @@ export default function App() {
       <div className="quiz-menu-container">
         <button onClick={() => setActiveSection(null)} className="btn btn-secondary" style={{ marginBottom: "16px" }}>← Sections</button>
         <div className="quiz-list-title">{section.icon} {section.title}</div>
+        {activeSection === "semester3" && (
+          <section style={{ textAlign: "left", maxWidth: 850, margin: "20px auto", lineHeight: 1.65 }}>
+            <a className="btn btn-secondary" href="./Semester%203/">Exam dates and extra recall practice</a>
+            <h2>Study notes</h2>
+            {Object.entries(studyNotes).map(([subject, topics]) => (
+              <details key={subject} style={{ background: "var(--bg-card)", padding: "12px 20px", marginBottom: 8, borderRadius: 12 }}>
+                <summary style={{ cursor: "pointer", fontWeight: 700 }}>{subject}</summary>
+                {topics.map(([title, body]) => (
+                  <p key={title}><strong>{title}</strong><br />{body}</p>
+                ))}
+                <button className="btn btn-secondary" onClick={() => startQuiz(sectionQuizzes.find(quiz => getSubject(quiz.title) === subject).id)}>
+                  Practice {subject}
+                </button>
+              </details>
+            ))}
+          </section>
+        )}
         <div className="quiz-list-subtitle">{sectionQuizzes.length ? "Select a quiz to practice exam questions locally" : "No quizzes here yet — coming soon."}</div>
 
         <div className="subject-filter-container" style={{ marginBottom: "20px", paddingTop: "20px", display: sectionSubjects.length > 1 ? "flex" : "none", flexWrap: "wrap", gap: "10px", justifyContent: "center", alignItems: "center" }}>
