@@ -15,7 +15,7 @@ export function StudyIndex() {
       </a>)}
     </div>
     <a href="./Semester%203/">Exam dates and extra recall practice ↗</a>
-    <h2>Past papers and practice sets</h2>
+    <h2>Exam quizzes</h2>
   </section>;
 }
 
@@ -29,7 +29,7 @@ export default function Reader({ route, papers, startQuiz }) {
     <aside>
       <a href="#semester3">← Semester 3</a>
       <h2>{subject}</h2>
-      <SourceLinks subject={subject}/>
+      {location.protocol === "file:" && <SourceLinks subject={subject}/>}
       <nav>{chapters.map(([name], i) =>
         <a key={name} aria-current={i === chapter ? "page" : undefined} href={link(course, i)}>{name}</a>
       )}</nav>
@@ -51,7 +51,7 @@ export default function Reader({ route, papers, startQuiz }) {
       </footer>
       <h3>Practice {subject}</h3>
       {papers.filter(p => p.title.startsWith(subject + " — ")).map(p =>
-        <button key={p.id} onClick={() => startQuiz(p.id)}>{p.title.split(" — ")[1]} · {p.questions.length} graded drills →</button>
+        <button key={p.id} onClick={() => startQuiz(p.id)}>{p.title.split(" — ")[1]} · {p.questions.length} questions →</button>
       )}
     </article>
   </div>;

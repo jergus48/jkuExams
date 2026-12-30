@@ -1,29 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import catalog from "./catalog.json";
 import "./Papers.css";
-
-const files = new Map();
-const offline = location.protocol === "file:";
-function Library({ refresh }) {
-  const [count, setCount] = useState(files.size);
-  if (offline) return null;
-  return <div className="source-load">
-    <label>Open local page library
-      <input type="file" webkitdirectory="" multiple onChange={event => {
-        for (const file of event.target.files) {
-          if (/^s3-\d+-\d+\.jpg$/.test(file.name)) files.set(file.name,file);
-        }
-        setCount(files.size);
-        refresh?.();
-      }}/>
-    </label>
-    {count ? count + " pages connected" : "Choose the pages folder in Semester 3 Study. Files stay in this tab."}
-  </div>;
-}
-
-export function PaperIndex() {
-  return <><Library/><p>Open a paper to work through the original pages. Graded drills use adapted questions.</p></>;
-}
 
 export function SourceLinks({subject}) {
   return <details className="paper-links">
@@ -79,14 +56,6 @@ function Markup({storageKey, ink, setInk, drawing, save}) {
 
 function Sheet({id,page,doc,quiz,startQuiz}) {
   const filename = "s3-"+id+"-"+page+".jpg";
-  const [file,setFile] = useState(files.get(filename));
-  const [url,setUrl] = useState("");
-  useEffect(()=>{
-    if (!file) return;
-    const blob = URL.createObjectURL(file);
-    setUrl(blob);
-    return ()=>URL.revokeObjectURL(blob);
-  },[file]);
   const key = "paper-v1-"+id+"-"+page;
   const [notes,setNotes] = useState(()=>localStorage.getItem(key)||"");
   const [saved,setSaved] = useState(true);
@@ -100,7 +69,7 @@ function Sheet({id,page,doc,quiz,startQuiz}) {
   }
   const [mark,setMark] = useState(()=>localStorage.getItem(key+"-status")||"Unmarked");
   const link = n=>"#study/paper/"+id+"/"+n;
-  const source = offline ? "./pages/"+filename : url;
+  const source = "./pages/"+filename;
   return <section className="paper">
     <a href="#semester3">← Semester 3</a>
     <h2>{doc.title}</h2>
@@ -124,7 +93,7 @@ function Sheet({id,page,doc,quiz,startQuiz}) {
         save(inkKey,JSON.stringify(remaining));
       }}>Undo stroke</button>
     </div>
-    {!source && <Library refresh={()=>setFile(files.get(filename))}/>}
+
     <div className="papergrid">
       <div className="sheet">
         {source && <div style={{position:"relative",width:zoom+"%",clipPath:"inset(0 0 "+(100-visible)+"% 0)"}}>
@@ -134,7 +103,7 @@ function Sheet({id,page,doc,quiz,startQuiz}) {
       </div>
       <aside>
         <strong>Page {page} {doc.labels[page-1]}</strong>
-        {offline && window.sourceFiles?.[id] && <a target="_blank" rel="noreferrer" href={window.sourceFiles[id]+"#page="+page}>Original PDF ↗</a>}
+        {window.sourceFiles?.[id] && <a target="_blank" rel="noreferrer" href={window.sourceFiles[id]+"#page="+page}>Original PDF ↗</a>}
         <textarea value={notes} placeholder="Write answers by question number, including subparts…" aria-label="Your answers" onChange={e=>{
           setNotes(e.target.value);
           save(key,e.target.value);

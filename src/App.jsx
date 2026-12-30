@@ -1,4 +1,4 @@
-import Papers, { PaperIndex } from "./Papers";
+import Papers from "./Papers";
 import diagrams from "./graphs.json";
 import Reader, { StudyIndex } from "./Reader";
 import semester3 from "./semester3.json";
@@ -7941,12 +7941,12 @@ function MatchingWidget({ matching, qState, onPick, onCheck }) {
       </table>
       {!checked && (
         <button onClick={onCheck} className="btn btn-primary" disabled={!answered}>
-          {"Skontrolovať"}
+          {prompt === "Choose" ? "Check answer" : "Skontrolovať"}
         </button>
       )}
       {checked && (
         <div className={nWrong === 0 ? "matching-msg ok" : "matching-msg bad"}>
-          {nWrong === 0 ? "✓ Všetko správne" : `✗ ${nWrong} z ${rows.length} zle`}
+          {prompt === "Choose" ? (nWrong ? nWrong + " incorrect" : "✓ All correct") : nWrong === 0 ? "✓ Všetko správne" : `✗ ${nWrong} z ${rows.length} zle`}
         </div>
       )}
     </div>
@@ -8234,6 +8234,15 @@ export default function App() {
     if (restart) clearProgress(id);
   }
 
+  // Old paper bookmarks should enter the same quiz as the section card.
+  useEffect(() => {
+    if (location.protocol === "file:" || !route.startsWith("#study/paper/")) return;
+    const target = semester3.find(item => item.id === "s3-paper-" + route.split("/")[2]);
+    window.history.replaceState(null, "", "#semester3");
+    setRoute("#semester3");
+    if (target) startQuiz(target.id);
+  }, [route]);
+
   function backToMenu() { setActiveQuizId(null); setShowResults(false); }
 
   const toggleTheme = () => setTheme(t => t === 'light' ? 'dark' : 'light');
@@ -8280,7 +8289,7 @@ export default function App() {
       <div className="quiz-menu-container">
         <button onClick={leaveSection} className="btn btn-secondary" style={{ marginBottom: "16px" }}>← Sections</button>
         <div className="quiz-list-title">{section.icon} {section.title}</div>
-        {activeSection === "semester3" && <><StudyIndex /><PaperIndex /></>}
+        {activeSection === "semester3" && <StudyIndex />}
         <div className="quiz-list-subtitle">{sectionQuizzes.length ? "Select a quiz to practice exam questions locally" : "No quizzes here yet — coming soon."}</div>
 
         <div className="subject-filter-container" style={{ marginBottom: "20px", paddingTop: "20px", display: sectionSubjects.length > 1 ? "flex" : "none", flexWrap: "wrap", gap: "10px", justifyContent: "center", alignItems: "center" }}>
@@ -8309,7 +8318,7 @@ export default function App() {
                     : "stat-poor")
               : "";
             return (
-              <div key={quiz.id} onClick={() => activeSection === "semester3" ? window.location.hash = "study/paper/" + quiz.id.split("-").pop() + "/1" : startQuiz(quiz.id)} className={`quiz-card ${stats ? "quiz-card-completed" : ""}`}>
+              <div key={quiz.id} onClick={() => startQuiz(quiz.id)} className={`quiz-card ${stats ? "quiz-card-completed" : ""}`}>
                 {stats && <div className="quiz-card-completed-badge">✓ Completed</div>}
                 <div className="quiz-card-inner">
                   <div>
@@ -8317,12 +8326,7 @@ export default function App() {
                     <div className="quiz-card-desc">{quiz.description}</div>
                   </div>
                   <div className="quiz-card-footer">
-                    {activeSection === "semester3" ? (
-                      <button className="btn btn-secondary" onClick={event => {
-                        event.stopPropagation();
-                        startQuiz(quiz.id);
-                      }}>{quiz.questions.length} graded drills</button>
-                    ) : <div className="quiz-card-meta">{quiz.questions.length} questions</div>}
+                    <div className="quiz-card-meta">{quiz.questions.length} questions</div>
                     {prog && (
                       <div className="quiz-card-progress">
                         ▶ Resume — {prog.answered}/{prog.total} answered
@@ -8476,7 +8480,10 @@ export default function App() {
             const key = `${ri}-${ci}`;
             const userVal = normalizeAns(ti.vals[key] || "");
             const correctVal = normalizeAns(cell.v);
-            const ok = userVal === correctVal;
+            const decimal = userVal.replace(",", ".");
+            const ok = cell.numeric
+              ? /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(decimal) && Number(decimal) === Number(correctVal)
+              : userVal === correctVal;
             results[key] = ok;
             if (ok) correctCells += 1;
           }
@@ -8564,7 +8571,7 @@ export default function App() {
 
           <div className="progress-info">
             <span>Question {cur + 1} of {Qs.length}</span>
-            <span>{isMatching ? "Priraď k sebe" : isTableInput ? "Fill in the table" : isOpenEnded ? "Open answer" : q.multi ? "Select all that apply" : "Select one answer"}</span>
+            <span>{isMatching ? (q.matching.prompt === "Choose" ? "Match the pairs" : "Priraď k sebe") : isTableInput ? (q.tableInput.rows[0].cells[0].numeric ? "Enter a number" : "Fill in the table") : isOpenEnded ? "Open answer" : q.multi ? "Select all that apply" : "Select one answer"}</span>
           </div>
 
           <div className="progress-bar-container">
@@ -8606,7 +8613,8 @@ export default function App() {
           {q.figures && (
             <div className="question-figures">
               {q.figures.map((src, i) => (
-                <img key={i} src={src} alt={`Možnosti ${i + 1}`} />
+                <img key={i} src={src} style={quiz.section === "semester3" ? {maxWidth:"100%",height:"auto",maxHeight:"none"} : undefined}
+                  alt={quiz.section === "semester3" ? `Exam figure ${i + 1}` : `Možnosti ${i + 1}`} />
               ))}
             </div>
           )}
