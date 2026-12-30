@@ -1,3 +1,5 @@
+import Papers, { PaperIndex } from "./Papers";
+import diagrams from "./graphs.json";
 import Reader, { StudyIndex } from "./Reader";
 import semester3 from "./semester3.json";
 import studyNotes from "./semester3Notes.json";
@@ -8265,7 +8267,9 @@ export default function App() {
       </div>
     );
   } else if (!activeQuizId && activeSection === "semester3" && route.startsWith("#study/")) {
-    mainContent = <Reader route={route} papers={semester3} startQuiz={startQuiz} />;
+    mainContent = route.startsWith("#study/paper/")
+      ? <Papers route={route} papers={semester3} startQuiz={startQuiz} />
+      : <Reader route={route} papers={semester3} startQuiz={startQuiz} />;
   } else if (!activeQuizId) {
     const section = SECTIONS.find(s => s.id === activeSection);
     const sectionQuizzes = QUIZ_BANK.filter(q => getSection(q) === activeSection);
@@ -8276,7 +8280,7 @@ export default function App() {
       <div className="quiz-menu-container">
         <button onClick={leaveSection} className="btn btn-secondary" style={{ marginBottom: "16px" }}>← Sections</button>
         <div className="quiz-list-title">{section.icon} {section.title}</div>
-        {activeSection === "semester3" && <StudyIndex />}
+        {activeSection === "semester3" && <><StudyIndex /><PaperIndex /></>}
         <div className="quiz-list-subtitle">{sectionQuizzes.length ? "Select a quiz to practice exam questions locally" : "No quizzes here yet — coming soon."}</div>
 
         <div className="subject-filter-container" style={{ marginBottom: "20px", paddingTop: "20px", display: sectionSubjects.length > 1 ? "flex" : "none", flexWrap: "wrap", gap: "10px", justifyContent: "center", alignItems: "center" }}>
@@ -8305,7 +8309,7 @@ export default function App() {
                     : "stat-poor")
               : "";
             return (
-              <div key={quiz.id} onClick={() => startQuiz(quiz.id)} className={`quiz-card ${stats ? "quiz-card-completed" : ""}`}>
+              <div key={quiz.id} onClick={() => activeSection === "semester3" ? window.location.hash = "study/paper/" + quiz.id.split("-").pop() + "/1" : startQuiz(quiz.id)} className={`quiz-card ${stats ? "quiz-card-completed" : ""}`}>
                 {stats && <div className="quiz-card-completed-badge">✓ Completed</div>}
                 <div className="quiz-card-inner">
                   <div>
@@ -8313,7 +8317,12 @@ export default function App() {
                     <div className="quiz-card-desc">{quiz.description}</div>
                   </div>
                   <div className="quiz-card-footer">
-                    <div className="quiz-card-meta">{quiz.questions.length} questions</div>
+                    {activeSection === "semester3" ? (
+                      <button className="btn btn-secondary" onClick={event => {
+                        event.stopPropagation();
+                        startQuiz(quiz.id);
+                      }}>{quiz.questions.length} graded drills</button>
+                    ) : <div className="quiz-card-meta">{quiz.questions.length} questions</div>}
                     {prog && (
                       <div className="quiz-card-progress">
                         ▶ Resume — {prog.answered}/{prog.total} answered
@@ -8578,6 +8587,7 @@ export default function App() {
             </details>
           )}
 
+          {q.diagram != null && <img style={{width:"100%",maxWidth:640}} src={diagrams[q.diagram]} alt={q.diagram === 0 ? "Weighted search graph A to H" : "Directed reward graph"} />}
           {q.contextHtml && (
             <div className="question-context">
               <Rich html={q.contextHtml} />

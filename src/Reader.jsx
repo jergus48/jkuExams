@@ -1,3 +1,4 @@
+import { SourceLinks } from "./Papers";
 import katex from "katex";
 import notes from "./semester3Notes.json";
 import "./Reader.css";
@@ -23,11 +24,12 @@ export default function Reader({ route, papers, startQuiz }) {
   const subject = subjects[course];
   const chapters = notes[subject];
   if (!chapters?.[chapter]) return <a href="#semester3">Return to Semester 3</a>;
-  const [title, body, formula, example, check] = chapters[chapter];
+  const [title, body, formula, example, check, extension] = chapters[chapter];
   return <div className="study reader">
     <aside>
       <a href="#semester3">← Semester 3</a>
       <h2>{subject}</h2>
+      <SourceLinks subject={subject}/>
       <nav>{chapters.map(([name], i) =>
         <a key={name} aria-current={i === chapter ? "page" : undefined} href={link(course, i)}>{name}</a>
       )}</nav>
@@ -40,13 +42,16 @@ export default function Reader({ route, papers, startQuiz }) {
       <h3>Worked example</h3>
       <p>{example}</p>
       <div className="checkpoint"><strong>Check your reasoning</strong><br/>{check}</div>
+      {extension && <><h3>{extension[0]}</h3>
+        {extension.slice(1,-2).map(text => <p key={text}>{text}</p>)}
+        <details className="checkpoint"><summary>{extension.at(-2)}</summary>{extension.at(-1)}</details></>}
       <footer>
         {chapter > 0 && <a href={link(course, chapter-1)}>← Previous</a>}
         {chapter+1 < chapters.length && <a href={link(course, chapter+1)}>Next · {chapters[chapter+1][0]} →</a>}
       </footer>
       <h3>Practice {subject}</h3>
       {papers.filter(p => p.title.startsWith(subject + " — ")).map(p =>
-        <button key={p.id} onClick={() => startQuiz(p.id)}>{p.title.split(" — ")[1]} · {p.questions.length} questions →</button>
+        <button key={p.id} onClick={() => startQuiz(p.id)}>{p.title.split(" — ")[1]} · {p.questions.length} graded drills →</button>
       )}
     </article>
   </div>;

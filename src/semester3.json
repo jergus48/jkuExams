@@ -3,7 +3,7 @@
     "section": "semester3",
     "id": "s3-paper-0",
     "title": "Algorithms — May 2025 · Second retry",
-    "description": "Selected adaptations · 4 source pages",
+    "description": "4 original PDF pages",
     "questions": [
       {
         "q": "While deleting 52 and 70 in an AVL tree, when should heights be checked?",
@@ -63,7 +63,7 @@
     "section": "semester3",
     "id": "s3-paper-1",
     "title": "Algorithms — WS 25/26 · AVL and flow",
-    "description": "Selected adaptations · 24 source pages",
+    "description": "24 original PDF pages",
     "questions": [
       {
         "q": "Insert 1 into the tree rooted at 9 with left branch 7 → 3. Where does it attach before rotations?",
@@ -123,7 +123,7 @@
     "section": "semester3",
     "id": "s3-paper-2",
     "title": "Algorithms — Algo2 · Review collection",
-    "description": "Selected adaptations · 24 source pages",
+    "description": "24 original PDF pages",
     "questions": [
       {
         "q": "Insert 41 under root 40 with right child 65 and 65’s left child 52. Its parent?",
@@ -196,72 +196,822 @@
     "section": "semester3",
     "id": "s3-paper-4",
     "title": "Artificial Intelligence — WS 25/26 · Answered exam",
-    "description": "Selected adaptations · 27 source pages",
+    "description": "27 original PDF pages",
     "questions": [
       {
-        "q": "D generates F then G. Which is removed first from a LIFO frontier if both are pushed in generation order?",
+        "q": "1. UCS expands F before both E and G.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order.",
         "opts": [
-          "G",
-          "Whichever has lower cost",
-          "F"
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "E and the cheapest F both cost 3. E entered the queue earlier. • AI WS 25/26 · PDF p. 1",
+        "diagram": 0
+      },
+      {
+        "q": "2. Iterative deepening attempts every state A through G before solving.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order.",
+        "opts": [
+          "True",
+          "False"
         ],
         "ans": [
           0
         ],
         "multi": false,
-        "explanation": "The last item pushed is on top. Reverse insertion if alphabetical removal is desired. • AI WS 25_26 EXAM ANSWERED · PDF p. 1"
+        "explanation": "The first goal is at depth three. Earlier limits reach all states through depth two. • AI WS 25/26 · PDF p. 2",
+        "diagram": 0
       },
       {
-        "q": "In the Wumpus model P(e given wd)=1 and P(e,wd)=0.1. Find P(wd).",
+        "q": "3. DFS never expands C.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order.",
         "opts": [
-          "0.9",
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The B subtree already reaches H via F. • AI WS 25/26 · PDF p. 2",
+        "diagram": 0
+      },
+      {
+        "q": "4. UCS never attempts G.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "G costs 3, below the cheapest goal cost of 23. • AI WS 25/26 · PDF p. 2",
+        "diagram": 0
+      },
+      {
+        "q": "5. DFS returns an optimal path.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The B route costs 24. Going through C costs 23. • AI WS 25/26 · PDF p. 2",
+        "diagram": 0
+      },
+      {
+        "q": "6. The 20-cost final edge makes all solutions equally good.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The prefixes still differ by one. • AI WS 25/26 · PDF p. 3",
+        "diagram": 0
+      },
+      {
+        "q": "7. Which method reaches the frontier [E,F,F,F,G]?",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order.",
+        "opts": [
+          "Depth-limited DFS",
+          "Only BFS",
+          "UCS"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "After FIFO expansion of B,C,D the five children remain in generation order. UCS sorts by cost. • AI WS 25/26 · PDF p. 3",
+        "diagram": 0
+      },
+      {
+        "q": "8. How many of the five estimates are admissible here?",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order. h1=1, h2=20, h3=3−depth, h4=alphabet position, h5=minimum remaining cost (100 at dead ends). All are zero at H.",
+        "opts": [
           "1",
-          "0.1"
+          "3",
+          "5"
         ],
         "ans": [
           2
         ],
         "multi": false,
-        "explanation": "Divide the joint probability by the conditional probability. • AI WS 25_26 EXAM ANSWERED · PDF p. 21"
+        "explanation": "The cheapest final step costs 20. The first four estimates respect all remaining costs and the fifth uses exact costs for reachable goals. • AI WS 25/26 · PDF p. 5",
+        "diagram": 0
       },
       {
-        "q": "The model has P(e given wd)=1 and P(¬e given ¬wd)=1. Which event has zero probability?",
+        "q": "9. Which estimate dominates all the others?",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order. h1=1, h2=20, h3=3−depth, h4=alphabet position, h5=minimum remaining cost (100 at dead ends). All are zero at H.",
         "opts": [
-          "e and ¬wd",
-          "¬e and ¬wd, given P(wd)=0.1",
-          "e and wd"
+          "h2",
+          "h4",
+          "h5"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "h5 reaches the true cost wherever H is reachable and gives 100 at dead ends. • AI WS 25/26 · PDF p. 5",
+        "diagram": 0
+      },
+      {
+        "q": "10. Which pair produces the UCS behavior in this example according to the paper’s tie convention?",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order. h1=1, h2=20, h3=3−depth, h4=alphabet position, h5=minimum remaining cost (100 at dead ends). All are zero at H.",
+        "opts": [
+          "h1 and h2",
+          "h4 and h5",
+          "h1 and h3"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "The first adds one to non-goals. The third gives equal offsets within each layer and leaves the relevant ordering unchanged. • AI WS 25/26 · PDF p. 6",
+        "diagram": 0
+      },
+      {
+        "q": "11. A* with h1 returns a different solution from DFS.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order. h1=1, h2=20, h3=3−depth, h4=alphabet position, h5=minimum remaining cost (100 at dead ends). All are zero at H.",
+        "opts": [
+          "True",
+          "False"
         ],
         "ans": [
           0
         ],
         "multi": false,
-        "explanation": "An earthquake cannot occur in the surviving branch. • AI WS 25_26 EXAM ANSWERED · PDF p. 21"
+        "explanation": "The former uses C and DFS first reaches H through B. • AI WS 25/26 · PDF p. 6",
+        "diagram": 0
       },
       {
-        "q": "All candidate paths end with the same cost-20 action. Does this make them equally optimal?",
+        "q": "12. A* with h1 returns a different solution from UCS.",
+        "context": "A to H, root depth 0. Alphabetical successors. No duplicate checks. Visit alphabetically for DFS and break cost ties by insertion order. h1=1, h2=20, h3=3−depth, h4=alphabet position, h5=minimum remaining cost (100 at dead ends). All are zero at H.",
         "opts": [
-          "Always",
-          "Only if prefix costs tie",
-          "Only if their depths tie"
+          "True",
+          "False"
         ],
         "ans": [
           1
         ],
         "multi": false,
-        "explanation": "The common cost cancels when comparing totals. • AI WS 25_26 EXAM ANSWERED · PDF p. 3"
+        "explanation": "Both select the route costing 23. • AI WS 25/26 · PDF p. 6",
+        "diagram": 0
       },
       {
-        "q": "If e and wd are equivalent in every supported world, what follows when wd is false?",
+        "q": "13. V*(A) is smaller than V*(C).",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
         "opts": [
-          "e has probability 0.5",
-          "e is false",
-          "e is true"
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "C leads to F worth 64. C is worth 32 and A discounts the best next value to 16. • AI WS 25/26 · PDF p. 9",
+        "diagram": 1
+      },
+      {
+        "q": "14. V*(E) exceeds 16.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Taking E→B gives 16 plus half of B’s value 32, totaling 32. • AI WS 25/26 · PDF p. 9",
+        "diagram": 1
+      },
+      {
+        "q": "15. At G, going to D beats going to H.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "8 + 0.5×32 = 24 exceeds 16. • AI WS 25/26 · PDF p. 9",
+        "diagram": 1
+      },
+      {
+        "q": "16. At E, going to B beats going to H.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The B route gives 32 and the H route gives 16. • AI WS 25/26 · PDF p. 9",
+        "diagram": 1
+      },
+      {
+        "q": "17. The optimal actions at B,C,D are identical when written as directed edges.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
         ],
         "ans": [
           1
         ],
         "multi": false,
-        "explanation": "The two variables agree on the support. • AI WS 25_26 EXAM ANSWERED · PDF p. 22"
+        "explanation": "They share a destination F but the actions B→F, C→F and D→F have distinct sources. • AI WS 25/26 · PDF p. 10",
+        "diagram": 1
+      },
+      {
+        "q": "18. V*(C) is below 64.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "C→F yields zero immediately and discounts 64 to 32. • AI WS 25/26 · PDF p. 10",
+        "diagram": 1
+      },
+      {
+        "q": "19. With rewards paid only until arrival at H, adding a positive constant to each reward always preserves the policy.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "A sufficiently large bonus favors long cycles. In a continuing MDP shifting even the absorbing self-loop instead adds the same discounted constant to every policy. • AI WS 25/26 · PDF p. 10",
+        "diagram": 1
+      },
+      {
+        "q": "20. An infinite loop can never be optimal in a discounted MDP.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "A positive recurring reward can exceed the return of terminating. Compare the geometric sum with the exit value. • AI WS 25/26 · PDF p. 11",
+        "diagram": 1
+      },
+      {
+        "q": "21. Under the optimal policy from E the agent never reaches H.",
+        "context": "Directed edges show rewards. Discount γ=0.5.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "E→B→F→H achieves 32 and beats both cycling and exiting immediately. • AI WS 25/26 · PDF p. 11",
+        "diagram": 1
+      },
+      {
+        "q": "22. After the episode what is Q(D,D→G)?",
+        "context": "Directed edges show rewards. Discount γ=0.5. Start Q(D,G)=4, Q(G,D)=8, others zero. Update only the visited action after each step A→D→F→H.",
+        "opts": [
+          "0",
+          "32",
+          "4"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "D→G was never taken. Its initial value remains. • AI WS 25/26 · PDF p. 11",
+        "diagram": 1
+      },
+      {
+        "q": "23. After the episode what is Q(D,D→F)?",
+        "context": "Directed edges show rewards. Discount γ=0.5. Start Q(D,G)=4, Q(G,D)=8, others zero. Update only the visited action after each step A→D→F→H.",
+        "opts": [
+          "32",
+          "64",
+          "0"
+        ],
+        "ans": [
+          2
+        ],
+        "multi": false,
+        "explanation": "At that update F still has zero entries. The later observation at F does not retroactively update D. • AI WS 25/26 · PDF p. 12",
+        "diagram": 1
+      },
+      {
+        "q": "24. After the episode what is Q(G,G→D)?",
+        "context": "Directed edges show rewards. Discount γ=0.5. Start Q(D,G)=4, Q(G,D)=8, others zero. Update only the visited action after each step A→D→F→H.",
+        "opts": [
+          "8",
+          "0",
+          "24"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "G was never visited in the episode. • AI WS 25/26 · PDF p. 12",
+        "diagram": 1
+      },
+      {
+        "q": "25. ¬Wumpus ⇒ Bear",
+        "context": "True: Pit, Wumpus, Breeze. False: Bear, Gold.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The antecedent is false. • AI WS 25/26 · PDF p. 13"
+      },
+      {
+        "q": "26. ¬Bear ⇒ Breeze",
+        "context": "True: Pit, Wumpus, Breeze. False: Bear, Gold.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Both sides are true. • AI WS 25/26 · PDF p. 13"
+      },
+      {
+        "q": "27. ¬Pit ∨ Wumpus ∨ Bear",
+        "context": "True: Pit, Wumpus, Breeze. False: Bear, Gold.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Wumpus supplies a true disjunct. • AI WS 25/26 · PDF p. 14"
+      },
+      {
+        "q": "28. Wumpus ⇒ Pit",
+        "context": "True: Pit, Wumpus, Breeze. False: Bear, Gold.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Both propositions are true. • AI WS 25/26 · PDF p. 14"
+      },
+      {
+        "q": "29. (Wumpus ∧ Bear) ⇔ (Breeze ∧ Gold)",
+        "context": "True: Pit, Wumpus, Breeze. False: Bear, Gold.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Both conjunctions are false. • AI WS 25/26 · PDF p. 14"
+      },
+      {
+        "q": "30. Can Earthquake be proved?",
+        "context": "Alive ⇒ ¬Dead, Earthquake ⇒ Dead, Alive.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Alive implies not dead, so an earthquake would create a contradiction. • AI WS 25/26 · PDF p. 15"
+      },
+      {
+        "q": "31. Can ¬WumpusAlive be proved?",
+        "context": "Alive ⇒ ¬Dead, Earthquake ⇒ Dead, Alive.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The consistent knowledge base already asserts Alive. • AI WS 25/26 · PDF p. 15"
+      },
+      {
+        "q": "32. Can WumpusAlive be proved?",
+        "context": "Alive ⇒ ¬Dead, Earthquake ⇒ Dead, Alive.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "It is an explicit premise. • AI WS 25/26 · PDF p. 15"
+      },
+      {
+        "q": "33. Failure proves β is false.",
+        "context": "An unspecified proof algorithm fails to establish that α entails β.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "An incomplete algorithm can fail on a true consequence. • AI WS 25/26 · PDF p. 16"
+      },
+      {
+        "q": "34. α ∧ β might be true.",
+        "context": "An unspecified proof algorithm fails to establish that α entails β.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "A failed derivation is compatible with a model satisfying both. • AI WS 25/26 · PDF p. 16"
+      },
+      {
+        "q": "35. β might be false.",
+        "context": "An unspecified proof algorithm fails to establish that α entails β.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "A countermodel is also possible. • AI WS 25/26 · PDF p. 16"
+      },
+      {
+        "q": "36. After splitting on Pit it is useless to split on Pit again along the same path.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "All descendants on one branch have the same Pit value. • AI WS 25/26 · PDF p. 17"
+      },
+      {
+        "q": "37. Wumpus and Bear have equal information gain.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Each partitions into two groups of three with class frequencies 2,1,0 up to permutation. • AI WS 25/26 · PDF p. 17"
+      },
+      {
+        "q": "38. The learned tree must have six leaves.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Multiple samples can share one pure leaf. • AI WS 25/26 · PDF p. 18"
+      },
+      {
+        "q": "39. Duplicating all rows leaves ID3 unchanged under fixed tie-breaking.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "All proportions and weighted entropies stay constant. • AI WS 25/26 · PDF p. 18"
+      },
+      {
+        "q": "40. All three features have equal information gain.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Pit partitions into groups each containing one of each class, hence zero gain. • AI WS 25/26 · PDF p. 18"
+      },
+      {
+        "q": "41. One split is sufficient for a consistent tree.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Two leaves cannot distinguish all three observed labels. • AI WS 25/26 · PDF p. 18"
+      },
+      {
+        "q": "42. A consistent two-level tree exists.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Split on Wumpus and then Bear. The four combinations each have a single class. • AI WS 25/26 · PDF p. 19"
+      },
+      {
+        "q": "43. A constant Breeze feature leaves the learned tree unchanged.",
+        "context": "ID3 rows in Pit/Wumpus/Bear order. 011 and 100 are Nice. 010 and 110 are Dangerous. 001 and 101 are Deadly.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "It gives zero gain while useful splits remain. • AI WS 25/26 · PDF p. 19"
+      },
+      {
+        "q": "44. Find P(¬e given ¬wd).",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "1",
+          "0.1",
+          "0"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Only worlds with matching Boolean values have positive probability. • AI WS 25/26 · PDF p. 20"
+      },
+      {
+        "q": "45. Find P(e given wd).",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "1",
+          "0.1",
+          "0"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "All dead worlds have an earthquake. • AI WS 25/26 · PDF p. 21"
+      },
+      {
+        "q": "46. Find P(e,wd).",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "0.1",
+          "1",
+          "0.9"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Multiply the earthquake prior by its conditional death probability. • AI WS 25/26 · PDF p. 21"
+      },
+      {
+        "q": "47. Find the ordered posterior [P(e given wd), P(¬e given wd)].",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "[0.1,0.9]",
+          "[1,0]",
+          "[0,1]"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Normalize the two joint scores 0.1 and 0. • AI WS 25/26 · PDF p. 21"
+      },
+      {
+        "q": "48. e ⇔ wd holds almost surely.",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The death indicator copies the earthquake indicator. • AI WS 25/26 · PDF p. 21"
+      },
+      {
+        "q": "49. ¬e ⇔ ¬wd holds almost surely.",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Complementing both equivalent variables preserves equivalence. • AI WS 25/26 · PDF p. 22"
+      },
+      {
+        "q": "50. ¬wd holds almost surely.",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Death occurs with probability .1. • AI WS 25/26 · PDF p. 22"
+      },
+      {
+        "q": "51. e ⇒ wd holds almost surely.",
+        "context": "P(earthquake)=0.1. Death occurs exactly when an earthquake happens. e = earthquake, wd = dead.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The conditional probability of death given earthquake is one. • AI WS 25/26 · PDF p. 22"
+      },
+      {
+        "q": "52. Eight independent probabilities are needed for this network.",
+        "context": "Three Boolean variables. Bear and Earthquake independently point to WumpusDead.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Two binary roots need one each. The binary child needs four, totaling six. • AI WS 25/26 · PDF p. 23"
+      },
+      {
+        "q": "53. P(WD given B,E) equals P(WD given E,B).",
+        "context": "Three Boolean variables. Bear and Earthquake independently point to WumpusDead.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Reordering joint evidence leaves the conditioning event unchanged. • AI WS 25/26 · PDF p. 23"
+      },
+      {
+        "q": "54. P(B) equals P(B given E).",
+        "context": "Three Boolean variables. Bear and Earthquake independently point to WumpusDead.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The two roots are independent while their common child is unobserved. • AI WS 25/26 · PDF p. 24"
+      },
+      {
+        "q": "55. The logistic model has six parameters.",
+        "context": "Binary logistic regression with intercept. Six observations, three numeric features. The first observation has label zero.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "Three features plus an intercept give four parameters. Six is the sample count. • AI WS 25/26 · PDF p. 25"
+      },
+      {
+        "q": "56. Turning this model into a classifier requires three thresholds.",
+        "context": "Binary logistic regression with intercept. Six observations, three numeric features. The first observation has label zero.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "A single threshold on the predicted class probability suffices. • AI WS 25/26 · PDF p. 25"
+      },
+      {
+        "q": "57. No such logistic model can have likelihood above one.",
+        "context": "Binary logistic regression with intercept. Six observations, three numeric features. The first observation has label zero.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The likelihood is a product of probabilities. • AI WS 25/26 · PDF p. 26"
+      },
+      {
+        "q": "58. A seventh observation with the same features as x1 and opposite label makes fitting a probabilistic model impossible.",
+        "context": "Binary logistic regression with intercept. Six observations, three numeric features. The first observation has label zero.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          1
+        ],
+        "multi": false,
+        "explanation": "The same input can receive a probability between zero and one. Perfect deterministic separation becomes impossible. • AI WS 25/26 · PDF p. 26"
+      },
+      {
+        "q": "59. The predicted probability cannot exceed one or fall below zero.",
+        "context": "Binary logistic regression with intercept. Six observations, three numeric features. The first observation has label zero.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "The sigmoid maps finite logits into the open unit interval. • AI WS 25/26 · PDF p. 26"
+      },
+      {
+        "q": "60. Higher likelihood on the same data implies lower binary cross entropy.",
+        "context": "Binary logistic regression with intercept. Six observations, three numeric features. The first observation has label zero.",
+        "opts": [
+          "True",
+          "False"
+        ],
+        "ans": [
+          0
+        ],
+        "multi": false,
+        "explanation": "Mean cross entropy equals negative log likelihood divided by the fixed sample count. • AI WS 25/26 · PDF p. 26"
       }
     ]
   },
@@ -269,7 +1019,7 @@
     "section": "semester3",
     "id": "s3-paper-5",
     "title": "Artificial Intelligence — WS 24 · Vacuum world",
-    "description": "Selected adaptations · 23 source pages",
+    "description": "23 original PDF pages",
     "questions": [
       {
         "q": "In the two-room vacuum graph both rooms are dirty in state 1 and the cleaner is left. Shortest action sequence to clean both?",
@@ -329,7 +1079,7 @@
     "section": "semester3",
     "id": "s3-paper-6",
     "title": "Artificial Intelligence — WS 21/22 · Theory",
-    "description": "Selected adaptations · 4 source pages",
+    "description": "4 original PDF pages",
     "questions": [
       {
         "q": "Which condition makes minimum-depth BFS solutions automatically minimum-cost?",
@@ -402,7 +1152,7 @@
     "section": "semester3",
     "id": "s3-paper-8",
     "title": "Computational Logic — January 2024 · Final",
-    "description": "Selected adaptations · 8 source pages",
+    "description": "8 original PDF pages",
     "questions": [
       {
         "q": "Negating (p ∧ (¬p ∨ q ∨ s)) ⇒ (¬q ⇒ s) forces which pair from the consequent?",
@@ -462,7 +1212,7 @@
     "section": "semester3",
     "id": "s3-paper-9",
     "title": "Computational Logic — SAT · Study guide",
-    "description": "Selected adaptations · 7 source pages",
+    "description": "7 original PDF pages",
     "questions": [
       {
         "q": "Resolve a ∨ b with ¬a ∨ c on a.",
@@ -522,7 +1272,7 @@
     "section": "semester3",
     "id": "s3-paper-10",
     "title": "Computational Logic — 2025 · Exam A",
-    "description": "Selected adaptations · 5 source pages",
+    "description": "5 original PDF pages",
     "questions": [
       {
         "q": "Count models of a ∧ b ∧ (c ∨ d) ∧ (¬c ∨ d) over a,b,c,d.",
@@ -621,7 +1371,7 @@
     "section": "semester3",
     "id": "s3-paper-12",
     "title": "Computer Vision — February 2026 · Retry",
-    "description": "Selected adaptations · 10 source pages",
+    "description": "10 original PDF pages",
     "questions": [
       {
         "q": "How many epipolar lines in camera B correspond to a generic pixel in camera A?",
@@ -707,7 +1457,7 @@
     "section": "semester3",
     "id": "s3-paper-13",
     "title": "Computer Vision — February 2025 · Retry",
-    "description": "Selected adaptations · 10 source pages",
+    "description": "10 original PDF pages",
     "questions": [
       {
         "q": "Compute ReLU(−1234).",
@@ -780,7 +1530,7 @@
     "section": "semester3",
     "id": "s3-paper-14",
     "title": "Computer Vision — Winter 2025 · First sitting",
-    "description": "Selected adaptations · 7 source pages",
+    "description": "7 original PDF pages",
     "questions": [
       {
         "q": "Three cameras each observe all 20 points. How many scalar image-coordinate equations?",
@@ -840,7 +1590,7 @@
     "section": "semester3",
     "id": "s3-paper-15",
     "title": "Computer Vision — WS 23/24 · Final",
-    "description": "Selected adaptations · 11 source pages",
+    "description": "11 original PDF pages",
     "questions": [
       {
         "q": "Which distribution models photon shot noise?",
@@ -913,7 +1663,7 @@
     "section": "semester3",
     "id": "s3-paper-23",
     "title": "Math III — WS 26 · Sample and solutions",
-    "description": "Selected adaptations · 5 source pages",
+    "description": "5 original PDF pages",
     "questions": [
       {
         "q": "Domain of exp(y) log x + x³/3 − x cos y over real inputs?",
@@ -973,7 +1723,7 @@
     "section": "semester3",
     "id": "s3-paper-55",
     "title": "Math III — Winter 2025 · Weekly collection",
-    "description": "Selected adaptations · 50 source pages",
+    "description": "50 original PDF pages",
     "questions": [
       {
         "q": "Extend f(x)=2x+6 from [0,4) with period 4 in this variant. Evaluate f(25.5).",
@@ -1033,7 +1783,7 @@
     "section": "semester3",
     "id": "s3-paper-56",
     "title": "Math III — 2024 · Quiz 1",
-    "description": "Selected adaptations · 1 source page",
+    "description": "1 original PDF pages",
     "questions": [
       {
         "q": "Hessian of cos(2y) − 2xy − 3x³ at (1,0)?",
@@ -1106,7 +1856,7 @@
     "section": "semester3",
     "id": "s3-paper-57",
     "title": "Math III — 2024 · Quiz 2",
-    "description": "Selected adaptations · 1 source page",
+    "description": "1 original PDF pages",
     "questions": [
       {
         "q": "Make (9/25,12/25,b) orthogonal to (12/25,16/25,−3/5). Find b.",
@@ -1166,7 +1916,7 @@
     "section": "semester3",
     "id": "s3-paper-58",
     "title": "Math III — 2024 · Quiz 3",
-    "description": "Selected adaptations · 2 source pages",
+    "description": "2 original PDF pages",
     "questions": [
       {
         "q": "Integrate 6ix − x exp(x) from 0 to 1.",
@@ -1239,7 +1989,7 @@
     "section": "semester3",
     "id": "s3-paper-60",
     "title": "ML Basic — WS 23 · Retry",
-    "description": "Selected adaptations · 6 source pages",
+    "description": "6 original PDF pages",
     "questions": [
       {
         "q": "Gaussian observation noise has precision β. Its contribution to predictive variance?",
@@ -1312,7 +2062,7 @@
     "section": "semester3",
     "id": "s3-paper-61",
     "title": "ML Basic — Basic methods · Written paper",
-    "description": "Selected adaptations · 3 source pages",
+    "description": "3 original PDF pages",
     "questions": [
       {
         "q": "For the symmetric matrix with rows (3,−2) and (−2,−1), what guarantees an orthonormal eigenbasis?",
@@ -1411,7 +2161,7 @@
     "section": "semester3",
     "id": "s3-paper-62",
     "title": "ML Supervised — Exam 2 · Q&A",
-    "description": "Selected adaptations · 28 source pages",
+    "description": "28 original PDF pages",
     "questions": [
       {
         "q": "Three successes and one failure at probability 0.5. Total negative log likelihood?",
@@ -1484,7 +2234,7 @@
     "section": "semester3",
     "id": "s3-paper-63",
     "title": "ML Supervised — January 2025 · Moodle review",
-    "description": "Selected adaptations · 10 source pages",
+    "description": "10 original PDF pages",
     "questions": [
       {
         "q": "Positive scores 0.1, 2, 1.5, −0.3. Negative scores −0.2, −0.8, −1.2, 0.9. ROC AUC rounded to two decimals?",
@@ -1544,7 +2294,7 @@
     "section": "semester3",
     "id": "s3-paper-64",
     "title": "ML Supervised — January 2024 · Part 2",
-    "description": "Selected adaptations · 12 source pages",
+    "description": "12 original PDF pages",
     "questions": [
       {
         "q": "Which split statistic is commonly aggregated for forest feature importance?",
@@ -1617,7 +2367,7 @@
     "section": "semester3",
     "id": "s3-paper-65",
     "title": "ML Supervised — January 2025 · Scanned paper",
-    "description": "Selected adaptations · 10 source pages",
+    "description": "10 original PDF pages",
     "questions": [
       {
         "q": "At fixed x the label distribution is N(μ,σ²) and independently trained predictions follow N(a,b²). Expected squared test loss?",
@@ -1677,7 +2427,7 @@
     "section": "semester3",
     "id": "s3-paper-66",
     "title": "ML Supervised — Supervised exams · Compilation",
-    "description": "Selected adaptations · 46 source pages",
+    "description": "46 original PDF pages",
     "questions": [
       {
         "q": "What is the shape of unregularized binary logistic negative log likelihood in linear weights?",
@@ -1763,7 +2513,7 @@
     "section": "semester3",
     "id": "s3-paper-67",
     "title": "ML Supervised — February 2024 · Kofler retry",
-    "description": "Selected adaptations · 7 source pages",
+    "description": "7 original PDF pages",
     "questions": [
       {
         "q": "Which sampling assumption supports estimating a fixed predictor’s population risk by average test loss?",
