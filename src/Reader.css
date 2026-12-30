@@ -1,0 +1,30 @@
+.study { text-align:left; color:var(--text-main); margin:24px auto; }
+.study a,.study button { color:var(--selected-text); text-decoration:none; font-weight:600; }
+.study a:hover,.study button:hover { text-decoration:underline; }
+.study h2 { margin:24px 0 16px; }
+.guides { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr)); gap:12px; margin-bottom:18px; }
+.guides a,.reader article { background:var(--bg-container); border:1px solid var(--border-color); border-radius:16px; padding:18px; }
+.guides strong { display:block; color:var(--text-main); margin-bottom:8px; }
+.guides span,.reader small { font-size:14px; }
+.reader { display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; align-items:start; }
+.reader aside { position:sticky; top:20px; max-height:90vh; overflow:auto; }
+.reader nav a,.reader button { display:block; padding:10px; font-size:15px; border-radius:8px; }
+.reader nav a { color:var(--text-main); }
+.reader nav [aria-current],.formula { background:var(--selected-bg); color:var(--selected-text); }
+.reader article { padding:clamp(18px,4vw,48px); font:normal 18px/1.76 system-ui; overflow-wrap:anywhere; min-width:0; }
+.reader h1 { font-size:clamp(26px,4vw,38px); line-height:1.16; margin:12px 0 24px; }
+.reader h3 { margin:26px 0 8px; font-size:20px; }
+.reader p { margin:0 0 22px; }
+.reader small { color:var(--text-muted); }
+.formula { overflow-x:auto; padding:6px 16px; border-radius:12px; }
+.formula .katex-display>.katex { width:max-content; margin:auto; }
+.checkpoint { border-left:4px solid var(--correct-border); background:var(--correct-bg); padding:14px 18px; border-radius:6px; }
+.reader footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:24px 0; border-bottom:1px solid var(--border-color); font-size:16px; }
+.reader button { background:none; border:0; cursor:pointer; text-align:left; }
+@media(max-width:760px) {
+  .reader { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .reader aside { position:static; }
+  .reader nav { display:flex; overflow:auto; }
+  .reader nav a { white-space:nowrap; }
+  .reader article { font-size:16px; }
+}

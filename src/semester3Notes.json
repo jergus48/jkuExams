@@ -1,156 +1,359 @@
 {
   "Algorithms": [
     [
-      "AVL repair",
-      "Draw the ordinary BST insertion first. Record height(left) − height(right) upwards. At magnitude two identify the two edges from the lowest broken ancestor toward the insertion. LL and RR require a single opposite rotation. For LR rotate the child left then the ancestor right. Mirror this for RL. In the WS25/26 tree, inserting 1 below 3 changes the subtree rooted at 7 to 3 with children 1 and 7. Check the inorder sequence before moving on."
+      "AVL rotations",
+      "Measure the height difference at each ancestor of the inserted leaf. Stop at the first magnitude two. Read the next two edges from that ancestor toward the insertion. Matching directions need one rotation. A zigzag needs a child rotation first.",
+      "BF(v)=h(v_L)-h(v_R)",
+      "Insert 30, 10, 20. The root is left-heavy while 10 is right-heavy. Rotate 10 left so that 20 takes its place. Rotate 30 right. The root is now 20 with children 10 and 30.",
+      "For deletion, a balanced heavy child calls for the single outer rotation. Continue checking ancestors because the subtree height may drop again."
     ],
     [
-      "Deletion",
-      "For two children copy the minimum from the right subtree, then splice out its original node, retaining its right child. Recompute heights through the root. When the heavy child has balance zero, use the outer single rotation. Redraw after deleting 52 before attempting 70 in the retry."
+      "Probing and collisions",
+      "First write each key’s home slot. With chaining, append to that bucket. With open addressing, generate a probe sequence until an available slot appears. Keep the table state after each insertion.",
+      "h_i(k)=(h_1(k)+i\\,h_2(k))\\bmod m",
+      "With m=10, home 3 and step 4, visit 3,7,1,5,9 and then 3 again. Five slots are inaccessible. A step of 3 reaches all ten because it is coprime to ten.",
+      "A deleted marker continues a lookup. A never-used slot ends it. When inserting, remember the first marker but keep looking for a duplicate key."
     ],
     [
-      "Hash tables",
-      "For 21,0,24,31,19,17 modulo 7 the home slots are 0,0,3,3,5,3. Chaining keeps collisions together. Linear probing yields [21,0,empty,24,31,19,17]. Double hashing visits (h₁+i·h₂) mod m. Require gcd(h₂,m)=1 for full coverage. A tombstone lets lookup continue past a deleted entry."
+      "Shortest paths",
+      "Maintain distance, predecessor and settled status. For Dijkstra repeatedly settle the minimum tentative distance and relax outgoing edges. For unit costs the FIFO order of BFS already processes distance layers.",
+      "d(v)\\gets\\min\\{d(v),d(u)+w(u,v)\\}",
+      "From A use AB=6, AC=2, CB=1 and BD=2. After A the tentative distances are 6 and 2. C improves B to 3. B reaches D at 5. Follow predecessors backwards to recover A,C,B,D.",
+      "A discovered vertex may still improve. A negative edge invalidates the general guarantee that a settled distance is final."
     ],
     [
-      "Graph traces",
-      "For Dijkstra maintain settled nodes, distances and predecessors. Start with zero at the source and infinity elsewhere. Settle the smallest tentative distance and relax each edge using d(u)+w. Nonnegative weights justify finalizing a node. In an unweighted graph use BFS for distances. Degree counts neighbors, closeness rewards short distances, betweenness sums fractions of shortest paths passing through a node. Split credit across tied shortest paths."
+      "Flow and residual graphs",
+      "Start with zero flow. Find a source-to-sink path of positive residual edges, take its smallest residual capacity and update every edge along the path. Backward traversal cancels earlier decisions. Stop when the sink becomes unreachable.",
+      "r(u,v)=c(u,v)-f(u,v),\\quad\\Delta=\\min_{e\\in P}r(e)",
+      "The exam segment 2→4→6 has capacities 13 and 17. Sending ten leaves 3 and 7 forward and ten units of cancellation capacity on each reverse edge. A subsequent path through both can add at most three.",
+      "To certify maximality mark vertices reachable in the final residual network. Sum original capacities leaving this set. The cut capacity must equal the net source flow."
     ],
     [
-      "Game trees",
-      "Label levels before calculating. MAX raises α, MIN lowers β. Prune when α ≥ β. With branches (3,7) then (2,9) under MIN, the first returns 3. Seeing 2 in the second proves it cannot improve the root. Record 2 as an upper bound if you skip 9."
+      "Centrality and communities",
+      "Degree measures immediate connectivity. Closeness uses distances to all other vertices. Betweenness credits a vertex for connecting other pairs. When comparing centralities, fix directedness, endpoints and normalization before counting.",
+      "C_B(v)=\\sum_{s<t,\\ s,t\\ne v}\\frac{\\sigma_{st}(v)}{\\sigma_{st}}",
+      "On the undirected path A–B–C–D, B lies between A and C and between A and D. Its raw score is 2. Its distances sum to 4, giving normalized closeness 3/4. D has zero betweenness.",
+      "In a diamond, each of two equally short routes contributes half. For edge-based community splitting, recompute scores after removing an edge."
+    ],
+    [
+      "Minimax and pruning",
+      "Label each level before evaluating any leaves. Pass up utility in the root player’s convention. MAX keeps the highest guaranteed lower bound α. MIN keeps the lowest upper bound β. Pass the current interval into each child.",
+      "V_{\\max}=\\max_i V_i,\\quad V_{\\min}=\\min_i V_i,\\quad\\alpha\\ge\\beta\\Rightarrow\\text{cut}",
+      "In the May retry, L minimizes 7 and 2. F now has a guaranteed 2. Its other child M sees 1, so even if the remaining leaf is 5, M cannot beat L. Skip that leaf. F returns 2.",
+      "A cutoff may establish only a bound. Record exactly which leaves were visited. Changing move order affects work, while the root value stays fixed."
     ]
   ],
   "Artificial Intelligence": [
     [
-      "Frontier bookkeeping",
-      "Write state, parent, depth, g and h for each occurrence. Distinguish generating from expanding. A FIFO queue finds the shallowest goal, a stack explores the last inserted successor. Iterative deepening repeats depth-limited DFS from limit zero. A path-cycle check and a global visited set can produce different fringes. The WS25/26 fringe containing three Fs requires tracking repeated occurrences."
+      "Agents and search models",
+      "Describe the performance measure, environment, actuators and sensors. Then specify state, initial state, applicable actions, transition, goal test and cost. A search node also stores the path that reached its state.",
+      "g(n')=g(n)+c(n,a,n')",
+      "In the two-room vacuum world the position has two choices and each dirt flag two. There are eight states and two goals. Starting on the left with both rooms dirty, clean, move right, clean reaches a goal in three steps.",
+      "An action against the wall creates a new search node but may leave the state unchanged. State exactly when duplicates are discarded."
     ],
     [
-      "Cost and heuristics",
-      "UCS orders by g, greedy by h and A* by g+h. Test goals when popped for cost search. Consistency h(u) ≤ c(u,v)+h(v) makes f nondecreasing. With an admissible inconsistent heuristic allow reopening on improved g. The maximum of admissible estimates remains admissible. Adding them can count a cost twice."
+      "Frontier traces",
+      "BFS removes the oldest entry. DFS removes the newest. Depth-limited DFS cuts off at a chosen depth. Iterative deepening repeats with increasing limits. With finite branching this finds a shallowest goal using depth-first memory.",
+      "N_{\\le d}=1+b+\\cdots+b^d=\\frac{b^{d+1}-1}{b-1}\\quad(b\\ne1)",
+      "Start with A. Generate B,C in that order. FIFO removes B. A stack pushed in the same order removes C. To expand alphabetically with a stack, push successors in reverse. Write the next-to-pop end above your trace.",
+      "Depth counts edges. A limit of two permits a goal test at depth two. Distinguish cutoff from exhaustive failure."
     ],
     [
-      "Games and learning",
-      "Minimax assumes an adversary. At chance nodes use probability-weighted values. In an MDP compute Q(s,a)=Σ P(s′ given s,a)[r+γV(s′)] and V(s)=max Q(s,a). For Q-learning move α of the way toward r+γ max Q(s′,·). With old Q=4, reward 2, next maximum 6, γ=.5 and α=.2, the new value is 4.2. At termination drop the future term."
+      "A* and heuristic design",
+      "UCS orders by accumulated cost. Greedy search orders by estimated cost to goal. A* combines both. Admissibility compares to the true remaining cost. Consistency compares across each edge and makes priority nondecreasing along paths.",
+      "f(n)=g(n)+h(n),\\qquad h(u)\\le c(u,v)+h(v)",
+      "Two frontier entries have (g,h) equal to (4,2) and (1,7). UCS selects the second. A* selects the first. If an edge of cost 1 connects the second to the first, the estimate 7 violates consistency because 7 exceeds 3.",
+      "For graph search with inconsistent admissible estimates, reopen improved states. Taking the maximum of admissible estimates is safe. Adding them needs a separate argument about overlapping cost."
     ],
     [
-      "Knowledge and probability",
-      "To prove a Wumpus conclusion add its negation to the KB and seek a contradiction. A breeze implying a disjunction of neighboring pits does not identify a particular pit. For a Bayes net multiply each local conditional, sum hidden variables, then normalize. Observing a chain’s middle node blocks it. Observing a collider or its descendant can open a path."
+      "Adversaries and chance",
+      "An opponent minimizing your utility leads to minimax. A known stochastic policy leads to an expectation. At a depth cutoff use an evaluation function and keep the sign convention fixed. Alpha–beta exploits the bounds supplied by ancestor decisions.",
+      "V_{\\text{chance}}=\\sum_i p_iV_i",
+      "A safe move returns 3. A gamble returns 10 with probability .4 and zero otherwise. Expected utility is 4, so a risk-neutral agent gambles. A minimizing opponent would force zero, making the safe move preferable.",
+      "A chance node cannot generally discard all remaining outcomes after one poor sample. Their probabilities and possible values still affect the mean."
     ],
     [
-      "Learning",
-      "Naive Bayes scores a class by log prior plus a sum of feature log likelihoods under conditional independence. A perceptron learns a linear separator. Hidden nonlinearities let networks combine regions. Convolution reuses a local filter at many positions. Distinguish shared parameters from the number of activations."
+      "Bellman backups and Q-learning",
+      "In an MDP a policy chooses actions. Evaluate a fixed policy using its choices. For control, maximize over available actions. Value iteration takes an expectation over transitions. Q-learning uses one observed transition and a step size.",
+      "Q\\gets Q+\\alpha[r+\\gamma\\max_{a'}Q(s',a')-Q]",
+      "With Q=4, α=.2, γ=.5, reward 2 and next maximum 6, the target is 5. The error is 1 and the new estimate is 4.2. If the same transition terminates the episode, the target is 2 and the update gives 3.6.",
+      "Keep immediate reward and future value separate. In synchronous value iteration every backup reads the previous iteration’s table."
+    ],
+    [
+      "Knowledge and entailment",
+      "Encode percept rules precisely. A biconditional gives implications in both directions. To prove a conclusion, add its negation and refute the combined clauses. A satisfying assignment instead supplies a counterexample.",
+      "KB\\models q\\iff KB\\land\\neg q\\text{ is unsatisfiable}",
+      "Suppose breeze B means P or Q. Observing B gives the clause P∨Q. Observing ¬P reduces this to Q. Without ¬P, a world with P true and Q false prevents entailment of Q.",
+      "Absence of evidence for a pit is insufficient to infer ¬Pit in classical logic. Distinguish unknown from false."
+    ],
+    [
+      "Bayesian networks",
+      "Write a conditional factor for each node given its parents. Substitute observed values, multiply relevant factors, sum over hidden variables, then divide by the sum of the remaining query scores.",
+      "P(x_1,\\ldots,x_n)=\\prod_i P(x_i\\mid\\mathrm{pa}_i)",
+      "For rain prior .2, wet probability .9 with rain and .1 without it, wet scores are .18 and .08. Posterior rain probability is .18/.26≈.692. The denominator includes both possible explanations.",
+      "Observing the middle of a chain or fork blocks that path. A collider blocks it until the collider or one of its descendants is observed. Check every path before claiming independence."
+    ],
+    [
+      "ID3 and classification",
+      "ID3 evaluates how much a split reduces label uncertainty. Compute class proportions at the parent, then each child’s entropy and the size-weighted average. Naive Bayes instead compares class priors times conditional feature likelihoods.",
+      "IG(Y;X)=H(Y)-\\sum_xP(x)H(Y\\mid X=x)",
+      "Eight samples split 4 positive and 4 negative. A feature creates a pure positive group of two and a group of six with two positives. Gain is 1−.75×.918≈.311 bits.",
+      "Use zero contribution for a zero-probability class. Information gain can favor identifiers with many distinct values. Validate a tree on unseen cases."
     ]
   ],
   "Computational Logic": [
     [
-      "Propositional proofs",
-      "For validity start a tableau with the negation. Expand conjunctions on one branch and split disjunctions. Every branch needs complementary literals to close. An open saturated branch supplies a countermodel. In DPLL propagate units until stable, branch on an unassigned variable and backtrack on an empty clause. An empty set of clauses is satisfied."
+      "Tableaux and model counting",
+      "To test validity start with the negation. Expand conjuncts together and split disjuncts. Close a branch on complementary literals. A fully expanded open branch yields a partial satisfying assignment.",
+      "A\\Rightarrow B\\equiv\\neg A\\lor B",
+      "In the 2025 formula a and b are forced. The clauses c∨d and ¬c∨d force d by resolution. Both values of c work, giving two models. A truth table would examine sixteen assignments.",
+      "Open branches can overlap. Count distinct complete valuations when asked for models."
     ],
     [
-      "Resolution and interpolation",
-      "Resolve one complementary pair per step and retain all other literals. To eliminate a variable combine every positive occurrence with every negative occurrence, keep pivot-free clauses and discard tautologies. For inconsistent A and B an interpolant I uses shared symbols only, A entails I and I ∧ B is inconsistent. For A=(p ∨ q) ∧ ¬p and B=¬q take I=q."
+      "Resolution and SAT",
+      "Resolve a single complementary pair. For unit propagation delete satisfied clauses and remove falsified literals. If no unit remains, DPLL branches. CDCL analyzes a conflict to learn a clause and can jump past irrelevant decisions.",
+      "\\frac{C\\lor p\\qquad D\\lor\\neg p}{C\\lor D}",
+      "Use a, ¬a∨b, ¬b∨c, ¬c. Propagating a forces b and then c. Resolve c against ¬c to derive the empty clause. Each step can be checked against two parent clauses.",
+      "An empty clause is false. An empty conjunction of clauses is true. Dropping every complementary pair in a single resolution step is unsound."
     ],
     [
-      "Terms and equality",
-      "Matching binds pattern variables only. Unification binds both sides. Decompose equal heads, reject clashing symbols and reject X=f(X) by the occurs check. Apply each binding to outstanding equations. Termination plus confluence gives unique normal forms. For equality reasoning replace equals inside contexts, respecting the substitution used to match the subterm."
+      "Elimination and interpolation",
+      "To eliminate a propositional variable resolve all positive occurrences against all negative ones. Retain unaffected clauses. Remove the pivot clauses and discard tautological resolvents. The result describes assignments extendible to the eliminated variable.",
+      "A\\models I,\\quad I\\land B\\models\\bot,\\quad V(I)\\subseteq V(A)\\cap V(B)",
+      "For A=(p∨q)∧¬p, eliminate p to get q. With B=¬q∧r, the interpolant q uses only the common symbol. Check that A forces it and that B rules it out.",
+      "Logical equivalence over every original variable is stronger than preserving the existence of an extension. Test the requested property."
     ],
     [
-      "First-order refutation",
-      "Rename bound variables apart. Push negations through quantifiers, swap ∀ and ∃ under negation, then introduce fresh Skolem functions of preceding universals. Skolemization preserves satisfiability. Standardize clauses apart before resolving. Gilmore uses ground instances. For p(X) ∨ p(Y) choose equal arguments to force each of p(a),p(b),p(c)."
+      "Unification and rewriting",
+      "Decompose equal outer symbols. Orient equations toward a variable, check that it does not occur inside its replacement and substitute throughout remaining equations. Matching only permits changes on the pattern side.",
+      "f(g(X,Y),X)=f(Z,h(h(Y)))",
+      "The second arguments force X=h(h(Y)). Substitute this into the first arguments to obtain Z=g(h(h(Y)),Y). Y stays free. Applying both bindings gives identical terms, proving the substitution works.",
+      "A clash between different function heads fails immediately. In rewriting, termination ensures a normal form exists and confluence makes it unique."
     ],
     [
-      "Theories",
-      "Completeness of a theory means every sentence or its negation follows. Decidability asks for a terminating decision procedure. In dense linear orders ∃x(z < x ∧ x < y) reduces to z < y. Over integers the adjacent pair 2,3 breaks this argument. For polynomial reduction fix a monomial order before extracting leading terms."
+      "Skolemization and Herbrand instances",
+      "Eliminate arrows, push negations inward and rename bound variables apart. Replace each existential variable with a fresh function of preceding universal variables. An existential with no dependencies becomes a fresh constant.",
+      "\\forall x\\exists y\\forall z\\,P(x,y,z)\\leadsto\\forall x\\forall z\\,P(x,f(x),z)",
+      "From p(X)∨p(Y), set X=Y=a to force p(a). Repeat for b and c. The clause ¬p(a)∨¬p(b)∨¬p(c) then fails. This finite set of ground instances proves inconsistency.",
+      "Skolemization preserves satisfiability in an expanded signature. In first-order resolution rename variables of separate clauses apart before unifying."
+    ],
+    [
+      "Description logic",
+      "An ABox records assertions about individuals. A TBox describes concept inclusions. Expand a conjunction at the same individual. A universal restriction propagates along every matching edge. An existential needs a witness.",
+      "\\left(\\forall r.D\\right)(a)\\land r(a,b)\\Rightarrow D(b)",
+      "In the 2024 paper a has r-successors b,c,d. Put D on all three. The assertion d belongs to ∃s.¬D can use a fresh s-successor e with ¬D. The positive and negative assertions concern different individuals.",
+      "A universal restriction alone creates no successors. A clash requires opposing labels on the same individual. Check new edges against previously expanded universal restrictions."
+    ],
+    [
+      "Theories and quantifier elimination",
+      "A theory is closed under consequence. Completeness decides each sentence semantically. Decidability requires an algorithm. In an unbounded dense order a point exists strictly between any two ordered, distinct endpoints.",
+      "\\exists x\\,(z<x\\land x<y)\\iff z<y",
+      "For every y require either z<x<y or y<w and y<x for some x. Substitute y=w to see z<w is necessary. For y below w use unboundedness. Otherwise pick x between z and y. This proves sufficiency.",
+      "Over integers the interval (2,3) is empty. Always identify the background theory before eliminating a quantifier."
     ]
   ],
   "Computer Vision": [
     [
-      "Capture and noise",
-      "Use N=f/D. Doubling N quarters the aperture area at fixed f. Photon counts with mean λ have standard deviation √λ, so quadrupling exposure doubles shot-limited SNR. Bayer samples measure one color per site. Demosaicing estimates missing channels. Check the direction of a radial distortion map before assigning a sign to k₁."
+      "Exposure and sensor noise",
+      "The f-number relates focal length to entrance pupil diameter. At fixed focal length and exposure time, collected light scales with pupil area. Independent photon arrivals produce shot noise with variance equal to expected count.",
+      "N=f/D,\\quad \\mathrm{SNR}_{\\text{shot}}=\\sqrt{\\lambda}",
+      "An 80 mm f/4 lens has diameter 20 mm. Closing to f/8 halves the diameter and quarters the count. If the original count was 400 photons, the shot-limited SNR drops from 20 to 10.",
+      "Demosaicing estimates missing color samples from neighbors. Linearization compensates for a nonlinear response. Identify the operation requested before reasoning about pixel values."
     ],
     [
-      "Projection and stereo",
-      "In camera coordinates u=fₓX/Z+cₓ and v=fᵧY/Z+cᵧ. Orthographic projection drops depth division. In rectified stereo Z=fB/d, so a one-pixel error matters more at small disparities. At f=800 px, B=.1 m and d=20 px, depth is 4 m. For structure from motion count two scalar observations per visible camera–point pair."
+      "Projection and transforms",
+      "Transform world points into the camera frame before projecting. Intrinsics map normalized coordinates to pixels. A rigid motion preserves distances. An affine transform allows shear and anisotropic scale. Projective mappings can send parallel lines to a finite intersection.",
+      "u=f_xX/Z+c_x,\\qquad v=f_yY/Z+c_y",
+      "At X=2, Z=8, focal length 400 px and principal x=320, the image coordinate is 420. Doubling depth moves it to 370. Under orthographic projection depth alone would not move the image point.",
+      "A distortion coefficient’s sign depends on the mapping direction. Write whether the polynomial maps ideal coordinates to measured ones or performs correction."
     ],
     [
-      "Filtering and features",
-      "Blur before subsampling to limit aliasing. A normalized smoothing kernel preserves constant regions. Convolution flips the kernel, correlation uses it as given. Compute gradients after smoothing. The local sum of gradient outer products has two small eigenvalues in a flat patch, one large on an edge, two large at a corner. Harris uses det M − k(trace M)²."
+      "Stereo and reconstruction",
+      "A pixel defines a ray. Projecting it into another view gives an epipolar line. Rectification makes corresponding rows align. Triangulate using focal length in pixels, baseline in physical units and disparity in pixels.",
+      "Z=fB/d,\\qquad |\\delta Z|\\approx fB|\\delta d|/d^2",
+      "At 800 px and baseline .1 m, disparity 20 px gives 4 m. At 10 px depth doubles and sensitivity to a one-pixel error quadruples. Three views of 20 visible points give 120 scalar measurements.",
+      "Measurements can be dependent. Counting equations alone cannot rule out geometric degeneracy or the scale ambiguity of monocular reconstruction."
     ],
     [
-      "Segmentation and learning",
-      "Thresholding separates intensities. K-means alternates nearest-center assignments and mean updates, decreasing or preserving squared distortion. Include scaled position features for spatial compactness. For a convolution layer output width is floor((W+2P−K)/S)+1 at dilation one. A 3×3 filter spanning RGB has 27 weights plus one bias."
+      "Sampling and filtering",
+      "Smooth before reducing sampling density to suppress aliasing. Correlation slides the original mask. Convolution flips it. Normalized smoothing preserves a constant image and a zero-sum derivative mask removes the constant component.",
+      "\\mathcal F(f*g)=\\mathcal F(f)\\mathcal F(g)",
+      "For signal values 1,3,6 and mask −1,0,1, correlation at the center gives 5. Convolution gives −5. The two operations agree for a symmetric Gaussian mask.",
+      "Direct deconvolution divides by the blur spectrum. Frequencies with tiny denominators amplify noise. A difference of nearby Gaussian scales approximates a scaled Laplacian of Gaussian."
     ],
     [
-      "Optical flow",
-      "Linearize brightness constancy to Iₓu+Iᵧv=−Iₜ. One equation leaves tangential motion ambiguous. Lucas–Kanade stacks equations in a window assuming common motion. Two strong gradient directions stabilize least squares. For large shifts solve coarse to fine and warp before refinement. Occlusion breaks correspondence."
+      "Features and optical flow",
+      "Linearize brightness constancy over a short interval. Lucas–Kanade assumes a common displacement in a window and stacks one equation per pixel. The structure tensor reveals whether the local system constrains both components.",
+      "I_xu+I_yv=-I_t,\\qquad A^TA\\,\\mathbf v=-A^T\\mathbf I_t",
+      "For gradients (2,0),(0,1) and temporal changes −4,1 the equations give u=2 and v=−1. If all gradients are horizontal only u is constrained. A corner supplies two strong directions.",
+      "Coarse-to-fine warping makes large displacements smaller at coarse levels. It cannot restore a correspondence hidden by occlusion."
+    ],
+    [
+      "Segmentation and detection",
+      "K-means alternates assignment to the nearest center and recomputation of means. Graph methods encode pairwise similarities in an affinity matrix. For detection, intersect the boxes first, then divide by the union and suppress redundant lower-scoring boxes.",
+      "\\operatorname{IoU}(A,B)=\\frac{|A\\cap B|}{|A|+|B|-|A\\cap B|}",
+      "Two 10×10 boxes overlap by 6×10. Intersection is 60 and union 140, giving .429. At threshold .5 this pair survives ordinary greedy suppression. At .4 the lower-scoring box is removed within the class.",
+      "K-means depends on initialization. A dense affinity matrix for 1000 pixels stores one million entries even when symmetric."
+    ],
+    [
+      "Visual learning",
+      "A convolution reuses filters across locations. Pooling reduces spatial resolution. A residual block adds a shortcut. A vision transformer converts image patches into tokens with position information. A radiance field predicts density and view-dependent appearance.",
+      "W_{\\rm out}=\\left\\lfloor\\frac{W+2P-K}{S}\\right\\rfloor+1",
+      "With width 32, no padding, kernel 5 and stride 2 the output width is 14. Sixteen such filters on RGB with one bias each require 16×(75+1)=1216 parameters.",
+      "Count filter parameters separately from activations. Rendering a scene predicts images. Fitting a scene from images solves the inverse problem."
     ]
   ],
   "Math III": [
     [
-      "Limits and differentiability",
-      "Check vector limits coordinatewise. In the sample, (1+2/k)^(3k) tends to e⁶, the rational coordinate tends to 3 and the alternating term divided by k+1 tends to zero. For multivariable limits two paths can disprove existence. To prove zero bound the absolute error by a function of radius tending to zero."
+      "Sequences and limits",
+      "In finite dimensions check each coordinate. Use logarithms for expressions approaching one raised to a growing power, divide rational terms by the leading power, and bound alternating terms by their absolute value.",
+      "\\lim_{k\\to\\infty}(1+a/k)^{bk}=e^{ab}",
+      "In the sample sequence the first coordinate tends to e⁶. Dividing the second by k² gives (3+2/k)/(1+1/k²)→3. The third is bounded in magnitude by 1/(k+1), giving the vector limit (e⁶,3,0).",
+      "For functions of several variables, two paths with different limits disprove existence. Agreement on lines alone cannot prove existence. Seek a direction-independent bound in the radius."
     ],
     [
-      "Tangent and Taylor",
-      "At a use f(a)+∇f(a)·h for the tangent plane. Add ½ hᵀH(a)h for order two. The off-diagonal term occurs twice inside the quadratic form. For a vector map stack output gradients as rows. Compose Jacobians in outer-to-inner order, evaluating the outer derivative at the inner output."
+      "Differentiability and tangent planes",
+      "Find the domain first. Sums and compositions of smooth functions are smooth wherever defined. At an exceptional point compute difference quotients from the definition. Total differentiability requires the error after linearization to be small compared with the displacement norm.",
+      "f(a+h)=f(a)+Df(a)h+o(\\|h\\|)",
+      "For exp(y)log x+x³/3−x cos y the domain is x>0. At (1,0) the value is −2/3 and both partials are zero. The tangent plane is horizontal. For the sample radical on the x axis, abs(x)/x has opposing one-sided limits.",
+      "Partial derivatives existing along coordinate axes alone cannot guarantee differentiability. Continuous partials in an open neighborhood suffice."
     ],
     [
-      "Extrema on sheets 5–8",
-      "Solve ∇f=0 in the interior. Positive definite Hessian gives a strict local minimum, indefinite gives a saddle. A zero eigenvalue may leave the test inconclusive. For a regular boundary g=0 solve ∇f=λ∇g together with g=0. Include corners and singular points. Compare values on compact feasible sets. For xy on the unit circle the extrema are ±1/2 at x=±y."
+      "Jacobians and directions",
+      "For a vector map put component gradients in rows. Multiply Jacobians in outer-to-inner order. The unit direction of greatest decrease is the negative normalized gradient at a nonstationary point. The directional derivative is its scalar rate.",
+      "D(g\\circ f)(a)=Dg(f(a))Df(a),\\quad D_uf=\\nabla f\\cdot u",
+      "For f=(x²,xy) and g(u,v)=u+2v at (1,3), the Jacobian rows are (2,0) and (3,1). Multiply by (1,2) on the left to get (8,2). Direct differentiation of x²+2xy agrees.",
+      "Normalize a direction before reporting a rate per unit length. At gradient zero there is no unique steepest direction from first-order information."
     ],
     [
-      "Basis and projection",
-      "Encode P₃ by coefficients in order 1,x,x²,x³ and check rank four. For orthonormal columns Q, projection is QQᵀv. Gram–Schmidt removes earlier projections before normalization. For a polynomial p and eigenpair Av=λv, p(A)v=p(λ)v. Distinct eigenvalues may merge under p."
+      "Taylor and Hessians",
+      "Evaluate the function, gradient and Hessian at the same center. Expand in displacements from that center. Continuous second partials give a symmetric Hessian. The mixed term occurs twice inside the quadratic form.",
+      "T_2(a+h)=f(a)+\\nabla f(a)^Th+\\tfrac12 h^TH(a)h",
+      "For cos(2y)−2xy−3x³ at (1,0), the value is −2, gradient (−9,−2) and Hessian rows (−18,−2),(−2,−4). The quadratic correction is −9h₁²−2h₁h₂−2h₂².",
+      "The Hessian classifies an unconstrained critical point only after verifying a zero gradient. A singular semidefinite Hessian can leave the result undecided."
     ],
     [
-      "Integration and Fourier",
-      "Sketch slices before integrating. For 12xy with x from 2y²−1 to √(1−y²), integrate x to get 6y[(1−y²)−(2y²−1)²]. Integrating y from 0 to 1 gives 1/2. For period one use ∫₀¹ f(x)exp(−2πikx) dx. Treat k=0 separately. For g=πx integration by parts gives ĝ(2)=i/4."
+      "Constrained extrema",
+      "For a continuous function on a compact set, list interior critical points, smooth boundary candidates, corners and singular points. At regular equality constraints the gradient is perpendicular to the tangent space. Compare objective values across all candidates.",
+      "\\nabla f=\\lambda\\nabla g,\\qquad g=0",
+      "For xy on the unit circle the equations are y=2λx and x=2λy. Neither coordinate can vanish at a solution. Thus 4λ²=1 and y=±x. The maximum is 1/2 and the minimum −1/2.",
+      "Dividing by an unknown can erase solutions. Check zero cases first. On an open domain a supremum may never be attained."
+    ],
+    [
+      "Bases and orthogonality",
+      "Represent polynomials by coefficient columns. In P₃ four independent columns form a basis. For a general inner product check symmetry or conjugate symmetry, linearity and positive definiteness. Construct an orthogonal basis by subtracting projections.",
+      "u_k=v_k-\\sum_{j<k}\\frac{\\langle v_k,u_j\\rangle}{\\langle u_j,u_j\\rangle}u_j",
+      "On [−1,1] with integral inner product, orthogonalize 1,x,x². Odd powers integrate to zero. The projection of x² on 1 is (2/3)/2=1/3, giving the third vector x²−1/3.",
+      "For M(f,g)=max(fg), set f=x and g=1. Both M(f,g) and M(−f,g) equal one, contradicting linearity."
+    ],
+    [
+      "Integration and Fourier series",
+      "Sketch the region and integrate the inner variable with the other fixed. For period one, split at every jump. Compute the mean separately, then integrate nonzero modes by parts. With real data coefficients at opposite frequencies are conjugates.",
+      "\\widehat f(k)=\\int_0^1 f(x)e^{-2\\pi ikx}\\,dx",
+      "For g=πx and k=2, the exponential agrees at both endpoints. Integration by parts leaves −π/(4πi)=i/4. For −12x²+12x−3 the mean is −4+6−3=−1.",
+      "For a piecewise smooth periodic function the Fourier series at a jump takes the midpoint of the one-sided limits. For levels −1/2 and −3/2 this gives −1."
     ]
   ],
   "ML Basic": [
     [
-      "Data and selection",
-      "Start with the sampling unit. Split by patient if multiple rows describe one patient. Fit imputation, scaling and gene selection inside training folds. In nested CV the inner loop selects hyperparameters and the outer loop estimates performance of the entire selection procedure. Five repeated two-way swaps give ten fits per fixed candidate."
+      "Exploratory analysis",
+      "Identify the unit of observation before interpreting a distribution. Check scale, missingness and influential cases. A boxplot summarizes quartiles and tails. A violin adds a smoothed density. A scatterplot can reveal structure hidden by correlation.",
+      "r=\\frac{\\sum_i(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum_i(x_i-\\bar x)^2\\sum_i(y_i-\\bar y)^2}}",
+      "For x=−2,−1,0,1,2 and y=x², the centered products cancel in opposite pairs. Correlation is zero although x determines y exactly. For 1,2,3,4,100 the mean is 22 and median 3.",
+      "Zero correlation only rules out linear association in this calculation. A constant variable makes the Pearson denominator zero."
     ],
     [
-      "Summaries and regression",
-      "A boxplot shows quartiles and flags extremes. A violin adds density shape. Pearson r measures linear association. Symmetric x and y=x² can have r=0. Simple least squares gives slope cov(x,y)/var(x) and intercept ȳ−slope·x̄. Inspect residuals for curvature and changing variance."
+      "Linear models and features",
+      "Least squares minimizes the sum of squared residuals. With an intercept the fitted line passes through the sample means. A feature transformation can bend the fitted function while keeping it linear in the unknown coefficients.",
+      "\\hat\\beta_1=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2},\\qquad\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x",
+      "For x=0,1,2 and y=1,2,5, the centered cross-product sum is 4 and squared deviation sum 2. Slope is 2 and intercept 2/3. The residuals sum to zero.",
+      "A curved residual pattern suggests missing structure. Feature selection must happen within training folds even if a single ranking seems convenient."
     ],
     [
-      "Probability identities",
-      "LOTUS computes E[g(X)] by integrating g against the density of X. For the tower identity expand Σₖ P(k) Σₜ tP(t given k), combine probabilities and sum over k. Jensen gives g(E[X]) ≤ E[g(X)] for convex g. Markov bounds P(X≥a) by E[X]/a for nonnegative X and positive a."
+      "Bayes and generative models",
+      "Write down the target conditional before inserting numbers. A generative classifier models class priors and class-conditional inputs. A discriminative classifier can estimate the posterior directly. Normalize joint scores across every mutually exclusive class.",
+      "P(C_i\\mid x)=\\frac{P(x\\mid C_i)P(C_i)}{\\sum_jP(x\\mid C_j)P(C_j)}",
+      "The cigar problem has joint probabilities .53×.095=.05035 and .47×.017=.00799. The male posterior is .05035/.05834≈.863. The smoking likelihood and the posterior answer different questions.",
+      "Check whether events form a partition. If only marginals .7 and .5 are known, the intersection ranges from .2 to .5. Independence would select .35."
     ],
     [
-      "Uncertainty",
-      "Gaussian precision β gives noise variance 1/β. For posterior weights with covariance S the prediction variance is 1/β + φᵀSφ. The latter shrinks in well-observed directions. Bootstrap by resampling observations with replacement and recomputing the statistic. Correlated observations require preserving groups."
+      "Expectation and inequalities",
+      "LOTUS integrates a transformed value against the original distribution. Iterated expectation averages conditional means. To prove the tower identity expand the conditional mean, multiply by group probability and sum out the grouping variable.",
+      "\\mathbb E[g(X)]=\\int g(x)p_X(x)\\,dx,\\qquad\\mathbb E[\\mathbb E(T\\mid K)]=\\mathbb E(T)",
+      "For standard normal Z, symmetry gives twice the positive half integral of z times the density. Substitute u=z²/2. The remaining exponential integrates to one, giving √(2/π).",
+      "Jensen puts a convex function of the mean below the mean of the function. Markov needs a nonnegative variable and positive threshold. A mean of 4 bounds the probability of at least 10 by .4."
     ],
     [
-      "Exam essays",
-      "For each finding give the claim, assumptions, a tiny example and a consequence. For eigenvectors sketch v and Av on the same line. For the paper’s symmetric matrix solve λ²−2λ−7=0 to get 1±2√2. Orthogonal eigenvectors give new axes. For a covariance matrix the largest eigenvalue identifies maximum projected variance."
+      "Eigenvectors and uncertainty",
+      "An eigenvector keeps its direction up to sign and scale. Symmetric real matrices have orthonormal eigenbases. Covariance eigenvectors give principal directions and eigenvalues measure variance along them. For random linear weights, uncertainty depends on the feature direction.",
+      "\\operatorname{Var}(y\\mid x,D)=\\beta^{-1}+\\phi(x)^TS\\phi(x)",
+      "The exam matrix with rows (3,−2),(−2,−1) has trace 2 and determinant −7. Solve λ²−2λ−7=0 to get 1±2√2. It is diagonalizable, but the negative eigenvalue rules it out as a covariance matrix.",
+      "Gaussian precision β is reciprocal variance. In the predictive formula the first term represents observation noise and the second uncertainty in weights of covariance S."
+    ],
+    [
+      "Risk and model selection",
+      "Population risk averages loss over future data. Empirical risk averages observed losses. In nested cross-validation tune within each outer training set and evaluate its selected model on the untouched outer test fold. Group related measurements together.",
+      "\\widehat R(f)=\\frac1n\\sum_{i=1}^n L(y_i,f(x_i))",
+      "Five outer folds, four inner folds and three candidates require 60 inner fits plus five outer refits. In 5×2 CV one fixed candidate gets ten fits by swapping the two halves in each of five repetitions.",
+      "Bootstrap samples draw with replacement. Resample entire clusters when rows within a cluster are dependent. Report the source of variability represented by an error bar."
     ]
   ],
   "ML Supervised": [
     [
-      "Risk and ranking",
-      "Expected squared error at fixed input decomposes into noise, squared bias and prediction variance under independent test noise. Under equal misclassification costs choose the largest posterior. ROC plots sensitivity against false-positive rate as the threshold varies. For AUC compare each positive with each negative, giving half credit for ties."
+      "Bias, variance and Bayes risk",
+      "Fix an input. Average predictions over possible training sets and labels over the data-generating process. Add and subtract the mean prediction. Under independent test noise the cross terms vanish. The Bayes predictor for squared loss is the conditional mean.",
+      "\\mathbb E[(Y-\\hat f)^2]=\\sigma^2+(\\mu-\\mathbb E\\hat f)^2+\\operatorname{Var}(\\hat f)",
+      "With label mean 2, noise SD .5, prediction mean 4 and variance 2.5, expected loss is .25+4+2.5=6.75. Under zero-one loss choose the most probable class instead.",
+      "Square a standard deviation once. A quantity already given as variance enters the decomposition directly."
+    ],
+    [
+      "ROC and threshold metrics",
+      "Sort scores from high to low. Crossing a positive moves the ROC vertically and crossing a negative moves it horizontally. For AUC compare every positive score against every negative score. Count half for ties.",
+      "\\mathrm{AUC}=\\frac{N_{\\rm wins}+N_{\\rm ties}/2}{n_+n_-}",
+      "In the 2025 review, positives .1,2,1.5,−.3 beat respectively 3,4,4,2 of the negatives −.2,−.8,−1.2,.9. The total is 13/16=.8125. Enter .81 when two decimals are requested.",
+      "Precision uses predicted positives as denominator. Recall uses actual positives. A strictly increasing score transformation preserves the ROC ranking but can change decisions at a fixed threshold."
     ],
     [
       "Neighbors and margins",
-      "Small k makes nearest neighbors sensitive to local noise. Scale features inside the training fold. For SVMs hinge loss is max(0,1−yf(x)). A correctly classified point can still violate the margin. Larger C increases the penalty for violations relative to the weight norm. Kernels replace inner products in the dual."
+      "Standardize using training statistics before distance comparisons. Small k tracks local noise. Large k smooths class boundaries. A linear SVM trades norm against margin violations. Only observations with active constraints can carry nonzero dual weight.",
+      "\\min_{w,b}\\ \\tfrac12\\|w\\|^2+C\\sum_i\\max(0,1-y_i(w^Tx_i+b))",
+      "Signed scores 1.4,.4,−.3 have losses 0,.6,1.3. The second point is classified correctly but lies inside the margin. Raising C increases the relative price of violations.",
+      "For canonical scaling the distance from the boundary to one margin is 1/‖w‖. The distance between both margins is twice that."
     ],
     [
-      "Ensembles",
-      "Random forests average bootstrap trees using random feature subsets to reduce correlation. For equal variance v and pair correlation ρ, variance of the mean is v[ρ+(1−ρ)/M]. Boosting fits sequential corrections. Squared-loss gradient boosting fits residuals. AdaBoost increases relative weight on mistakes."
+      "Decision trees and forests",
+      "Compute impurity from class fractions in each node. A split reduces the parent impurity by the sample-weighted child impurity. For global importance multiply the local gain by the fraction reaching the node. Forests average randomized trees.",
+      "G=1-\\sum_c p_c^2,\\quad\\Delta G=G_P-\\frac{n_LG_L+n_RG_R}{n_P}",
+      "One positive and five negatives give G=1−1/36−25/36=5/18. A perfect split removes that impurity. If six of twelve observations reach this node the global decrease is 5/36.",
+      "Bagging reduces variance most when errors differ. For M equal-variance predictors with pair correlation ρ, the variance multiplier is ρ+(1−ρ)/M."
     ],
     [
-      "Likelihood and gradients",
-      "Binary logistic prediction is σ(wᵀx+b). Differentiate cross entropy to get (p−y)x for weights. With y=1, p=.25 and x=2 the gradient is −1.5, so descent increases the weight. Sum negative log probabilities for total loss. Average only when asked for mean loss."
+      "Boosting",
+      "Fit weak learners sequentially. In binary AdaBoost use weighted classification error. Increase relative weight on mistakes and normalize. Gradient boosting fits a function to the negative derivative of the current loss at each training prediction.",
+      "\\alpha_t=\\tfrac12\\log\\frac{1-\\epsilon_t}{\\epsilon_t},\\qquad w_i'\\propto w_i e^{-\\alpha_t y_i h_t(x_i)}",
+      "For error .2, α=ln 2. Mistakes double in weight and correct examples halve before normalization. The error group now has mass .4/(.4+.4)=.5. Under half squared loss, negative gradients are residuals.",
+      "The learner vote is zero at error .5. In gradient boosting distinguish the residual target from the learning rate multiplying the fitted correction."
     ],
     [
-      "Networks",
-      "Cache preactivations and activations separately. Backpropagate Wᵀδ then multiply by the local activation derivative. Sum contributions at shared nodes. For an RNN reuse the same weights across time and sum their gradients. Repeated Jacobian products can shrink or explode. Residual blocks add an identity path, contributing I to the block Jacobian."
+      "Likelihood and logistic regression",
+      "For independent examples multiply their assigned probabilities. Taking negative logs turns the product into a sum. For binary logits apply the sigmoid and differentiate cross entropy. The Hessian is positive semidefinite because each weight p(1−p) is nonnegative.",
+      "\\ell=-y\\log p-(1-y)\\log(1-p),\\quad\\nabla_w\\ell=(p-y)x",
+      "For three successes and one failure the log likelihood is 3 log p + log(1−p). Set 3/p−1/(1−p)=0 to get .75. At .5 total negative log likelihood is 4 log 2≈2.773.",
+      "Averaging divides the gradient by sample count. Convexity alone does not ensure a finite minimizer on separable data."
+    ],
+    [
+      "Backpropagation and Jacobians",
+      "Store preactivations and outputs separately. Start at the loss. For a linear layer propagate the transpose of the weight matrix. Multiply componentwise by the local activation derivative. Sum contributions at a node used by several branches.",
+      "\\delta_\\ell=(W_{\\ell+1}^T\\delta_{\\ell+1})\\odot f'(z_\\ell),\\quad\\nabla_{W_\\ell}L=\\delta_\\ell a_{\\ell-1}^T",
+      "A hidden ReLU has input 2 and weight 3, then output weight 4. With output error derivative .5, the hidden derivative is 2 and its weight gradient is 4. A negative preactivation would block this path.",
+      "Check that each gradient has its parameter’s shape. Use original weights for every derivative before updating any layer."
+    ],
+    [
+      "Convolution and recurrence",
+      "Convolution shares a filter over space. An RNN shares its transition over time. Unroll the network, evaluate states in order and sum gradients from all uses of a shared weight. A residual branch contributes an identity path to the Jacobian.",
+      "h_t=\\tanh(Wx_t+Uh_{t-1}+b)",
+      "Take scalar W=1, U=.5, b=0, h₀=0 and inputs 1,0. Then h₁≈.762 and h₂=tanh(.381)≈.363. A zero second input can still yield a nonzero state.",
+      "Repeated Jacobian products may shrink or explode. For convolution count each shared weight once, even though its gradient accumulates over many positions."
     ]
   ]
 }

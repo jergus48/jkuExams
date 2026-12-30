@@ -1,3 +1,4 @@
+import Reader, { StudyIndex } from "./Reader";
 import semester3 from "./semester3.json";
 import studyNotes from "./semester3Notes.json";
 import { useState, useEffect } from "react";
@@ -8080,7 +8081,25 @@ export default function App() {
     return saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   });
 
-  const [activeSection, setActiveSection] = useState(null);
+  const [route, setRoute] = useState(window.location.hash);
+  const [activeSection, setActiveSection] = useState(() =>
+    route.startsWith("#study/") || route === "#semester3" ? "semester3" : null
+  );
+  useEffect(() => {
+    function navigate() {
+      const hash = window.location.hash;
+      setRoute(hash);
+      setActiveQuizId(null);
+      setActiveSection(hash.startsWith("#study/") || hash === "#semester3" ? "semester3" : null);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  function leaveSection() {
+    if (window.location.hash.startsWith("#study/") || window.location.hash === "#semester3") window.location.hash = "";
+    setActiveSection(null);
+  }
 
   const [progress, setProgress] = useState(loadProgress);
 
@@ -8229,7 +8248,7 @@ export default function App() {
           {SECTIONS.map(section => {
             const count = QUIZ_BANK.filter(q => getSection(q) === section.id).length;
             return (
-              <div key={section.id} onClick={() => setActiveSection(section.id)} className="quiz-card">
+              <div key={section.id} onClick={() => section.id === "semester3" ? window.location.hash = "semester3" : setActiveSection(section.id)} className="quiz-card">
                 <div className="quiz-card-inner">
                   <div>
                     <div className="quiz-card-title">{section.icon} {section.title}</div>
@@ -8245,6 +8264,8 @@ export default function App() {
         </div>
       </div>
     );
+  } else if (!activeQuizId && activeSection === "semester3" && route.startsWith("#study/")) {
+    mainContent = <Reader route={route} papers={semester3} startQuiz={startQuiz} />;
   } else if (!activeQuizId) {
     const section = SECTIONS.find(s => s.id === activeSection);
     const sectionQuizzes = QUIZ_BANK.filter(q => getSection(q) === activeSection);
@@ -8253,25 +8274,9 @@ export default function App() {
 
     mainContent = (
       <div className="quiz-menu-container">
-        <button onClick={() => setActiveSection(null)} className="btn btn-secondary" style={{ marginBottom: "16px" }}>← Sections</button>
+        <button onClick={leaveSection} className="btn btn-secondary" style={{ marginBottom: "16px" }}>← Sections</button>
         <div className="quiz-list-title">{section.icon} {section.title}</div>
-        {activeSection === "semester3" && (
-          <section style={{ textAlign: "left", maxWidth: 850, margin: "20px auto", lineHeight: 1.65 }}>
-            <a className="btn btn-secondary" href="./Semester%203/">Exam dates and extra recall practice</a>
-            <h2>Study notes</h2>
-            {Object.entries(studyNotes).map(([subject, topics]) => (
-              <details key={subject} style={{ background: "var(--bg-card)", padding: "12px 20px", marginBottom: 8, borderRadius: 12 }}>
-                <summary style={{ cursor: "pointer", fontWeight: 700 }}>{subject}</summary>
-                {topics.map(([title, body]) => (
-                  <p key={title}><strong>{title}</strong><br />{body}</p>
-                ))}
-                <button className="btn btn-secondary" onClick={() => startQuiz(sectionQuizzes.find(quiz => getSubject(quiz.title) === subject).id)}>
-                  Practice {subject}
-                </button>
-              </details>
-            ))}
-          </section>
-        )}
+        {activeSection === "semester3" && <StudyIndex />}
         <div className="quiz-list-subtitle">{sectionQuizzes.length ? "Select a quiz to practice exam questions locally" : "No quizzes here yet — coming soon."}</div>
 
         <div className="subject-filter-container" style={{ marginBottom: "20px", paddingTop: "20px", display: sectionSubjects.length > 1 ? "flex" : "none", flexWrap: "wrap", gap: "10px", justifyContent: "center", alignItems: "center" }}>
@@ -8758,7 +8763,7 @@ export default function App() {
   return (
     <div className="app-wrapper">
       <header className="app-header">
-        <div className="header-brand" onClick={() => { backToMenu(); setActiveSection(null); }} style={{ cursor: "pointer" }}>
+        <div className="header-brand" onClick={() => { backToMenu(); leaveSection(); }} style={{ cursor: "pointer" }}>
           <span className="brand-logo">🎓</span>
           <span className="brand-name">Exam Trainer</span>
         </div>
