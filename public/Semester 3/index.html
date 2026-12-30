@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Semester 3 · JKU</title>
+<style>
+body{margin:auto;max-width:820px;padding:5vw;background:#f6f5ee;color:#153832;font:17px/1.55 system-ui}h1{font: bold 46px Georgia}article,details{background:white;border-radius:14px;padding:18px;margin:12px 0}summary,button{cursor:pointer;font-weight:bold}button{background:#145e53;color:white;border:none;border-radius:8px;padding:12px;margin:4px}small{color:#576562}h2{margin:0}button:disabled{opacity:.55}
+</style>
+<small>JKU / WINTER 2026–27</small><h1>Semester 3</h1>
+<p>Check Moodle before planning. Exam Dates.md conflicts on <b>Vision</b> (26 Jan 2026 vs 2027, time listed only alongside 2026), <b>Basic</b> (2 vs 4 Feb) and <b>Logic</b> (25 Feb 2027 is Thursday, labelled Monday). Check for clashes on 1 and 3 Feb.</p>
+<p>Try each question on paper. Reveal the solution, mark your result and repeat misses tomorrow. Scores last until reload.</p>
+<div id="courses"></div>
+<script type="text/plain" id="bank">
+#Computer Vision|26 Jan · verify year · closed book|CV_ExamWS2324
+A camera counts independent photon arrivals at a constant rate. Which distribution models the count?|Poisson. Its mean and variance both equal λ. Doubling exposure doubles the expected count and multiplies standard deviation by √2.
+A square becomes a parallelogram with unequal angles. Can a rigid motion explain it?|No. Rigid motions preserve distances and angles. An affine shear preserves parallel lines but changes angles.
+A 32×32 image passes through a valid 5×5 filter at stride 2. Output width?|14. Floor((32−5)/2)+1. The last window starts at index 26, leaving index 31 unused.
+A point at X=2, Z=8 projects with focal length 400 px and principal x=320. Where does it land?|420 px by x = 320 + 400X/Z. Doubling depth moves it to 370.
+#Algorithms and Data Structures|28 Jan 17:15–18:45 · course materials and own notes · retries 15 Mar and 10 May 12:00–13:30, March venues tentative|14 May 2025 retry / Algo2
+Insert 30, 10, 20 into an empty AVL tree. Which node becomes root?|20. The left child is right-heavy. Rotate left at 10 then right at 30. Inorder remains 10,20,30.
+Delete 40 using its successor. Its right subtree has root 70 with left child 52 and 52 has right child 60. What changes?|Replace 40 by 52 and set 70’s left link to 60. The successor is the minimum of the right subtree and has no left child.
+Insert 12, 19, 26 into seven slots by linear probing with h(k)=k mod 7. Where do they land?|5,6,0. Wrap around modulo seven. Deleting 19 requires a tombstone or cluster repair so lookup can still reach 26.
+Build a min heap bottom-up from [7,2,5,1]. Final array?|[1,2,5,7]. Sift 2 below 1 then move 7 down through 1 and 2. Bottom-up construction costs Θ(n) because most nodes have small height.
+#Computational Logics for AI|Quiz 27 Nov 2026 and 29 Jan 2027 at 11:00 Moodle · VL 1 Feb · one double-sided A4 · retries 25 Feb (verify), May TBA|2024-01-29-exam-solutions / exam25a
+Prove (p ∧ (¬p ∨ q ∨ s)) ⇒ (¬q ⇒ s) by tableau.|Negation gives p, ¬p ∨ q ∨ s, ¬q, ¬s. Split the disjunction. Each branch contradicts one literal, so the negation is unsatisfiable.
+Put that implication in negation normal form.|¬p ∨ (p ∧ ¬q ∧ ¬s) ∨ q ∨ s. Eliminate both arrows then push negations through connectives by De Morgan.
+Run unit propagation on (a ∨ b) ∧ (¬b ∨ c) ∧ ¬c.|¬c forces ¬b which forces a. All clauses are now satisfied.
+Negate ∀x ∃y R(x,y). Must a single y work in the original?|∃x ∀y ¬R(x,y). In the original the witness may depend on x. Equality on a two-element domain illustrates this.
+#Artificial Intelligence|1 Feb · further dates 8 Feb and 5 Apr · closed book|AI WS 25_26 / Theory 2021W
+A leads to B at cost 5 and C at 1. B leads to G at 1 and C to G at 2. Alphabetical BFS with duplicate suppression returns which path?|A–B–G costs 6. FIFO prioritizes depth and B enters first. Equal depth does not imply equal cost.
+What does uniform-cost search pop on that graph, testing goals on removal?|A(0), C(1), G(3). Returning a goal when generated can fail on weighted graphs because a cheaper route may still be pending.
+For C→G costing 2 with h(G)=0, is h(C)=3 consistent?|No. Consistency requires h(C) ≤ 2+h(G). It also overestimates the direct route, violating admissibility.
+MAX has a completed child worth 6. The next MIN child sees 4 first. Continue?|Prune its remaining successors. MIN can return at most 4 and MAX already has 6. This is β ≤ α.
+#ML Basic Techniques|2 Feb 15:30–17:00 vs 4 Feb · verify · retry 25 Feb 15:30–17:00 · closed book|prf_basic_methods / Basic Methods of Data Analytics pp. 1–8
+Why can selecting genes on the full dataset inflate validation accuracy?|Validation labels influence the selected features. Repeat selection inside each training fold and apply that selection to the held-out fold.
+How many fits per fixed model in 5×2 cross-validation?|Ten. Draw five half splits and swap training and validation roles within each. The ten scores share observations.
+For [1,2,3,4,100] compare mean and median. Which better describes a typical value here?|Mean 22 and median 3. The outlier pulls the mean upward while the middle rank stays fixed.
+For symmetric nonconstant x values −2,−1,0,1,2 and y=x² what is Pearson r?|Zero. Opposite x values cancel in the covariance sum despite deterministic nonlinear dependence.
+#ML Supervised Techniques|3 Feb · closed book|Supervised Exams Compilation / Moodle AUC review
+Positive scores .9,.4 and negative scores .4,.2. Compute ROC AUC.|0.875. Three strict wins and one tie give (3+0.5)/4. Compare positive-negative pairs across thresholds.
+TP=12, FP=4, FN=8. Compute precision, recall and F1.|12/16=.75, 12/20=.60 and 24/36=2/3. F1 uses the harmonic mean.
+Independent observations have assigned true-class probabilities .8 and .5. Joint likelihood and total log loss?|Likelihood .4. Negative natural log likelihood −ln(.4) ≈ .9163. Logs turn products into sums.
+Compare L1 and squared L2 penalties at zero.|Absolute value has one-sided slopes −1 and 1, with subgradient interval [−1,1]. The square has derivative 0. L1 can yield exact zeros.
+#Math|VL 3 Feb · one single-sided A4 · UE 6 Nov and 11 Dec 2026, 12 Feb 2027 · conditional retake 16 Feb|Math3 Q1–Q3 2024
+For f=x²+3xy at (1,0), find the unit direction of steepest descent.|Gradient (2x+3y,3x) becomes (2,3). Normalize its negative to (−2,−3)/√13. The directional derivative is −√13.
+Is {1,x,x²,1+x³} a basis of real P₃?|Yes. Subtract 1 from the last polynomial to recover x³. Four spanning vectors in dimension four are independent.
+Project x onto constants on [0,1] with integral inner product.|The coefficient is ∫x dx / ∫1 dx = 1/2 over this interval. Check that x−1/2 integrates to zero.
+For f=−12x²+12x−3 and g=πx compute ∫₀¹ f conjugate(g) dx.|Both are real. Integrate π(−12x³+12x²−3x) to obtain π(−3+4−3/2)=−π/2.
+</script>
+<script>
+for(const block of bank.textContent.trim().slice(1).split('\n#')){
+ const [header,...rows]=block.split('\n')
+ const [name,date,source]=header.split('|')
+ const card=document.createElement('article')
+ card.innerHTML='<h2>'+name+'</h2><p>'+date+'</p><small>Practice adapted or extended from '+source+'</small><p><output></output></p>'
+ courses.append(card)
+ const results=new Map()
+ for(const row of rows){
+  const [question,answer]=row.split('|')
+  const item=document.createElement('details')
+  item.innerHTML='<summary>'+question+'</summary><p>'+answer+'</p>'
+  for(const label of ['Correct','Review']){
+   const button=document.createElement('button')
+   button.textContent=label
+   button.onclick=()=>{
+    results.set(row,label)
+    item.querySelectorAll('button').forEach(b=>b.disabled=b===button)
+    card.querySelector('output').textContent=[...results.values()].filter(x=>x==='Correct').length+' correct · '+results.size+' of '+rows.length+' marked'
+    item.querySelector('summary').textContent=label+' · '+question
+    item.open=false
+   }
+   item.append(button)
+  }
+  card.append(item)
+ }
+}
+</script>

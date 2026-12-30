@@ -8225,14 +8225,14 @@ export default function App() {
           {SECTIONS.map(section => {
             const count = QUIZ_BANK.filter(q => getSection(q) === section.id).length;
             return (
-              <div key={section.id} onClick={() => setActiveSection(section.id)} className="quiz-card">
+              <div key={section.id} onClick={() => section.id === "semester3" ? window.location.assign("./Semester%203/") : setActiveSection(section.id)} className="quiz-card">
                 <div className="quiz-card-inner">
                   <div>
                     <div className="quiz-card-title">{section.icon} {section.title}</div>
                     <div className="quiz-card-desc">{section.desc}</div>
                   </div>
                   <div className="quiz-card-footer">
-                    <div className="quiz-card-meta">{count} quiz{count === 1 ? "" : "zes"}</div>
+                    <div className="quiz-card-meta">{section.id === "semester3" ? "7 subjects · 28 questions" : count + (count === 1 ? " quiz" : " quizzes")}</div>
                   </div>
                 </div>
               </div>
