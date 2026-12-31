@@ -125,6 +125,33 @@ function PdfCanvas({id, page}) {
   return <>{status && <p role="status">{status}</p>}<canvas aria-label={"PDF page " + page} ref={canvas}/></>;
 }
 
+function LecturePage({id, page, deck}) {
+  const [status, setStatus] = useState("loading");
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    if (status !== "loading") return;
+    const timeout = setTimeout(() => setStatus("slow"), 10000);
+    return () => clearTimeout(timeout);
+  }, [status, attempt]);
+  useEffect(() => {
+    if (status !== "ready" || page >= deck.pages) return;
+    const next = new Image();
+    next.fetchPriority = "low";
+    next.src = image(id+"."+(page+1));
+  }, [status, page, id, deck.pages]);
+  return <div className="lecture-page" aria-busy={status === "loading"}>
+    {status === "loading" && <span role="status">Loading slide {page}…</span>}
+    {(status === "slow" || status === "error") && <div role="alert">
+      <p>{status === "slow" ? "This slide is taking longer than usual." : "Couldn’t load this slide."}</p>
+      <button onClick={() => {retry(n => n+1); setStatus("loading");}}>Retry slide</button>
+      <a href={file(id)+"#page="+page} target="_blank" rel="noreferrer">Open PDF at page {page} ↗</a>
+    </div>}
+    <img key={attempt} hidden={status !== "ready"} alt={deck.name+" page "+page}
+      src={image(id+"."+page)+(attempt ? "?retry="+attempt : "")}
+      onLoad={() => setStatus("ready")} onError={() => setStatus("error")}/>
+  </div>;
+}
+
 function DocumentReader({id, start}) {
   const deck = deckFor(id);
   const [page, setPage] = useState(() => start >= 1 && start <= deck.pages && Number.isInteger(start) ? start : saved(id) || 1);
@@ -165,10 +192,11 @@ function DocumentReader({id, start}) {
     <div className={deck.course === "agents" ? "lecture-layout" : undefined}>
     <div ref={pane} className="slide-pane" tabIndex={0}>
       <div style={{width:zoom+"%",margin:"auto"}}>
-        {offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
+        {deck.course === "agents" ? <LecturePage key={page} id={id} deck={deck} page={page}/> :
+          offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
       </div>
     </div>
-    {deck.course === "agents" && <Companion deck={deck} page={page}/>}
+    {deck.course === "agents" && <Companion id={id} deck={deck} page={page}/>}
     </div>
   </section>;
 }
