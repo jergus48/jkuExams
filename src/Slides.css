@@ -68,3 +68,4 @@
 .speech-time {font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:8px;color:var(--selected-text)}
 .speech-body mark {background:#fde68a;color:#20242e;border-radius:3px}
 @media(max-width:850px){.speech-body{max-height:50vh}.study .companion{font-size:15px}}
+.slide-controls .page-arrows {display:flex;gap:8px;flex:none;white-space:nowrap}

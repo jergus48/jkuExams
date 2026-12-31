@@ -245,12 +245,14 @@ function DocumentReader({id, start}) {
     <a href={library(deck.course)}>← {subjects[deck.course] || "CS329Z"} library</a>
     <h2>{deck.name}</h2>
     <div className="slide-controls">
-      <button disabled={page === 1} onClick={() => setPage(page - 1)}>← Previous</button>
+      <div className="page-arrows" role="group" aria-label="Page navigation">
+        <button disabled={page === 1} onClick={() => setPage(page - 1)}>← Previous</button>
+        <button disabled={page === deck.pages} onClick={() => setPage(page + 1)}>Next →</button>
+      </div>
       <form onSubmit={event => {event.preventDefault(); setPage(Number(event.currentTarget.elements.num.value));}}>
         <input key={page} name="num" aria-label="Page number" type="number" required min="1" max={deck.pages} defaultValue={page}/>
         <span> / {deck.pages}</span> <button>Go</button>
       </form>
-      <button disabled={page === deck.pages} onClick={() => setPage(page + 1)}>Next →</button>
       <label>Zoom <input type="range" min="60" max="220" step="10" value={zoom} onChange={e => setZoom(+e.target.value)}/></label>
       {deck.course === "agents" && <button className="slide-width" aria-pressed={wide}
         onClick={() => setWide(value => !value)}>
