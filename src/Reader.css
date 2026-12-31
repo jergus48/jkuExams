@@ -28,3 +28,14 @@
   .reader nav a { white-space:nowrap; }
   .reader article { font-size:16px; }
 }
+
+.reader .reading-list { display:grid; gap:5px; font-size:15px; }
+.reader .lecture-shortcut { display:block; margin-bottom:14px; font-size:15px; }
+.reader .reading-list span { color:var(--text-muted); }
+.reader .checkpoint summary { cursor:pointer; font-weight:600; }
+.reader details[open] summary { margin-bottom:12px; }
+.reader .chapter-picker { display:none; }
+@media(max-width:760px) {
+  .reader nav { display:none; }
+  .reader .chapter-picker { display:block; font:inherit; width:100%; padding:12px; color:var(--text-main); background:var(--bg-container); border:1px solid var(--border-color); border-radius:8px; }
+}

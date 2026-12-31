@@ -24,12 +24,21 @@ export default function Reader({ route, papers, startQuiz }) {
   const subject = subjects[course];
   const chapters = notes[subject];
   if (!chapters?.[chapter]) return <a href="#semester3">Return to Semester 3</a>;
-  const [title, body, formula, example, check, extension] = chapters[chapter];
+  const [title, body, formula, example, check, extension, references] = chapters[chapter];
+  const firstLecture = chapters.findIndex(([, , , , , , refs]) => refs?.some(ref => ref.lecture));
   return <div className="study reader">
     <aside>
       <a href="#semester3">← Semester 3</a>
       <h2>{subject}</h2>
+      {firstLecture > 0 && chapter < firstLecture &&
+        <a className="lecture-shortcut" href={link(course, firstLecture)}>
+          {subject === "Math III" ? "Exercise sheets" : "Lecture notes"} · {chapters.length - firstLecture} chapters →
+        </a>}
       {location.protocol === "file:" && <SourceLinks subject={subject}/>}
+      <select className="chapter-picker" aria-label="Jump to chapter" value={chapter}
+        onChange={event => { window.location.hash = link(course, Number(event.target.value)); }}>
+        {chapters.map(([name], i) => <option key={name} value={i}>{name}</option>)}
+      </select>
       <nav>{chapters.map(([name], i) =>
         <a key={name} aria-current={i === chapter ? "page" : undefined} href={link(course, i)}>{name}</a>
       )}</nav>
@@ -45,6 +54,16 @@ export default function Reader({ route, papers, startQuiz }) {
       {extension && <><h3>{extension[0]}</h3>
         {extension.slice(1,-2).map(text => <p key={text}>{text}</p>)}
         <details className="checkpoint"><summary>{extension.at(-2)}</summary>{extension.at(-1)}</details></>}
+      {references && <section className="reading-list">
+        <h3>Course references</h3>
+        {references.map(({file, pages}) => {
+          const label = file.split("/").pop() + " · PDF pp. " + pages;
+          const path = file.split("/").map(encodeURIComponent).join("/");
+          return location.protocol === "file:"
+            ? <a key={file + pages} href={"../" + path + "#page=" + parseInt(pages, 10)} target="_blank" rel="noreferrer">{label} ↗</a>
+            : <span key={file + pages}>{label}</span>;
+        })}
+      </section>}
       <footer>
         {chapter > 0 && <a href={link(course, chapter-1)}>← Previous</a>}
         {chapter+1 < chapters.length && <a href={link(course, chapter+1)}>Next · {chapters[chapter+1][0]} →</a>}
