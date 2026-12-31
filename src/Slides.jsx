@@ -152,6 +152,71 @@ function LecturePage({id, page, deck}) {
   </div>;
 }
 
+const splitKey = "cs329z:slideWidth";
+function SlideDivider() {
+  const grip = useRef(null);
+  const [width, setWidth] = useState(0);
+  const [preferred, setPreferred] = useState(() => {
+    try { return Number(localStorage.getItem(splitKey)) || null; }
+    catch { return null; }
+  });
+  const min = 30;
+  const max = width ? Math.max(min, Math.floor(100 * (width - 270) / width)) : 85;
+  const initial = width ? Math.round(100 * (1 - Math.min(440, Math.max(285, width * .27)) / width)) : 73;
+  const clamp = value => Math.min(max, Math.max(min, Math.round(value)));
+  const current = clamp(preferred ?? initial);
+  useEffect(() => {
+    const layout = grip.current.parentElement;
+    const measure = () => setWidth(Math.max(1, layout.clientWidth - grip.current.offsetWidth));
+    const observer = new ResizeObserver(measure);
+    observer.observe(layout);
+    measure();
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const layout = grip.current.parentElement;
+    layout.style.setProperty("--slide-share", current+"fr");
+    layout.style.setProperty("--speech-share", (100-current)+"fr");
+    return () => {
+      layout.style.removeProperty("--slide-share");
+      layout.style.removeProperty("--speech-share");
+    };
+  }, [current]);
+  useEffect(() => {
+    try {
+      if (preferred === null) localStorage.removeItem(splitKey);
+      else localStorage.setItem(splitKey, String(preferred));
+    } catch { /* The split still works with storage disabled. */ }
+  }, [preferred]);
+  function drag(event) {
+    const el = event.currentTarget;
+    if (!el.hasPointerCapture(event.pointerId)) return;
+    const bounds = el.parentElement.getBoundingClientRect();
+    setPreferred(clamp(100 * (event.clientX - bounds.left - el.offsetWidth/2) / width));
+  }
+  function resize(event) {
+    const step = event.shiftKey ? 5 : 1;
+    const sizes = {ArrowLeft:current-step, ArrowRight:current+step, Home:min, End:max};
+    if (event.key === "Enter") setPreferred(null);
+    else if (Object.hasOwn(sizes,event.key)) setPreferred(clamp(sizes[event.key]));
+    else return;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  return <div ref={grip} className="slide-divider" role="separator" tabIndex={0}
+    aria-label="Slide width" aria-orientation="vertical" aria-controls="lecture-slide"
+    aria-valuemin={min} aria-valuemax={max} aria-valuenow={current} aria-valuetext={current+"%"}
+    title="Drag or use the arrow keys to resize. Double-click to reset."
+    onPointerDown={event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      event.currentTarget.focus({preventScroll:true});
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }}
+    onPointerMove={drag} onKeyDown={resize} onDoubleClick={()=>setPreferred(null)}>
+    <span aria-hidden="true">{current}%</span>
+  </div>;
+}
+
 function DocumentReader({id, start}) {
   const deck = deckFor(id);
   const [page, setPage] = useState(() => start >= 1 && start <= deck.pages && Number.isInteger(start) ? start : saved(id) || 1);
@@ -195,12 +260,13 @@ function DocumentReader({id, start}) {
     </div>
     <p ref={warning} hidden role="alert">Browser storage is disabled. Your page won’t be saved.</p>
     <div className={deck.course === "agents" ? "lecture-layout" : undefined} data-wide={wide} data-zoomed={zoom > 100}>
-    <div ref={pane} className="slide-pane" tabIndex={0}>
+    <div ref={pane} id="lecture-slide" className="slide-pane" tabIndex={0}>
       <div style={{width:zoom+"%",margin:"auto"}}>
         {deck.course === "agents" ? <LecturePage key={page} id={id} deck={deck} page={page}/> :
           offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
       </div>
     </div>
+    {deck.course === "agents" && <SlideDivider/>}
     {deck.course === "agents" && <Companion id={id} page={page} onPage={setPage}/>}
     </div>
   </section>;

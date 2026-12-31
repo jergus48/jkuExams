@@ -17,7 +17,21 @@
 .slide-view .slide-controls {position:sticky;top:0;z-index:2}
 @media(max-width:600px){.slide-controls {font-size:13px;gap:4px}.slide-controls input[type=range]{width:90px}.slide-controls form{gap:3px}.slide-controls input[type=number]{width:54px}.study .slide-controls button{padding:7px 4px}}
 
-.lecture-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,27%,440px);gap:16px;align-items:start}
+.lecture-layout {display:grid;grid-template-columns:minmax(0,1fr);row-gap:16px;align-items:start}
+.slide-divider {display:none}
+@media(min-width:961px){
+  .lecture-layout[data-wide=false] {
+    grid-template-columns:minmax(0,var(--slide-share,73fr)) 24px minmax(270px,var(--speech-share,27fr));
+  }
+  .lecture-layout[data-wide=false] .slide-divider {
+    display:grid;place-items:center;align-self:stretch;cursor:col-resize;touch-action:none;
+    user-select:none;position:relative;background:linear-gradient(var(--border-color),var(--border-color)) center/2px 100% no-repeat;
+  }
+  .slide-divider::before {content:"";width:6px;height:44px;background:var(--bg-container);border-inline:2px solid var(--selected-text);border-radius:4px}
+  .slide-divider:is(:hover,:focus-visible,:active)::before {background:var(--selected-text)}
+  .slide-divider span {display:none;position:absolute;top:calc(50% - 60px);padding:4px 8px;background:#1d4ed8;color:white;border-radius:6px;font-size:14px;z-index:1}
+  .slide-divider:is(:hover,:focus-visible,:active) span {display:block}
+}
 .study .companion {padding:16px;background:var(--bg-container);border:1px solid var(--border-color);border-radius:12px;font-size:15px;line-height:1.55;display:grid;gap:12px;min-width:0;grid-template-columns:100%}
 .companion :is(p,h3) {margin:0}
 .lecture-page {aspect-ratio:1350/760;display:grid;place-items:center;overflow:hidden;background:var(--bg-container)}
