@@ -1,3 +1,4 @@
+import Slides from "./Slides";
 import Papers from "./Papers";
 import diagrams from "./graphs.json";
 import Reader, { StudyIndex } from "./Reader";
@@ -8249,7 +8250,9 @@ export default function App() {
 
   let mainContent;
 
-  if (!activeQuizId && !activeSection) {
+  if (route.split("/")[0] === "#agentic") {
+    mainContent = <Slides route={route}/>;
+  } else if (!activeQuizId && !activeSection) {
     mainContent = (
       <div className="quiz-menu-container">
         <div className="quiz-list-title">Exam Trainer</div>
@@ -8272,6 +8275,13 @@ export default function App() {
               </div>
             );
           })}
+          <a className="quiz-card" href="#agentic" style={{textDecoration:"none",color:"inherit"}}>
+            <div className="quiz-card-inner">
+              <div><div className="quiz-card-title">standford agentic development</div>
+              <div className="quiz-card-desc">Stanford CS329Z · Slides and lecture recordings</div></div>
+              <div className="quiz-card-footer"><div className="quiz-card-meta">16 PDFs →</div></div>
+            </div>
+          </a>
         </div>
       </div>
     );
@@ -8411,7 +8421,7 @@ export default function App() {
         return { ...prev, revealed: rev };
       });
     }
-    function continueOpenEnded() {
+    function continueOpenEnded(correct = true) {
       setState(prev => {
         const next = {
           ...prev,
@@ -8421,8 +8431,7 @@ export default function App() {
         };
         next.revealed[cur] = true;
         next.done[cur] = true;
-        // Auto-correct so open-ended doesn't penalise the score
-        next.scores[cur] = true;
+        next.scores[cur] = correct !== false;
         return next;
       });
       if (cur < Qs.length - 1) setCur(c => c + 1);
@@ -8521,6 +8530,7 @@ export default function App() {
     const isTableInput = !!q.tableInput;
     const isMatching = !!q.matching;
     const isOpenEnded = !isTableInput && !isMatching && (!q.opts || q.opts.length === 0);
+    const paper = quiz.section === "semester3";
     const isRevealed = revealed[cur] === true;
 
     if (showResults) {
@@ -8610,7 +8620,10 @@ export default function App() {
             <Rich html={q.qHtml} text={q.q} />
           </div>
 
-          {q.figures && (
+          {paper && q.figures?.map((src,i) => <a className="paper-art" key={i} href={src} target="_blank" rel="noreferrer">
+            <img src={src} alt={"Exam figure "+(i+1)}/>
+          </a>)}
+          {!paper && q.figures && (
             <div className="question-figures">
               {q.figures.map((src, i) => (
                 <img key={i} src={src} style={quiz.section === "semester3" ? {maxWidth:"100%",height:"auto",maxHeight:"none"} : undefined}
@@ -8681,7 +8694,12 @@ export default function App() {
 
           {isOpenEnded && (
             <div className="openended-container">
-              <div className="openended-note">Short-answer question — no multiple-choice options in the original exam.</div>
+              {paper ? <textarea className="exam-response" aria-label="Your answer" placeholder="Write your answer and working here…" rows={5}
+                value={state.drafts?.[cur] || ""} readOnly={isRevealed}
+                onChange={event => {
+                  const value = event.target.value;
+                  setState(prev => ({...prev,drafts:{...prev.drafts,[cur]:value}}));
+                }}/> : <div className="openended-note">Short-answer question — no multiple-choice options in the original exam.</div>}
               {!isRevealed && (
                 <button onClick={revealAnswer} className="btn btn-primary openended-reveal-btn">
                   Reveal reference answer
@@ -8731,14 +8749,27 @@ export default function App() {
             </div>
           )}
 
+          {q.solutionFigures?.length > 0 && (isDone || isRevealed || tableInputs[cur]?.checked) && (
+            <details className="paper-art">
+              <summary>Source review · Student attempts may contain errors</summary>
+              {q.solutionFigures.map((src,i) => <a key={i} href={src} target="_blank" rel="noreferrer">
+                <img loading="lazy" src={src} alt={"Source review "+(i+1)}/>
+              </a>)}
+            </details>
+          )}
           <div className="action-buttons">
+            {paper && isOpenEnded && isRevealed && !isDone && <>
+              <button onClick={()=>continueOpenEnded(false)} className="btn btn-secondary">Needs review</button>
+              <button onClick={()=>continueOpenEnded(true)} className="btn btn-primary">I got it right</button>
+            </>}
+            {paper && isOpenEnded && isDone && cur < Qs.length-1 && <button className="btn btn-primary" onClick={()=>setCur(c=>c+1)}>Next →</button>}
             {cur > 0 && <button onClick={() => setCur(c => c - 1)} className="btn btn-secondary">← Back</button>}
             {!isOpenEnded && !isTableInput && !isMatching && !isDone && <button onClick={submit} className="btn btn-primary" disabled={curSel.length === 0 && !q.multi}>Check answer</button>}
             {!isOpenEnded && !isTableInput && !isMatching && isDone && cur < Qs.length - 1 && <button onClick={() => setCur(c => c + 1)} className="btn btn-primary">Next →</button>}
             {!isOpenEnded && !isTableInput && !isDone && cur < Qs.length - 1 && <button onClick={() => setCur(c => c + 1)} className="btn btn-secondary">Skip →</button>}
-            {isOpenEnded && isRevealed && cur < Qs.length - 1 && <button onClick={continueOpenEnded} className="btn btn-primary">Continue →</button>}
+            {!paper && isOpenEnded && isRevealed && cur < Qs.length - 1 && <button onClick={continueOpenEnded} className="btn btn-primary">Continue →</button>}
             {isOpenEnded && !isRevealed && cur < Qs.length - 1 && <button onClick={() => setCur(c => c + 1)} className="btn btn-secondary">Skip →</button>}
-            {isOpenEnded && isRevealed && cur === Qs.length - 1 && !isDone && <button onClick={continueOpenEnded} className="btn btn-primary">Mark done</button>}
+            {!paper && isOpenEnded && isRevealed && cur === Qs.length - 1 && !isDone && <button onClick={continueOpenEnded} className="btn btn-primary">Mark done</button>}
             {isTableInput && !isDone && cur < Qs.length - 1 && <button onClick={continueTableInput} className="btn btn-secondary">Skip →</button>}
             {(isTableInput || isMatching) && isDone && cur < Qs.length - 1 && <button onClick={() => setCur(c => c + 1)} className="btn btn-primary">Next →</button>}
             {isTableInput && !isDone && tableInputs[cur]?.checked && cur < Qs.length - 1 && <button onClick={continueTableInput} className="btn btn-primary">Continue →</button>}

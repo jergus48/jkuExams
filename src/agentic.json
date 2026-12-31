@@ -1,0 +1,114 @@
+{
+  "lecture01": {
+    "name": "01 · Intro to Agentic Systems",
+    "pages": 71,
+    "path": "standford agentic development/lecture01.pdf",
+    "video": "DGI4vucR71w",
+    "course": "agents"
+  },
+  "lecture02": {
+    "name": "02 · LLMs for Builders",
+    "pages": 176,
+    "path": "standford agentic development/lecture02.pdf",
+    "video": "Vr1NzH8bT44",
+    "course": "agents"
+  },
+  "lecture03": {
+    "name": "03 · RAG and Agents",
+    "pages": 63,
+    "path": "standford agentic development/lecture03.pdf",
+    "video": "psLc-46GqY0",
+    "course": "agents"
+  },
+  "lecture04": {
+    "name": "04 · Tool Use",
+    "pages": 68,
+    "path": "standford agentic development/lecture04.pdf",
+    "video": "s0S38lz6O7M",
+    "course": "agents"
+  },
+  "lecture05": {
+    "name": "05 · Frameworks and Orchestration",
+    "pages": 132,
+    "path": "standford agentic development/lecture05.pdf",
+    "video": "q0Q-Hy8TTps",
+    "course": "agents"
+  },
+  "lecture06": {
+    "name": "06 · Agent Design Patterns and Scaffolds",
+    "pages": 86,
+    "path": "standford agentic development/lecture06.pdf",
+    "video": "JC_pLC5EX_w",
+    "course": "agents"
+  },
+  "lecture07": {
+    "name": "07 · Agent Memory Architectures",
+    "pages": 103,
+    "path": "standford agentic development/lecture07.pdf",
+    "video": "qh5tP6PBZ6U",
+    "course": "agents"
+  },
+  "lecture08": {
+    "name": "08 · Multi-Agent Systems",
+    "pages": 92,
+    "path": "standford agentic development/lecture08.pdf",
+    "video": "TlX_ft_PQIM",
+    "course": "agents"
+  },
+  "lecture09": {
+    "name": "09 · Optimization",
+    "pages": 125,
+    "path": "standford agentic development/lecture09.pdf",
+    "video": "e_m99aR7_3Q",
+    "course": "agents"
+  },
+  "lecture10": {
+    "name": "10 · Evaluating Agents with Terminal-Bench and Harbor",
+    "pages": 64,
+    "path": "standford agentic development/lecture10.pdf",
+    "video": "7GW-9ug2nvw",
+    "course": "agents"
+  },
+  "lecture12": {
+    "name": "12 · Data Selection and Quality",
+    "pages": 70,
+    "path": "standford agentic development/lecture12.pdf",
+    "video": "y2cwbmOy12U",
+    "course": "agents"
+  },
+  "lecture13": {
+    "name": "13 · Evaluation Fundamentals and Benchmark Design",
+    "pages": 71,
+    "path": "standford agentic development/lecture13.pdf",
+    "video": "_iVIugwpiUI",
+    "course": "agents"
+  },
+  "lecture15": {
+    "name": "15 · LLM-as-Judge and Evaluation Infrastructure",
+    "pages": 88,
+    "path": "standford agentic development/lecture15.pdf",
+    "video": "J61-q-mk9y0",
+    "course": "agents"
+  },
+  "lecture17": {
+    "name": "17 · Safety and Risks",
+    "pages": 64,
+    "path": "standford agentic development/lecture17.pdf",
+    "video": "svGRZtwuUs4",
+    "course": "agents"
+  },
+  "lecture18": {
+    "name": "18 · Coding and Software Agents",
+    "pages": 84,
+    "path": "standford agentic development/lecture18.pdf",
+    "video": "kx6314HoVPI",
+    "course": "agents"
+  },
+  "lecture19": {
+    "name": "19 · Proactive Agents",
+    "pages": 59,
+    "path": "standford agentic development/lecture19.pdf",
+    "video": "qGPH0rxoBwE",
+    "course": "agents"
+  }
+}

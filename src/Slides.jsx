@@ -3,18 +3,24 @@ import { decks, figures } from "./courseLibrary.json";
 import notes from "./semester3Notes.json";
 import "./Slides.css";
 
+import agents from "./agentic.json";
+import Companion from "./Companion";
+
 const subjects = Object.keys(notes);
 const offline = location.protocol === "file:";
-const library = course => "#study/slides/" + course;
-const pageKey = id => "jku:s3:pdf:" + decks[id].path;
+const library = course => course === "agents" ? "#agentic" : "#study/slides/" + course;
+const deckFor = id => Object.hasOwn(agents,id) ? agents[id] : decks[id];
+const pageKey = id => "jku:s3:pdf:" + deckFor(id).path;
 function saved(id) {
   try {
     const n = Number(localStorage.getItem(pageKey(id)));
-    if (Number.isInteger(n) && n > 0 && n <= decks[id].pages) return n;
+    if (Number.isInteger(n) && n > 0 && n <= deckFor(id).pages) return n;
   } catch { /* Storage can be disabled. */ }
   return 0;
 }
-const file = id => offline ? "../" + decks[id].path.split("/").map(encodeURIComponent).join("/") : "./course-pdfs/" + id + ".pdf";
+const file = id => Object.hasOwn(agents,id)
+  ? (offline ? "../../../../Downloads/" : "./") + agents[id].path.split("/").map(encodeURIComponent).join("/")
+  : offline ? "../" + deckFor(id).path.split("/").map(encodeURIComponent).join("/") : "./course-pdfs/" + id + ".pdf";
 const image = key => "./lecture-figures/" + key + ".webp";
 
 export function Figures({ subject, title }) {
@@ -26,7 +32,7 @@ export function Figures({ subject, title }) {
     <h3>{name}</h3>
     <p>{guide}</p>
     <a target="_blank" rel="noreferrer" href={image(key)} title="Enlarge in a new tab">
-      <img key={key} alt={name + " · " + decks[id].name + ", page " + page} src={image(key)} />
+      <img key={key} alt={name + " · " + deckFor(id).name + ", page " + page} src={image(key)} />
     </a>
     <figcaption>
       <div className="slide-controls">
@@ -35,7 +41,7 @@ export function Figures({ subject, title }) {
         <button disabled={index === keys.length - 1} onClick={() => select(index + 1)}>Next →</button>
         <a href={image(key)} target="_blank" rel="noreferrer">Enlarge ↗</a>
       </div>
-      <a href={library(decks[id].course) + "/" + id + "/" + page}>{decks[id].name} · Open page {page} →</a>
+      <a href={library(deckFor(id).course) + "/" + id + "/" + page}>{deckFor(id).name} · Open page {page} →</a>
     </figcaption>
   </figure>;
 }
@@ -48,10 +54,26 @@ export function SlideIndex() {
 }
 
 export default function Slides({route}) {
+  if (route.split("/")[0] === "#agentic") {
+    const key = route.split("/")[1];
+    if (Object.hasOwn(agents,key)) return <DocumentReader key={key} id={key}/>;
+    return <section className="study slide-list">
+      <a href="#">← All sections</a>
+      <h2>standford agentic development</h2>
+      <p><a href="https://cs329z.stanford.edu/" target="_blank" rel="noreferrer">Stanford CS329Z ↗</a> · Each deck saves your last page in this browser.</p>
+      {Object.entries(agents).map(([id,d]) => {
+        const n = saved(id);
+        return <a className="deck-row" key={id} href={"#agentic/"+id}>
+          <strong>{d.name}</strong><span>{n ? "Resume · "+n+" / "+d.pages : d.pages+" pages"} →</span>
+          <progress value={n} max={d.pages} aria-label={d.name}/>
+        </a>;
+      })}
+    </section>;
+  }
   const [, , course, id, start] = route.split("/").map(Number);
   const subject = subjects[course];
   if (!subject) return <a href="#semester3">← Semester 3</a>;
-  if (decks[id]?.course === course) return <DocumentReader key={route} id={id} start={start}/>;
+  if (deckFor(id)?.course === course) return <DocumentReader key={route} id={id} start={start}/>;
   return <section className="study slide-list">
     <a href="#semester3">← Semester 3</a>
     <h2>{subject} · {course === 4 ? "Worksheets and solutions" : "Slides"}</h2>
@@ -104,7 +126,7 @@ function PdfCanvas({id, page}) {
 }
 
 function DocumentReader({id, start}) {
-  const deck = decks[id];
+  const deck = deckFor(id);
   const [page, setPage] = useState(() => start >= 1 && start <= deck.pages && Number.isInteger(start) ? start : saved(id) || 1);
   const [zoom, setZoom] = useState(100);
   const warning = useRef(null);
@@ -127,7 +149,7 @@ function DocumentReader({id, start}) {
     if (start) history.replaceState(null, "", library(deck.course) + "/" + id);
   }, [start,id,deck.course]);
   return <section className="study slide-view">
-    <a href={library(deck.course)}>← {subjects[deck.course]} library</a>
+    <a href={library(deck.course)}>← {subjects[deck.course] || "CS329Z"} library</a>
     <h2>{deck.name}</h2>
     <div className="slide-controls">
       <button disabled={page === 1} onClick={() => setPage(page - 1)}>← Previous</button>
@@ -140,10 +162,13 @@ function DocumentReader({id, start}) {
       <a href={file(id) + "#page=" + page} target="_blank" rel="noreferrer">Original PDF ↗</a>
     </div>
     <p ref={warning} hidden role="alert">Browser storage is disabled. Your page won’t be saved.</p>
+    <div className={deck.course === "agents" ? "lecture-layout" : undefined}>
     <div ref={pane} className="slide-pane" tabIndex={0}>
       <div style={{width:zoom+"%",margin:"auto"}}>
         {offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
       </div>
+    </div>
+    {deck.course === "agents" && <Companion deck={deck} page={page}/>}
     </div>
   </section>;
 }
