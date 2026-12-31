@@ -1,3 +1,4 @@
+import Slides, { SlideIndex, Figures } from "./Slides";
 import { SourceLinks } from "./Papers";
 import katex from "katex";
 import notes from "./semester3Notes.json";
@@ -15,11 +16,13 @@ export function StudyIndex() {
       </a>)}
     </div>
     <a href="./Semester%203/">Exam dates and extra recall practice ↗</a>
+    <SlideIndex />
     <h2>Exam quizzes</h2>
   </section>;
 }
 
 export default function Reader({ route, papers, startQuiz }) {
+  if (route.startsWith("#study/slides/")) return <Slides route={route}/>;
   const [, course, chapter] = route.split("/").map(Number);
   const subject = subjects[course];
   const chapters = notes[subject];
@@ -30,6 +33,7 @@ export default function Reader({ route, papers, startQuiz }) {
     <aside>
       <a href="#semester3">← Semester 3</a>
       <h2>{subject}</h2>
+      <a className="lecture-shortcut" href={"#study/slides/"+course}>Slides and PDFs →</a>
       {firstLecture > 0 && chapter < firstLecture &&
         <a className="lecture-shortcut" href={link(course, firstLecture)}>
           {subject === "Math III" ? "Exercise sheets" : "Lecture notes"} · {chapters.length - firstLecture} chapters →
@@ -48,6 +52,7 @@ export default function Reader({ route, papers, startQuiz }) {
       <h1>{title}</h1>
       <p>{body}</p>
       <div className="formula" dangerouslySetInnerHTML={{__html: katex.renderToString(formula, {displayMode:true})}} />
+      <Figures subject={subject} title={title}/>
       <h3>Worked example</h3>
       <p>{example}</p>
       <div className="checkpoint"><strong>Check your reasoning</strong><br/>{check}</div>

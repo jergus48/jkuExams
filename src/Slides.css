@@ -1,0 +1,18 @@
+.course-figure,.deck-row,.slide-controls {border:1px solid var(--border-color);border-radius:14px;background:var(--bg-container)}
+.course-figure {margin:24px 0;padding:clamp(10px,2vw,20px)}
+.course-figure h3 {margin-top:0}
+.course-figure img,.slide-pane img,.slide-pane canvas {width:100%;height:auto;vertical-align:middle}
+.course-figure img {cursor:zoom-in;border-radius:6px;max-height:70vh;object-fit:contain}
+.course-figure figcaption,.slide-controls {font-size:15px;line-height:1.45}
+.slide-controls,.slide-controls form,.slide-controls label,.deck-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slide-controls {padding:8px;margin:12px 0;justify-content:space-between}
+.study .slide-controls button,.slide-controls input[type=number] {margin:0;width:auto;font:inherit;cursor:pointer;background:var(--selected-bg);color:var(--selected-text);border:1px solid var(--border-color);border-radius:8px;padding:8px}
+.slide-controls input[type=number] {width:68px}
+.slide-controls button:disabled {opacity:.4;cursor:default}
+.deck-row {padding:18px;margin:12px 0;justify-content:space-between}
+.deck-row strong {color:var(--text-main)}
+.deck-row progress {width:100%;height:6px;accent-color:var(--selected-text)}
+.slide-pane {overflow:auto;max-height:76vh;border-radius:8px;background:var(--bg-container)}
+.slide-view,.slide-list {overflow-wrap:anywhere;min-width:0}
+.slide-view .slide-controls {position:sticky;top:0;z-index:2}
+@media(max-width:600px){.slide-controls {font-size:13px;gap:4px}.slide-controls input[type=range]{width:90px}.slide-controls form{gap:3px}.slide-controls input[type=number]{width:54px}.study .slide-controls button{padding:7px 4px}}

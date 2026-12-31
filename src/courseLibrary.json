@@ -1,0 +1,1393 @@
+{
+  "decks": [
+    {
+      "name": "01_Introduction",
+      "course": 1,
+      "path": "Artificial intelligence/slides/01_Introduction.pdf",
+      "pages": 34
+    },
+    {
+      "name": "02_Blind_Search",
+      "course": 1,
+      "path": "Artificial intelligence/slides/02_Blind_Search.pdf",
+      "pages": 67
+    },
+    {
+      "name": "03_Heuristic_Search",
+      "course": 1,
+      "path": "Artificial intelligence/slides/03_Heuristic_Search.pdf",
+      "pages": 47
+    },
+    {
+      "name": "04_Game_Playing_Search",
+      "course": 1,
+      "path": "Artificial intelligence/slides/04_Game_Playing_Search.pdf",
+      "pages": 55
+    },
+    {
+      "name": "05_Learning_while_Acting",
+      "course": 1,
+      "path": "Artificial intelligence/slides/05_Learning_while_Acting.pdf",
+      "pages": 44
+    },
+    {
+      "name": "06_Propositional_Logic",
+      "course": 1,
+      "path": "Artificial intelligence/slides/06_Propositional_Logic.pdf",
+      "pages": 59
+    },
+    {
+      "name": "07_Learning_Logical_Concepts",
+      "course": 1,
+      "path": "Artificial intelligence/slides/07_Learning_Logical_Concepts.pdf",
+      "pages": 43
+    },
+    {
+      "name": "08_Probability",
+      "course": 1,
+      "path": "Artificial intelligence/slides/08_Probability.pdf",
+      "pages": 60
+    },
+    {
+      "name": "AD2-00 Introduction",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-00 Introduction.pdf",
+      "pages": 46
+    },
+    {
+      "name": "AD2-01 Trees(HeightBalanced)",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-01 Trees(HeightBalanced).pdf",
+      "pages": 67
+    },
+    {
+      "name": "AD2-02 Trees(Weight Balanced)",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-02 Trees(Weight Balanced).pdf",
+      "pages": 54
+    },
+    {
+      "name": "AD2-03 RandomizedTreaps",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-03 RandomizedTreaps.pdf",
+      "pages": 43
+    },
+    {
+      "name": "AD2-04 Hashing",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-04 Hashing.pdf",
+      "pages": 34
+    },
+    {
+      "name": "AD2-05 DoubleHashing",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-05 DoubleHashing.pdf",
+      "pages": 20
+    },
+    {
+      "name": "AD2-06 Monte Carlo Tree Search",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-06 Monte Carlo Tree Search.pdf",
+      "pages": 86
+    },
+    {
+      "name": "AD2-07 Graphs(Structure)",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-07 Graphs(Structure).pdf",
+      "pages": 78
+    },
+    {
+      "name": "AD2-08 Graphs(Flows)",
+      "course": 0,
+      "path": "Artificial intelligence/slides/AD2-08 Graphs(Flows).pdf",
+      "pages": 29
+    },
+    {
+      "name": "fo1 (1)",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/fo1 (1).pdf",
+      "pages": 26
+    },
+    {
+      "name": "fo2 (1)",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/fo2 (1).pdf",
+      "pages": 15
+    },
+    {
+      "name": "ln",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/ln.pdf",
+      "pages": 25
+    },
+    {
+      "name": "notes (2)",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/notes (2).pdf",
+      "pages": 20
+    },
+    {
+      "name": "notes (3)",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/notes (3).pdf",
+      "pages": 19
+    },
+    {
+      "name": "sat1 (1)",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/sat1 (1).pdf",
+      "pages": 25
+    },
+    {
+      "name": "sat2",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/sat2.pdf",
+      "pages": 23
+    },
+    {
+      "name": "sat3 (1)",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/sat3 (1).pdf",
+      "pages": 20
+    },
+    {
+      "name": "slides-eq1 (1)",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/slides-eq1 (1).pdf",
+      "pages": 121
+    },
+    {
+      "name": "slides-eq2",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/slides-eq2.pdf",
+      "pages": 173
+    },
+    {
+      "name": "slides-eq3",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/slides-eq3.pdf",
+      "pages": 86
+    },
+    {
+      "name": "theo1",
+      "course": 2,
+      "path": "Computational Logics for AI/slides/theo1.pdf",
+      "pages": 158
+    },
+    {
+      "name": "Lec2_Capturing_Digital_Images (1)",
+      "course": 3,
+      "path": "computer vision/slides/Lec2_Capturing_Digital_Images (1).pdf",
+      "pages": 44
+    },
+    {
+      "name": "Lec3_Digital_Image_Processing (1)",
+      "course": 3,
+      "path": "computer vision/slides/Lec3_Digital_Image_Processing (1).pdf",
+      "pages": 50
+    },
+    {
+      "name": "Lec4_Machine_Learning",
+      "course": 3,
+      "path": "computer vision/slides/Lec4_Machine_Learning.pdf",
+      "pages": 52
+    },
+    {
+      "name": "Lec5_Feature_Extraction",
+      "course": 3,
+      "path": "computer vision/slides/Lec5_Feature_Extraction.pdf",
+      "pages": 37
+    },
+    {
+      "name": "Lec6_Segmentation",
+      "course": 3,
+      "path": "computer vision/slides/Lec6_Segmentation.pdf",
+      "pages": 34
+    },
+    {
+      "name": "Lec7_Optical_Flow",
+      "course": 3,
+      "path": "computer vision/slides/Lec7_Optical_Flow.pdf",
+      "pages": 56
+    },
+    {
+      "name": "slides",
+      "course": 5,
+      "path": "ML Basic Techniques/slides/slides.pdf",
+      "pages": 280
+    },
+    {
+      "name": "Unit1slides",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit1slides.pdf",
+      "pages": 60
+    },
+    {
+      "name": "Unit2slides_23102026",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit2slides_23102026.pdf",
+      "pages": 94
+    },
+    {
+      "name": "Unit3slides",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit3slides.pdf",
+      "pages": 50
+    },
+    {
+      "name": "Unit4slides_part1",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit4slides_part1.pdf",
+      "pages": 34
+    },
+    {
+      "name": "Unit4slides_part2",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit4slides_part2.pdf",
+      "pages": 22
+    },
+    {
+      "name": "Unit5slides",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit5slides.pdf",
+      "pages": 47
+    },
+    {
+      "name": "Unit6slides",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit6slides.pdf",
+      "pages": 44
+    },
+    {
+      "name": "Unit7part1",
+      "course": 6,
+      "path": "ML Supervised Techniques/slides/Unit7part1.pdf",
+      "pages": 75
+    },
+    {
+      "name": "Core Concept_0",
+      "course": 4,
+      "path": "Math/assignments/concepts/Core Concept_0.pdf",
+      "pages": 3
+    },
+    {
+      "name": "Core Concept_4",
+      "course": 4,
+      "path": "Math/assignments/concepts/Core Concept_4.pdf",
+      "pages": 3
+    },
+    {
+      "name": "Core Concept_Sheet1",
+      "course": 4,
+      "path": "Math/assignments/concepts/Core Concept_Sheet1.pdf",
+      "pages": 3
+    },
+    {
+      "name": "Core Concept_Sheet_3",
+      "course": 4,
+      "path": "Math/assignments/concepts/Core Concept_Sheet_3.pdf",
+      "pages": 3
+    },
+    {
+      "name": "Core Concept_Sheet6 (1)",
+      "course": 4,
+      "path": "Math/quiz2/Core Concept_Sheet6 (1).pdf",
+      "pages": 1
+    },
+    {
+      "name": "Core Concept_Sheet7 (2)",
+      "course": 4,
+      "path": "Math/quiz2/Core Concept_Sheet7 (2).pdf",
+      "pages": 2
+    },
+    {
+      "name": "core_concepts_sheet8.pdf (1)",
+      "course": 4,
+      "path": "Math/quiz2/core_concepts_sheet8.pdf (1).pdf",
+      "pages": 2
+    },
+    {
+      "name": "Sol_0 (1)",
+      "course": 4,
+      "path": "Math/assignments/solutions/Sol_0 (1).pdf",
+      "pages": 6
+    },
+    {
+      "name": "Sol_1 (1)",
+      "course": 4,
+      "path": "Math/assignments/solutions/Sol_1 (1).pdf",
+      "pages": 11
+    },
+    {
+      "name": "Sol_3",
+      "course": 4,
+      "path": "Math/assignments/solutions/Sol_3.pdf",
+      "pages": 9
+    },
+    {
+      "name": "Sol_4 (1)",
+      "course": 4,
+      "path": "Math/assignments/solutions/Sol_4 (1).pdf",
+      "pages": 10
+    },
+    {
+      "name": "Sol_5 (2)",
+      "course": 4,
+      "path": "Math/quiz2/Sol_5 (2).pdf",
+      "pages": 8
+    },
+    {
+      "name": "Sol_6 (1)",
+      "course": 4,
+      "path": "Math/quiz2/Sol_6 (1).pdf",
+      "pages": 10
+    },
+    {
+      "name": "Sol_7",
+      "course": 4,
+      "path": "Math/quiz2/Sol_7.pdf",
+      "pages": 9
+    },
+    {
+      "name": "sol_8 (2)",
+      "course": 4,
+      "path": "Math/quiz2/sol_8 (2).pdf",
+      "pages": 6
+    }
+  ],
+  "figures": {
+    "Algorithms": {
+      "AVL rotations": [
+        "AVL insertion and deletion",
+        "Follow 54 down through 44, 78, 50 and 62. The middle key of 50, 62 and 78 is 62. Promote it and check that 54 stays between 50 and 62.",
+        [
+          "9.42",
+          "9.43",
+          "9.44",
+          "9.58"
+        ]
+      ],
+      "Probing and collisions": [
+        "Probe sequences",
+        "12 and 5 both hash to 5 modulo 7. After placing 12, the first positive quadratic offset sends 5 to 6. Record the sign of each offset before wrapping.",
+        [
+          "12.30",
+          "13.6"
+        ]
+      ],
+      "Shortest paths": [
+        "Airport networks",
+        "Set LNZ to zero and every other distance to infinity. For a route costing 55 followed by an edge of 45, enter 100 if it improves the destination. Prim would compare the edge weight 45 alone.",
+        [
+          "15.29",
+          "15.30",
+          "15.31",
+          "15.32",
+          "15.33",
+          "15.37",
+          "15.40"
+        ]
+      ],
+      "Flow and residual graphs": [
+        "Residual capacity",
+        "Watch the edge marked 2/5. It admits 3 more units forward and 2 units of cancellation. After one more unit, the pair becomes 2 forward and 3 backward.",
+        [
+          "16.17",
+          "16.18",
+          "16.19",
+          "16.20",
+          "16.21",
+          "16.22",
+          "16.23",
+          "16.24",
+          "16.25"
+        ]
+      ],
+      "Centrality and communities": [
+        "Comparing centralities",
+        "On a three-vertex path the middle vertex has distance sum 2 and either end has sum 3. Their normalized closeness scores are 1 and 2/3. Only the middle lies on another pair’s shortest path.",
+        [
+          "15.65",
+          "15.68",
+          "15.71",
+          "15.74"
+        ]
+      ],
+      "Minimax and pruning": [
+        "Bounds in the game tree",
+        "Follow the highlighted leaf M. Its score −2 cannot improve MAX’s current 8. Keep α at 8 and compare it with the local β before crossing out any siblings.",
+        [
+          "14.22",
+          "14.23",
+          "14.24"
+        ]
+      ],
+      "Cost models and tree traversals": [
+        "Memory and traversal",
+        "Each visited node requires a read. In preorder, record the root before descending left. In inorder, delay it until the left subtree finishes. Both visit n nodes once.",
+        [
+          "8.20",
+          "9.10"
+        ]
+      ],
+      "Proving the AVL height bound": [
+        "Sparse AVL trees",
+        "Take a leaf as height 0. To reach height 2 with the fewest nodes, attach subtrees of heights 1 and 0. That gives 1 + 2 + 1 = 4 nodes. At height 3 the minimum rises to 7.",
+        [
+          "9.34",
+          "9.35"
+        ]
+      ],
+      "Multiway trees and red–black repair": [
+        "Multiway repairs",
+        "Count keys before a merge. An empty child plus a one-key sibling and one parent separator gives a two-key node. The parent loses one key, so inspect it next.",
+        [
+          "10.14",
+          "10.28"
+        ]
+      ],
+      "Splay operations and amortized cost": [
+        "Splay trace",
+        "Trace the accessed key through two same-direction links. Rotate the parent above the grandparent first, then the accessed key above the parent. Verify that inorder traversal is unchanged.",
+        [
+          "10.42",
+          "10.43",
+          "10.44",
+          "10.48"
+        ]
+      ],
+      "Treaps, split and merge": [
+        "Treap insertion",
+        "This insertion uses smaller numbers for higher priority. Follow Be left of F, left of Bu and right of Ba. Since 20 beats 77, rotate left at Ba. Then 20 beats 76, so rotate right at Bu. Stop below F because 10 beats 20. The merge pseudocode uses the opposite priority convention.",
+        [
+          "11.24",
+          "11.25",
+          "11.26",
+          "11.27",
+          "11.28",
+          "11.29",
+          "11.32",
+          "11.34",
+          "11.16"
+        ]
+      ],
+      "Universal hashing and probe cost": [
+        "Hash families",
+        "Try h(x) = ((3x + 1) mod 11) mod 5. Keys 1 and 8 map to 4 and 3. Reduce modulo the prime before reducing to a slot.",
+        [
+          "12.20",
+          "12.21"
+        ]
+      ],
+      "Brent, binary tree probing and ordering": [
+        "Moving a resident",
+        "For key 5 the home slot is 5 and the step is 1. Resident 12 has step 3. Compare probing slot 6 for the newcomer with moving 12 to (5 + 3) mod 7 = 1.",
+        [
+          "13.11",
+          "13.12",
+          "13.14"
+        ]
+      ],
+      "Monte Carlo tree search and UCT": [
+        "Visits and rewards",
+        "A rollout won by O counts as −1 from X’s perspective under symmetric rewards. Back up one visit per ancestor. A node at total 2 over 4 visits becomes 1 over 5, a mean of 0.2.",
+        [
+          "14.44",
+          "14.53",
+          "14.64"
+        ]
+      ],
+      "Graph traversal, closure and spanning trees": [
+        "Traversal edges",
+        "In directed DFS an edge back to an active ancestor closes a cycle. In undirected DFS skip the edge to the parent. In BFS label each newly reached neighbor one layer deeper.",
+        [
+          "15.20",
+          "15.24"
+        ]
+      ],
+      "Diameter, Moore bounds and stress": [
+        "Counting distance layers",
+        "With maximum degree 3, at most 3 vertices are one step away. Each offers only 2 new edges. Diameter 2 therefore allows at most 1 + 3 + 6 = 10 vertices.",
+        [
+          "15.50",
+          "15.54"
+        ]
+      ],
+      "Flow conservation and a min-cut proof": [
+        "Certifying maximum flow",
+        "Once T is unreachable, mark every vertex reachable from S in the final residual graph. Sum original capacities crossing out of that set and compare with net flow out of S.",
+        [
+          "16.10",
+          "16.26"
+        ]
+      ]
+    },
+    "Artificial Intelligence": {
+      "Agents and search models": [
+        "From board to state",
+        "Two positions with identical pieces but opposite players to move can have different legal moves. Include the turn in the state and record any history needed for special moves.",
+        [
+          "0.21",
+          "1.9"
+        ]
+      ],
+      "Frontier traces": [
+        "Frontier order",
+        "From Arad, Sibiu costs 140 and Zerind costs 75. Both are at depth 1. BFS uses queue order, while uniform cost takes Zerind first among these two.",
+        [
+          "1.34",
+          "1.42",
+          "1.50"
+        ]
+      ],
+      "A* and heuristic design": [
+        "Romania priorities",
+        "From Arad, Sibiu scores 140 + 253 = 393 and Timișoara scores 118 + 329 = 447. A* prefers Sibiu. Greedy search compares only 253 and 329.",
+        [
+          "2.12",
+          "2.22",
+          "2.25"
+        ]
+      ],
+      "Adversaries and chance": [
+        "Backing up values",
+        "If the two MIN branches offer (4, 7) and (2, 9), their returns are 4 and 2. MAX takes 4. Once the second branch shows 2, its unseen sibling cannot change the decision.",
+        [
+          "3.14",
+          "3.20",
+          "3.21",
+          "3.22"
+        ]
+      ],
+      "Bellman backups and Q-learning": [
+        "Discounted arrows",
+        "In the grid with γ = 0.9, a zero-reward step toward value 100 is worth 90. One more zero-reward step back gives 81. Use the best outgoing value for each square.",
+        [
+          "4.17",
+          "4.21"
+        ]
+      ],
+      "Knowledge and entailment": [
+        "Reading percepts",
+        "A breeze at (2,1) leaves (3,1) and (2,2) as candidates once (1,1) is safe. A breeze alone cannot distinguish them. Test each proposed conclusion against both worlds.",
+        [
+          "5.12",
+          "5.26"
+        ]
+      ],
+      "Bayesian networks": [
+        "Toothache table",
+        "Sum the two cavity cells under toothache to get 0.108 + 0.012 = 0.12. The other row gives 0.08. Normalization gives 0.12 / 0.20 = 0.60.",
+        [
+          "7.23",
+          "7.37",
+          "7.45"
+        ]
+      ],
+      "ID3 and classification": [
+        "Play or stay",
+        "Start with 9 positive and 5 negative examples. The root entropy is about 0.940 bits. For each feature subtract the child entropies weighted by their fractions of the 14 rows.",
+        [
+          "6.17",
+          "6.21",
+          "6.23"
+        ]
+      ],
+      "Formulating a decision problem": [
+        "Decisions under uncertainty",
+        "A dark patch ahead could be a hole or a shadow. If a collision costs 100 and braking costs 2, certain safe braking wins whenever the collision probability exceeds 0.02.",
+        [
+          "0.27",
+          "1.13"
+        ]
+      ],
+      "Completeness, optimality and repeated states": [
+        "Repeated work",
+        "With branching 2 and a goal at depth 2, complete depth limits 0, 1 and 2 visit 1 + 3 + 7 = 11 nodes including repeats. BFS visits at most 7 through that depth.",
+        [
+          "1.37",
+          "1.58",
+          "1.61"
+        ]
+      ],
+      "Relaxations, dominance and beam search": [
+        "Relaxed puzzle moves",
+        "A numbered tile two columns and one row from its goal contributes 3 to Manhattan distance but just 1 to misplaced tiles. Exclude the blank from both counts.",
+        [
+          "2.37",
+          "2.41"
+        ]
+      ],
+      "Playing under resource limits": [
+        "Playing on a budget",
+        "A cutoff evaluation scores the current board. A rollout estimates a result by continuing play. Three wins and one loss at ±1 give a sample mean of 0.5.",
+        [
+          "3.32",
+          "3.48"
+        ]
+      ],
+      "Learning from transitions": [
+        "One learning update",
+        "With old Q = 4, reward 2, γ = 0.9 and next maximum 6, the target is 7.4. At learning rate 0.2 the updated value is 4.68. A terminal transition would give 3.6.",
+        [
+          "4.22",
+          "4.25",
+          "4.27",
+          "4.29"
+        ]
+      ],
+      "Wumpus clauses and proof obligations": [
+        "Proof from a grid",
+        "Encode no breeze as ¬B and a nearby pit implying breeze as ¬P ∨ B. Resolving on B yields ¬P. Adding P now closes the proof with the empty clause.",
+        [
+          "5.17",
+          "5.29",
+          "5.49",
+          "5.53"
+        ]
+      ],
+      "Induction, numeric splits and overfitting": [
+        "Numeric splits",
+        "For adjacent measured values 12 and 16, try threshold 14. Separate the rows, recompute weighted impurity, then inspect the validation curve before accepting extra depth.",
+        [
+          "6.25",
+          "6.29"
+        ]
+      ],
+      "Enumerating hidden worlds": [
+        "Pit probabilities",
+        "The consistent configurations give 0.2 × 0.36 = 0.072 and 0.8 × 0.20 = 0.16. Dividing by 0.232 gives about 0.31 for P₁₃. Compare with 0.86 for P₂₂.",
+        [
+          "7.52",
+          "7.53",
+          "7.54",
+          "7.55",
+          "7.56",
+          "7.57",
+          "7.58"
+        ]
+      ]
+    },
+    "Computational Logic": {
+      "Tableaux and model counting": [
+        "Branches and assignments",
+        "Try (P ∨ Q) ∧ ¬P. A branch choosing P closes immediately. The other survives with Q true and P false. Verify that assignment in the original formula.",
+        [
+          "22.11",
+          "22.13",
+          "23.18"
+        ]
+      ],
+      "Resolution and SAT": [
+        "Clause derivation",
+        "Resolve P ∨ Q with ¬P ∨ R to get Q ∨ R. With ¬Q and ¬R, two more resolutions derive the empty clause.",
+        [
+          "23.4",
+          "23.5",
+          "24.12"
+        ]
+      ],
+      "Elimination and interpolation": [
+        "Variable elimination",
+        "Eliminate x from x ∨ a, ¬x ∨ b and c. Retain c and add a ∨ b. If a is false the first clause forces x true, so b must hold.",
+        [
+          "23.9",
+          "23.10"
+        ]
+      ],
+      "Unification and rewriting": [
+        "Terms and equality",
+        "Expand both sides of the displayed identity. The left gives x² − 2x + 1 + 2x and the right gives x² + 2x + 1 − 2x. They agree algebraically despite different syntax trees.",
+        [
+          "26.64",
+          "26.136",
+          "20.9"
+        ]
+      ],
+      "Skolemization and Herbrand instances": [
+        "Witnesses",
+        "For ∀x ∃y R(x,y) introduce f(x). With constant a, the first two ground instances are R(a,f(a)) and R(f(a),f(f(a))). A single constant witness would be too restrictive.",
+        [
+          "17.20",
+          "19.13"
+        ]
+      ],
+      "Description logic": [
+        "Interpreting roles",
+        "View a role as ordered pairs. If r contains (a,b) and (a,c), and C contains only b, then a satisfies ∃r.C but fails ∀r.C because of c.",
+        [
+          "17.6",
+          "17.8"
+        ]
+      ],
+      "Theories and quantifier elimination": [
+        "Interval witnesses",
+        "Mark the greatest lower and smallest upper bound. Between 0 and 1 choose 1/2 over the rationals. The same strict bounds fail over the integers.",
+        [
+          "28.19",
+          "28.70",
+          "28.71",
+          "28.72",
+          "28.81"
+        ]
+      ],
+      "Tseitin encoding and models": [
+        "Encoding a gate",
+        "For z ↔ (a ∧ b), use ¬z ∨ a, ¬z ∨ b and z ∨ ¬a ∨ ¬b. Set a and b true. Only the third clause forces z true.",
+        [
+          "22.21",
+          "22.24",
+          "22.25"
+        ]
+      ],
+      "Davis–Putnam, DPLL and RUP": [
+        "Checking a learned clause",
+        "To test a ∨ b by reverse unit propagation, assume ¬a and ¬b. If the database contains a ∨ t and b ∨ ¬t, it forces t and ¬t, certifying the clause.",
+        [
+          "23.12",
+          "23.17",
+          "24.7",
+          "24.13",
+          "24.19",
+          "24.20"
+        ]
+      ],
+      "Terms, interpretations and substitution": [
+        "Reading a term tree",
+        "In f(g(x),x), the two x leaves share a variable. Replacing x by a gives f(g(a),a). The plotted function requires a further choice of interpretation.",
+        [
+          "25.7",
+          "25.9",
+          "25.62",
+          "25.107"
+        ]
+      ],
+      "Most general unifiers": [
+        "Propagating bindings",
+        "Unify f(x,y) with f(g(y),a). First record x = g(y), then y = a. Substitute back to obtain x = g(a). Both sides now read f(g(a),a).",
+        [
+          "26.44",
+          "26.45",
+          "26.46",
+          "26.55",
+          "26.56",
+          "26.65"
+        ]
+      ],
+      "Critical pairs and completion": [
+        "Joining a peak",
+        "Follow both branches from the same term. If one ends at b and the other at c, try reducing both to d. Two distinct irreducible results prove that this peak cannot join.",
+        [
+          "27.36",
+          "27.43",
+          "27.44",
+          "27.65"
+        ]
+      ],
+      "Scope, normal forms and ground terms": [
+        "Moving quantifiers",
+        "In (∀x P(x)) ∨ Q(x), rename the bound x to y. Moving ∀y out now leaves the x in Q free, preserving the original meaning.",
+        [
+          "17.13",
+          "19.9"
+        ]
+      ],
+      "Factoring and equality reasoning": [
+        "Resolution with variables",
+        "Resolve P(f(x)) ∨ Q(x) against ¬P(f(a)). The matching substitution x ↦ a applies to the remaining literal too, so the result is Q(a).",
+        [
+          "18.8",
+          "18.12",
+          "19.25"
+        ]
+      ],
+      "Quantifier elimination and arithmetic languages": [
+        "Projecting bounds",
+        "Eliminate y from x < y and y < 3 in a dense linear order. Necessity follows by transitivity. For sufficiency, density supplies a witness whenever x < 3.",
+        [
+          "28.80",
+          "28.83",
+          "28.97",
+          "28.150",
+          "28.151"
+        ]
+      ],
+      "Polynomial ideals and Gröbner bases": [
+        "Polynomial reduction",
+        "With relation x² − y = 0, subtract x(x² − y) from x³ − xy. The remainder is zero, giving an explicit ideal membership certificate.",
+        [
+          "21.13",
+          "21.18"
+        ]
+      ]
+    },
+    "Computer Vision": {
+      "Exposure and sensor noise": [
+        "Aperture and focus",
+        "Compare the dog’s outline before and after the lens. Widening a bare pinhole spreads each point. A focused lens brings rays back together. Count the two green samples in a Bayer block of four.",
+        [
+          "29.5",
+          "29.6",
+          "29.7",
+          "29.9",
+          "29.15",
+          "29.37",
+          "29.38",
+          "29.39",
+          "29.40"
+        ]
+      ],
+      "Projection and transforms": [
+        "Following a ray",
+        "The rails meet at a vanishing point in the image. For f = 800 pixels and X = 1, increasing Z from 4 to 8 halves the horizontal offset from 200 to 100 pixels.",
+        [
+          "29.17",
+          "29.22",
+          "29.25",
+          "29.29"
+        ]
+      ],
+      "Stereo and reconstruction": [
+        "Recovering depth",
+        "Match the same object corner across views. With rectified cameras, focal length 800 pixels, baseline 0.1 m and disparity 20 pixels, depth is 800 × 0.1 / 20 = 4 m.",
+        [
+          "29.33",
+          "29.34",
+          "29.35",
+          "29.36"
+        ]
+      ],
+      "Sampling and filtering": [
+        "From impulse to blur",
+        "The central 1 copies the input. The box filter replaces each interior pixel by a mean. A single 100 among 24 zeros becomes 4. Compare the spectrum and the Laplacian edge response.",
+        [
+          "30.14",
+          "30.23",
+          "30.24",
+          "30.27",
+          "30.30",
+          "30.34"
+        ]
+      ],
+      "Features and optical flow": [
+        "Motion cues",
+        "Compare the edge map with the color-coded motion field. A vertical edge constrains horizontal displacement. A corner contributes a second independent gradient, which helps recover both components.",
+        [
+          "30.6",
+          "31.5",
+          "31.6",
+          "34.30",
+          "34.31",
+          "34.32"
+        ]
+      ],
+      "Segmentation and detection": [
+        "What counts as a region",
+        "Compare the driving and medical masks. In a one-dimensional color example, values 10 and 14 assigned together move their center to 12. K-means alone cannot require those pixels to touch.",
+        [
+          "33.8",
+          "33.9",
+          "33.10",
+          "33.11",
+          "33.14"
+        ]
+      ],
+      "Visual learning": [
+        "Depth of a feature map",
+        "The illustrated 32 × 32 × 3 input meets a 5 × 5 × 3 filter. A valid stride-one pass gives 28 × 28 responses. Each filter uses 75 weights plus one bias.",
+        [
+          "31.30",
+          "31.33",
+          "31.35",
+          "31.36",
+          "31.42",
+          "31.44",
+          "31.47"
+        ]
+      ],
+      "Thin lenses, calibration and distortion": [
+        "Lens geometry",
+        "A 50 mm lens focused on a point 1000 mm away needs image distance 1/(1/50 − 1/1000) ≈ 52.63 mm. Compare defocus with the curved grid caused by radial distortion.",
+        [
+          "29.8",
+          "29.31",
+          "29.33"
+        ]
+      ],
+      "Reconstruction from a gradient field": [
+        "Unstable reconstruction",
+        "An inverse filter divides by the transfer function. At magnitude 0.01 a noise component of 0.02 becomes 2. Compare the restored image with the blurred input before judging sharpness.",
+        [
+          "30.25",
+          "30.39",
+          "30.44"
+        ]
+      ],
+      "Eigenfaces and reconstruction error": [
+        "Eigenface coordinates",
+        "Subtract the mean face and project onto the displayed basis. With orthonormal coefficients 3, 4 and 1, retaining the first two discards squared error 1 within that span.",
+        [
+          "31.20",
+          "31.24",
+          "31.27"
+        ]
+      ],
+      "Scale space and SIFT descriptors": [
+        "From scale to descriptor",
+        "Trace a keypoint from neighboring scales to its orientation histogram. A 4 × 4 grid with 8 bins per cell yields 128 entries. Compare with the learned filter bank.",
+        [
+          "32.17",
+          "32.18",
+          "32.19",
+          "32.27",
+          "32.32",
+          "32.33"
+        ]
+      ],
+      "Spectral grouping and dense prediction": [
+        "Grouping pixels",
+        "A weak edge between two dense groups is a candidate cut. Compare this graph approach with the U-Net diagram, where skip connections restore spatial detail at matching resolutions.",
+        [
+          "33.18",
+          "33.19",
+          "33.30"
+        ]
+      ],
+      "Local and global motion estimation": [
+        "Solving for motion",
+        "If gradients give 2u = 6 and 3v = −3, the patch moves (3, −1). Parallel gradients leave a free component. Follow the pyramid and then compare the aligned and blurred vegetation.",
+        [
+          "34.35",
+          "34.39",
+          "34.40",
+          "34.43",
+          "34.44",
+          "34.45",
+          "34.49",
+          "34.50",
+          "34.15",
+          "34.16",
+          "34.17",
+          "34.18",
+          "34.19",
+          "34.20",
+          "34.23",
+          "34.24",
+          "34.25",
+          "34.26"
+        ]
+      ]
+    },
+    "Math III": {
+      "Sequences and limits": [
+        "Component limits",
+        "Divide (k + 2)/(2k + 1) by k above and below. The limit is 1/2. Repeat for each coordinate before assembling the limit vector.",
+        [
+          "52.3",
+          "52.4",
+          "52.5"
+        ]
+      ],
+      "Differentiability and tangent planes": [
+        "Testing the tangent plane",
+        "Read the candidate linear map from the partial derivatives. Subtract it, divide the remainder by the distance to the base point and test a diagonal path. One nonzero limiting ratio disproves differentiability.",
+        [
+          "53.2",
+          "53.3",
+          "53.5",
+          "53.6"
+        ]
+      ],
+      "Jacobians and directions": [
+        "Polar coordinates",
+        "Differentiate (r cos φ, r sin φ) by columns. At (2,0) the radial column is (1,0) and the angular column is (0,2). A small angle change of 0.01 moves the point about 0.02.",
+        [
+          "57.1",
+          "57.2",
+          "57.7"
+        ]
+      ],
+      "Taylor and Hessians": [
+        "Two wells and a saddle",
+        "For (x² − 1)² + y², solve 4x(x² − 1) = 2y = 0. At x = 0 the Hessian diagonal is (−4,2). At x = ±1 it is (8,2). Locate these points on the contours.",
+        [
+          "54.5",
+          "54.6",
+          "58.2"
+        ]
+      ],
+      "Constrained extrema": [
+        "Extrema on the disk",
+        "On the circle the objective reduces to 1 + xy. Since 2xy ≤ x² + y² = 1, the maximum is 3/2 at equal coordinates of magnitude 1/√2. The center gives the minimum zero.",
+        [
+          "56.1",
+          "56.2",
+          "56.6",
+          "56.7"
+        ]
+      ],
+      "Bases and orthogonality": [
+        "Orthogonal projection",
+        "The given vectors have dot product 2 − 2 − 3 = −3. The second has squared norm 6. Subtracting its projection from the first gives u + v/2, whose dot product with v is zero.",
+        [
+          "52.1",
+          "52.2"
+        ]
+      ],
+      "Integration and Fourier series": [
+        "Quarter annulus",
+        "The shaded region spans 1 ≤ r ≤ 2 and 0 ≤ φ ≤ π/2. Integrating the area element r dr dφ gives (4 − 1)π/4 = 3π/4.",
+        [
+          "58.4",
+          "58.6"
+        ]
+      ],
+      "Norms and convergence proofs": [
+        "Comparing unit balls",
+        "For (−2,1,3) the maximum norm is 3, the Euclidean norm is √14 and the one-norm is 6. Compare the nested square, circle and diamond after normalizing.",
+        [
+          "52.8",
+          "52.10",
+          "52.11"
+        ]
+      ],
+      "Reconstructing a potential": [
+        "Recovering a potential",
+        "For F = (2xy,x² + 1), integration in x gives x²y + C(y). The second component forces C′(y) = 1. Differentiate x²y + y to check both arrows’ components.",
+        [
+          "57.5",
+          "57.6"
+        ]
+      ],
+      "Normal regions and polar coordinates": [
+        "Choose the inner integral",
+        "Slice the triangle horizontally. For fixed y, x ranges from 0 to y. Integrating cos(y²) in x gives y cos(y²). Let u = y² to obtain sin(1)/2.",
+        [
+          "58.5",
+          "58.6"
+        ]
+      ]
+    },
+    "ML Basic": {
+      "Exploratory analysis": [
+        "Iris scatterplots",
+        "Each dot represents one specimen. If y = x² for x = −1, 0, 1, the centered cross-products cancel and Pearson correlation is zero. The curve still predicts y exactly.",
+        [
+          "35.48",
+          "35.84",
+          "35.92",
+          "35.100"
+        ]
+      ],
+      "Linear models and features": [
+        "Separating fish",
+        "Compare the boundary with the polynomial fit. A quadratic prediction at x = 2 uses the row (1,2,4). Weights (1,−1,2) give 1 − 2 + 8 = 7.",
+        [
+          "35.116",
+          "35.117",
+          "35.118",
+          "35.124"
+        ]
+      ],
+      "Bayes and generative models": [
+        "Reversing a conditional",
+        "Suppose a box is chosen with probability 0.3 and gives red with probability 0.8. The other gives red with probability 0.2. The posterior for the first box is 0.24/(0.24 + 0.14) ≈ 0.632.",
+        [
+          "35.148",
+          "35.152"
+        ]
+      ],
+      "Expectation and inequalities": [
+        "Moments",
+        "For equally likely values 1 and 3, E[X] = 2 and E[X²] = 5. Their variance is 5 − 4 = 1. Squaring the mean loses the spread visible in the distribution.",
+        [
+          "35.160",
+          "35.162"
+        ]
+      ],
+      "Eigenvectors and uncertainty": [
+        "Directions of variation",
+        "For covariance rows (2,1) and (1,2), the diagonal direction (1,1) scales by 3. The perpendicular direction scales by 1. The first component retains 3/4 of total variance.",
+        [
+          "35.101",
+          "35.102",
+          "35.104",
+          "35.106",
+          "35.108"
+        ]
+      ],
+      "Risk and model selection": [
+        "Test error",
+        "Three held-out residuals 1, −2 and 0 give mean squared error 5/3. Selecting the best model on these three observations would turn them into validation data.",
+        [
+          "35.196",
+          "35.200",
+          "35.204"
+        ]
+      ],
+      "Designing a learning experiment": [
+        "Data partitions",
+        "In five-fold validation of 100 rows, train on 80 and validate on 20 each time. Refit any supervised feature selection inside each training fold.",
+        [
+          "35.24",
+          "35.32",
+          "35.36"
+        ]
+      ],
+      "Robust summaries, density and association": [
+        "Bandwidth and outliers",
+        "With 1, 2, 3, 4 and 100 the median stays at 3 while the mean reaches 22. In the density plots a wider kernel merges nearby peaks and can hide subgroups.",
+        [
+          "35.72",
+          "35.76",
+          "35.80"
+        ]
+      ],
+      "Polynomial fitting and effective complexity": [
+        "Degree and shrinkage",
+        "Compare the degree-nine fits near the ends. For ten distinct inputs, ten coefficients can interpolate ten targets. A penalty on large coefficients discourages oscillations between observations.",
+        [
+          "35.125",
+          "35.126",
+          "35.127",
+          "35.128",
+          "35.132",
+          "35.136"
+        ]
+      ],
+      "Gaussian posterior prediction": [
+        "Combining precisions",
+        "A Gaussian prior with mean 0 and variance 4 contributes precision 0.25. One observation of 5 with noise variance 1 gives posterior mean 5/1.25 = 4 and variance 0.8.",
+        [
+          "35.172",
+          "35.180",
+          "35.186"
+        ]
+      ],
+      "Risk, loss matrices and resampling": [
+        "Decision regions",
+        "A false negative costing 4 and a false positive costing 1 give risks 4p and 1 − p. Predict positive above p = 0.2. Unequal costs shift the boundary away from equal posteriors.",
+        [
+          "35.208",
+          "35.212",
+          "35.216"
+        ]
+      ],
+      "Deriving losses from noise": [
+        "Noise tails",
+        "Doubling a residual from 2 to 4 multiplies squared loss by four but absolute loss by two. Match these penalties to Gaussian and Laplace noise respectively.",
+        [
+          "35.224",
+          "35.228",
+          "35.232"
+        ]
+      ],
+      "MAP and the Laplace approximation": [
+        "Curvature at the mode",
+        "At a posterior mode with curvature of the negative log posterior equal to 25, the local Gaussian variance is 1/25. Its standard deviation is 0.2. A flatter mode yields a wider approximation.",
+        [
+          "35.248",
+          "35.252",
+          "35.256"
+        ]
+      ],
+      "Evidence and importance sampling": [
+        "Weighted samples",
+        "For sampled predictions 2 and 8 with importance weights 1 and 3, divide the weighted sum 26 by weight sum 4. The estimate 6.5 gives more influence to the second point.",
+        [
+          "35.267",
+          "35.276",
+          "35.277"
+        ]
+      ]
+    },
+    "ML Supervised": {
+      "Bias, variance and Bayes risk": [
+        "Folds and variation",
+        "In the fold diagram each block becomes validation data once. If two trained models predict 2 and 6 at the same point, the mean is 4 and the average squared deviation is 4.",
+        [
+          "36.51",
+          "37.83",
+          "37.90"
+        ]
+      ],
+      "ROC and threshold metrics": [
+        "ROC versus precision",
+        "With 8 true positives, 2 misses, 6 false positives and 84 true negatives, the ROC point is (6/90, 8/10). The PR point is (8/10, 8/14).",
+        [
+          "37.48",
+          "37.57",
+          "37.62",
+          "37.63"
+        ]
+      ],
+      "Neighbors and margins": [
+        "Neighborhood or margin",
+        "At a query surrounded by three red and two blue neighbors, 5-NN votes red. For the SVM, locate the query relative to the separating line and check the sign of its score.",
+        [
+          "37.31",
+          "38.14"
+        ]
+      ],
+      "Decision trees and forests": [
+        "From tree to rectangles",
+        "Follow an Iris sample through the splits. Each threshold clips its region along one axis. A leaf containing three examples of one class and one of another has Gini impurity 0.375.",
+        [
+          "39.13",
+          "39.18",
+          "39.25"
+        ]
+      ],
+      "Boosting": [
+        "Reweighting mistakes",
+        "At weighted error 0.2, the binary ±1 AdaBoost coefficient is ½ ln 4 ≈ 0.693. A mistake gets multiplier 2 and a correct prediction gets 1/2 before normalization.",
+        [
+          "40.8",
+          "40.9",
+          "40.10"
+        ]
+      ],
+      "Likelihood and logistic regression": [
+        "Coin flips and logits",
+        "For 8 heads in 10 trials, the fitted probability is 0.8. Its odds are 4, so the logit is ln 4 ≈ 1.386. Locate that score on the sigmoid.",
+        [
+          "41.8",
+          "41.23",
+          "41.24"
+        ]
+      ],
+      "Backpropagation and Jacobians": [
+        "Passing error backward",
+        "If a sigmoid output with binary cross-entropy predicts 0.7 against target 1, the logit derivative is −0.3. An incoming activation of 2 gives weight gradient −0.6.",
+        [
+          "42.8",
+          "42.22",
+          "42.23"
+        ]
+      ],
+      "Convolution and recurrence": [
+        "Shared filters",
+        "A 3 × 3 filter over RGB uses 27 weights and one bias. Sliding it across 100 positions still uses 28 parameters. Compare the learned patterns at successive depths.",
+        [
+          "43.9",
+          "43.18",
+          "43.50"
+        ]
+      ],
+      "From measurements to empirical risk": [
+        "Fish measurements",
+        "Look for bins containing both fish species. A length threshold must misclassify some samples in overlapping bins. Adding brightness lets the boundary separate points vertically as well.",
+        [
+          "36.23",
+          "36.34",
+          "36.44"
+        ]
+      ],
+      "Gaussian classifiers and k-NN": [
+        "Density surfaces",
+        "At one location let the two densities be 0.4 and 0.2 with priors 0.25 and 0.75. Products 0.10 and 0.15 yield posterior probabilities 0.4 and 0.6.",
+        [
+          "37.18",
+          "37.23"
+        ]
+      ],
+      "Multiclass scoring and PR curves": [
+        "Reading confusion counts",
+        "Compute recall per class before averaging. Recovering 9 of 10 and 1 of 5 gives macro recall (0.9 + 0.2)/2 = 0.55 and pooled recall 10/15.",
+        [
+          "37.38",
+          "37.43",
+          "41.32"
+        ]
+      ],
+      "Prediction bias and residual noise": [
+        "Bias at a point",
+        "For predictions 1 and 5 around a true conditional mean of 4, squared bias is (3 − 4)² = 1. Variance is 4. Their sum equals the mean of squared errors 9 and 1.",
+        [
+          "37.76",
+          "37.78",
+          "37.82",
+          "37.88"
+        ]
+      ],
+      "C-SVM dual and the offset sign": [
+        "Support vectors",
+        "With canonical margin planes and weight norm 4, their separation is 2/4 = 0.5. A point scoring y f(x) = 0.7 incurs slack of at least 0.3 despite correct classification.",
+        [
+          "38.26",
+          "38.33"
+        ]
+      ],
+      "Kernels and nonlinear decision surfaces": [
+        "Lifting a boundary",
+        "For circular data add z = x₁² + x₂². A plane at z = 4 maps back to a radius-two circle. The point (1,1) lies inside, while (2,1) lies outside.",
+        [
+          "38.38",
+          "38.43",
+          "38.44",
+          "38.45"
+        ]
+      ],
+      "Regression trees and out-of-bag importance": [
+        "Averaging trees",
+        "A squared-error leaf with targets 2, 4 and 9 predicts 5. If two other trees give 4 and 6, the forest average stays 5. Compare the smoother vote regions with one tree.",
+        [
+          "39.23",
+          "39.28",
+          "39.33"
+        ]
+      ],
+      "Pseudo-residuals and regularized boosting": [
+        "Fitting a correction",
+        "For half-squared loss, target 9 and prediction 5 give negative gradient 4. If the next tree predicts 3 here, a learning rate of 0.1 moves the ensemble to 5.3.",
+        [
+          "40.13",
+          "40.15",
+          "40.18"
+        ]
+      ],
+      "Softmax and stochastic updates": [
+        "One minibatch step",
+        "Softmax on scores (0, ln 2) gives (1/3, 2/3). For target class two, subtract (0,1) to obtain the score gradient (1/3, −1/3). Average over the batch.",
+        [
+          "41.32",
+          "41.33",
+          "41.38",
+          "41.40",
+          "41.42"
+        ]
+      ],
+      "Initialization, normalization and dropout": [
+        "Gradient scale",
+        "Ten successive local factors of 0.5 shrink a gradient to 1/1024. Compare the vanishing signal with the dropout diagram. With retention 0.8, inverted dropout scales kept activations by 1.25 during training.",
+        [
+          "42.28",
+          "42.33",
+          "42.37",
+          "42.38"
+        ]
+      ],
+      "CNN shapes and receptive fields": [
+        "Stride and pooling",
+        "A width of 7 with kernel 3, stride 2 and no padding gives three positions starting at 0, 2 and 4. In the max-pool diagram the first block passes 0.5.",
+        [
+          "43.28",
+          "43.32",
+          "43.38",
+          "43.52",
+          "43.54"
+        ]
+      ],
+      "Architectures and task outputs": [
+        "Shortcut and patch paths",
+        "An identity skip adds the input to the learned residual, so a zero residual preserves the input. In the transformer diagram, splitting 224 × 224 pixels into 16 × 16 patches gives 196 tokens before any class token.",
+        [
+          "43.63",
+          "43.65",
+          "43.68",
+          "43.74"
+        ]
+      ]
+    }
+  }
+}
