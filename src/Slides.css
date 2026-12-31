@@ -17,7 +17,7 @@
 .slide-view .slide-controls {position:sticky;top:0;z-index:2}
 @media(max-width:600px){.slide-controls {font-size:13px;gap:4px}.slide-controls input[type=range]{width:90px}.slide-controls form{gap:3px}.slide-controls input[type=number]{width:54px}.study .slide-controls button{padding:7px 4px}}
 
-.lecture-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,36%);gap:16px;align-items:start}
+.lecture-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,27%,440px);gap:16px;align-items:start}
 .study .companion {padding:16px;background:var(--bg-container);border:1px solid var(--border-color);border-radius:12px;font-size:15px;line-height:1.55;display:grid;gap:12px;min-width:0;grid-template-columns:100%}
 .companion :is(p,h3) {margin:0}
 .lecture-page {aspect-ratio:1350/760;display:grid;place-items:center;overflow:hidden;background:var(--bg-container)}
@@ -28,7 +28,19 @@
 .study .companion button,.companion input,.exam-response {background:var(--selected-bg);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;font:inherit;padding:8px;max-width:100%;box-sizing:border-box}
 .companion input,.exam-response {display:block;width:100%;margin:8px 0}
 .paper-art img {max-width:100%;height:auto;cursor:zoom-in;display:block;margin:12px auto;border-radius:6px}
-@media(max-width:850px){.lecture-layout{grid-template-columns:minmax(0,1fr)}}
+/* Let the lecture use the viewport without widening quizzes or study notes. */
+.app-wrapper:has(.lecture-layout) {max-width:none;padding-inline:clamp(12px,1.4vw,28px)}
+.app-wrapper:has(.lecture-layout) .app-header {margin-bottom:0;padding-block:12px}
+.app-main:has(.lecture-layout) {align-items:flex-start;padding-top:0}
+.slide-view:has(.lecture-layout) {width:100%;margin-top:14px}
+.slide-view:has(.lecture-layout) h2 {margin:10px 0}
+.lecture-layout[data-wide=true] {grid-template-columns:minmax(0,1fr)}
+.lecture-layout[data-wide=true] .companion {width:min(100%,80ch);box-sizing:border-box;justify-self:center}
+.lecture-layout[data-zoomed=false] .slide-pane {max-height:none}
+@media(max-width:960px){
+  .lecture-layout {grid-template-columns:minmax(0,1fr)}
+  .slide-controls .slide-width {display:none}
+}
 .study .companion {padding:14px;gap:10px;font-size:16px;line-height:1.65}
 .speech-tabs,.speech-time {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .speech-tabs button {flex:1}

@@ -155,6 +155,7 @@ function LecturePage({id, page, deck}) {
 function DocumentReader({id, start}) {
   const deck = deckFor(id);
   const [page, setPage] = useState(() => start >= 1 && start <= deck.pages && Number.isInteger(start) ? start : saved(id) || 1);
+  const [wide, setWide] = useState(false);
   const [zoom, setZoom] = useState(100);
   const warning = useRef(null);
   const pane = useRef(null);
@@ -186,10 +187,14 @@ function DocumentReader({id, start}) {
       </form>
       <button disabled={page === deck.pages} onClick={() => setPage(page + 1)}>Next →</button>
       <label>Zoom <input type="range" min="60" max="220" step="10" value={zoom} onChange={e => setZoom(+e.target.value)}/></label>
+      {deck.course === "agents" && <button className="slide-width" aria-pressed={wide}
+        onClick={() => setWide(value => !value)}>
+        {wide ? "Side by side" : "Full width"}
+      </button>}
       <a href={file(id) + "#page=" + page} target="_blank" rel="noreferrer">Original PDF ↗</a>
     </div>
     <p ref={warning} hidden role="alert">Browser storage is disabled. Your page won’t be saved.</p>
-    <div className={deck.course === "agents" ? "lecture-layout" : undefined}>
+    <div className={deck.course === "agents" ? "lecture-layout" : undefined} data-wide={wide} data-zoomed={zoom > 100}>
     <div ref={pane} className="slide-pane" tabIndex={0}>
       <div style={{width:zoom+"%",margin:"auto"}}>
         {deck.course === "agents" ? <LecturePage key={page} id={id} deck={deck} page={page}/> :
