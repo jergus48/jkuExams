@@ -8278,7 +8278,7 @@ export default function App() {
           <a className="quiz-card" href="#agentic" style={{textDecoration:"none",color:"inherit"}}>
             <div className="quiz-card-inner">
               <div><div className="quiz-card-title">standford agentic development</div>
-              <div className="quiz-card-desc">Stanford CS329Z · Slides and lecture recordings</div></div>
+              <div className="quiz-card-desc">Stanford CS329Z · Slides and searchable transcripts</div></div>
               <div className="quiz-card-footer"><div className="quiz-card-meta">16 PDFs →</div></div>
             </div>
           </a>

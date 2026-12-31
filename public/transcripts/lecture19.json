@@ -1,0 +1,454 @@
+{
+  "1": [
+    {
+      "stamp": "0:05 – 0:20",
+      "text": "OK. So this class, we are going to look at a proactive agents, agents that can start helping you before you even ask them. Let's see if I have a talk tomorrow, and I'm still working on the slides.",
+      "visible": false,
+      "start": 5.48
+    }
+  ],
+  "3": [
+    {
+      "stamp": "0:20 – 0:54",
+      "text": "So what would an agent do or need to know before it can actually offer help. I think that's the topic we are going to look at today. So we will start with proactive agent. And I want to tell you why they are getting very important these days. And then we will follow the systems from what it perceives to what it learns about the user and to what it predicts, and what it take actions.\n\nWe will end up with some kind of privacy and open questions.",
+      "visible": true,
+      "start": 20.08
+    }
+  ],
+  "4": [
+    {
+      "stamp": "0:54 – 1:27",
+      "text": "So here are some of the names you probably have seen this year in 2026 from the very earlier days of OpenClaw, which is an open source system. And then the other examples are more from companies and teams building assistant into different products, such as Muse, dots, et cetera. As we go through the lecture, you can simply just ask questions for each of them in terms of what can either notice, observe, or do on its own.",
+      "visible": true,
+      "start": 54.56
+    }
+  ],
+  "5": [
+    {
+      "stamp": "1:27 – 2:27",
+      "text": "And then before you even give it a task, some of them may be more proactive, some of them may be more reactive. We will talk about the difference in a minute. So why people start to talk about proactive agent right now? Why is it getting more popular and more possible. Well, as we mentioned, throughout the course, models are getting better at understanding user intent, user behaviors, long horizon tasks are becoming very, very possible.\n\nIt's also getting cheaper, much cheaper compared to a few years ago to run those models in the back end. You can also have tool use, MCPs, where you can actually work with a wider range of applications on your computers such as emails, calendar, like coding environment. Memory are also getting much better. So now you can actually enable the carryover of contacts across different sessions here.",
+      "visible": true,
+      "start": 87.2
+    }
+  ],
+  "6": [
+    {
+      "stamp": "2:27 – 3:31",
+      "text": "I was using this word reactive versus proactive here. And I want to give you some distinction in terms of what I mean by that. So reactive agent is talking about that type of AI, basically wait for an explicit instruction. Users need to specify everything. You need to tell them a command with appropriate context. And then the system, basically, carries what we call a limited model of you.\n\nIn the proactive fashion, proactive AI anticipates what you need, and then take actions before you ask. It can pre-fill or fill in the goal, the context, the preference that you probably never explicitly stated. And it also maintains a model view that can evolve as you do different types of actions on your computer. So the key difference here is whether the model actually has a good model of you and knows when to chime in to help.",
+      "visible": true,
+      "start": 147.87
+    }
+  ],
+  "7": [
+    {
+      "stamp": "3:31 – 4:07",
+      "text": "So let's use one example to compare reactive versus proactive agent. So here, this is one example where the user John is asking for a meeting. And then on the left side, you can see that the person takes that email, and then asks AI to schedule it. On the right, this is more of the proactive vision, where the agent noticed that there is this email, and then offer to help, the person still needs to decide whether to put that meeting on their calendar.",
+      "visible": true,
+      "start": 211.39
+    }
+  ],
+  "8": [
+    {
+      "stamp": "4:07 – 5:28",
+      "text": "So there are a few reasons why today, people want proactive agents, just to name a few here. I think it can do some work in the background while you are not watching the agent. So it's definitely helping with productivity. It also lowered the burden of users for prompting. One of the key challenge today is that users need to know everything. You need to know what kind of questions to ask your agent, what kind of context is appropriate to bring to your agent.\n\nIt's actually a lot of burden on the user. So proactive agent is going to mitigate many of those issues. You can see from this figure in the bottom, researchers were looking at proactive assistant compared to a baseline agent. It turns out that with this kind of proactivity, every proactive assistant variant, basically, completes more tasks than the green baseline here.\n\nOn the top corner, this is a recent app from OpenAI, and I think you can see that a look at what it has prepared for you, and then show it to when you have time. And you can also give it a feedback about what to look for tomorrow. So this is about the proactive agent. I always like showing histories.",
+      "visible": true,
+      "start": 247.47
+    }
+  ],
+  "9": [
+    {
+      "stamp": "5:28 – 6:10",
+      "text": "So how does an agent really know what you might need? And this is an idea that actually goes back a long time ago. So around, I think, this is probably the first type of work, could actually be argued that in order to regulate a system, you need some model of it. And then later, researchers come up with this kind of system, where basically, it brings the idea to software that can help people.\n\nSo if I'm explaining something to you, what do you already know about it. And then that prior information would change the way I should interact with you.",
+      "visible": true,
+      "start": 328.77
+    }
+  ],
+  "10": [
+    {
+      "stamp": "6:10 – 6:41",
+      "text": "So in around the 1980s, I think people were also modeling how a user actually gets something done. Let's say your goal is to save a document here. The GOM system will give us a way to describe the methods you might be using, like going through the manual or using a keyboard shortcut, et cetera. The Keystroke-Level model here, basically, led us to predict how long each sequence would take for an experienced user.",
+      "visible": true,
+      "start": 370.74
+    }
+  ],
+  "11": [
+    {
+      "stamp": "6:41 – 7:24",
+      "text": "So it was a lot of this kind of user behavioral-ish modeling. By 1990s, interface agents were proposed. So the key idea here is actually pretty related to our today's screen-recording agent. It basically asks a question that if an AI could learn by watching what you are doing on your computer, what would happen? So if I deal with a certain type of task over and over again, the AI should try to learn that pattern.\n\nAnd then it has also determined or has to decide how confident it is before suggesting the action to users.",
+      "visible": true,
+      "start": 401.52
+    }
+  ],
+  "12": [
+    {
+      "stamp": "7:24 – 8:22",
+      "text": "This is actually one of the formal core. You will see different variants of it coming back later, called the mixed initiative systems from Eric Horvitz. It's worth walking slowly here. So if you look at this table, this is taken from the paper screenshot. So the resolution is not very high. But basically, there are two dimensions, whether the agent should do an action, whether the user has that specific goal.\n\nAnd then you basically have four outcomes here. The agent either takes that action or not. And then the user either has a goal or not. So each cell, you can define a utility. For example, here, this is a utility of the agent taking action when the goal is real or present. So this is actually quite intuitive. I'll show you some of those systems building upon this kind of mixed initiative systems later.",
+      "visible": true,
+      "start": 444.66
+    }
+  ],
+  "13": [
+    {
+      "stamp": "8:22 – 9:56",
+      "text": "But let me translate it into more than color for you in terms of the design principles. So if you look at the mixed initiative systems from 1990s, you can actually distill a set of design principles, and many of them are actually very applicable today. So from the top, you can see value added automation, and certainty about user goals, users attention and timing.\n\nWe need to understand the cost of poor guess, score, precision to uncertainty, socially appropriate behaviors, et cetera. I'm not going to enumerate this, but you probably notice how many of them are actually about uncertainty. The system should reason about whether it knows the user or not, whether they should understand the scope properly, and what kind of actions they should take.\n\nThe last few here are really about the learning and the social behaviors. So this is pretty much the space. And I think the reason why I want to give a quick overview of those is that many of the recent problems or recent challenges we have are actually very related to this kind of proactive personal agent. If you think about recommendation system, recommending TV, movies, music, friends, a lot of those also belong to the scope of personal or proactive agent to some extent if you have a broader definition of agent.\n\nSo that's some kind of quick background.",
+      "visible": true,
+      "start": 502.62
+    }
+  ],
+  "15": [
+    {
+      "stamp": "9:56 – 11:13",
+      "text": "Now, I want to go a little bit deep into how we actually build such proactive agent. So I'm going to share with you that there are four categories that I put together. I don't know whether this is the best framework for proactive agents, but I think it's a very clean one for us to think about different key components of proactive agent. So perceived means that the agent needs to observe what I'm doing or understand what I'm doing.\n\nAnd then they use those kind of observations to learn about me. This is the model part. They need to infer latent structures, preference, knowledge, goal, habits, et cetera. Then it may need to predict what I'm going to do next or what I'm not going to do next. And then finally, it take actions. It decides whether they should help, when to help, and what help to offer.\n\nSo it's basically this four key steps, perceive, model, predict, act. I would say that the predictor here, it's somewhat optional. You can definitely do perceived, model, and act. And that still could work.",
+      "visible": true,
+      "start": 596.45
+    }
+  ],
+  "16": [
+    {
+      "stamp": "11:13 – 12:48",
+      "text": "But I like to use this four steps to go through how I view proactive agent. So this is a figure that actually coming back again and again in this course. It refers to the key component of agents. By now, you should remember the core of agent, LLM core, tool use, agent actions, environment, memory, planning, and reasoning. So this is the classical component. So if we look at the proactive agents, I'm actually going to add more components here.\n\nAnd basically, there are three things we are adding here. First, there's a trigger, how to trigger the agent to do something. You may want to have events. Event maybe enough to wake up the agent. You may also want to have this separate interrupted gate to decide whether to speak up or chime in. This is actually a separate decision here about whether the agent should show the user something.\n\nAnd then the feedback-- basically, what do I do with the suggestions it gives to me. And then you can use those feedback for next time. So if you make a contrast here of proactive agent versus let's say, classic agents, I think those three additional components actually give you some difference. And I also want to mention that this is a very simple conceptual visualization.",
+      "visible": true,
+      "start": 673.57
+    }
+  ],
+  "17": [
+    {
+      "stamp": "12:48 – 14:02",
+      "text": "Just take it with some-- so let's go back to one of the earlier proactive or agent here. So this is a simple setup, most people probably came across if you run like OpenClaw like a few months ago. So let's say, you actually have several things going on. First, you have your phone. This is basically where you use a chat app to message it. You message your agent, basically, from the chat app on your phone.\n\nAnd then the OpenClaw Gateway is basically on a Mac mini, so it actually receives the message and then does the work. The Mac does not run the model. So a lot of the inference, actually, you need to trigger this kind of cloud model here. And then this is basically paid per use. The answer stream comes back. So this is actually a pretty kind of high level visualization.\n\nOne thing I do want to mention is that many people use Mac mini here. It's chosen because the agent can actually read your local files, and then control your apps. But this is also where the risk is.",
+      "visible": true,
+      "start": 768.12
+    }
+  ],
+  "18": [
+    {
+      "stamp": "14:02 – 15:44",
+      "text": "We talk about some of the examples related to information access control earlier related to OpenClaw. So let's go a little bit deeper into the OpenClaw setup. So I think a few things are quite familiar to us already. For example, there are instructions to tell the agent what the job is, and where it stops. You are going to have skills to give it the steps it can follow.\n\nMaybe that's something very personalized. Plugins and MCPs, basically, let the agent use different types of tools. And then you also have the automation here, that it can start the job on a schedule. So schedule the job is actually something very important for proactive agent. So in the deployment, I think, what you can see is that this gateway, basically, stays at the CPU, and then they wake up the GPU when it needs the model inference, or it wake up a cloud inference, et cetera.\n\nI think another thing that I want to mention here is called a wake proxy here. So this wake proxy is a very important concept. It basically sits between the two. If there is a status check, it can basically keep the GPU sleep. If there is a new message or new event, it basically will wake up the agent, and then the answer stream come back. So basically, you can view it as kind of a very nice controller here of deciding whether to wake up the GPU, what kind of task to deal with, et cetera.",
+      "visible": true,
+      "start": 842.72
+    }
+  ],
+  "19": [
+    {
+      "stamp": "15:44 – 17:00",
+      "text": "Here is another way of building an Always-On Agent. So just to give you some visualizations, if you look at the timeline, most of the time, this kind of Always-On Agent is basically just like waiting or sleeping. And when an event, let's say, when an event arrives, the agent basically start a session. That's a shorter run. And the red spec what it needs to remember or to carry to the next session.\n\nAnd then it goes back to sleep until the next event wake up them. So it's a pretty kind of intuitive process to build this proactive agent. I do want to mention two things here. So on the top, you can see that I also put the permissions. And the odd box here, those basically cover what the agent may do when no one is watching them, and also how it's work get back to you.\n\nSo those two require some additional design for you to think about. So you can imagine that giving this is going to be an Always-On Agent without appropriate permission control. You may end up with very high stake or very consequential risk.",
+      "visible": true,
+      "start": 944.43
+    }
+  ],
+  "20": [
+    {
+      "stamp": "17:00 – 17:45",
+      "text": "So let's just follow one event, putting them together here. So let's see if an event comes in, you can see that it basically comes in through the inbox or from a timer, like timer is more about schedule the task. Then the agent reads its memory, and also its permission to determine what kind of tools or resources it can use. If it has something to tell the user, it actually goes through the outer box here, then the user's reply can be the next event that starts the run.\n\nSo keep in mind that the two examples I shared with you so far, the Always-On Agent from Anthropic, and then the OpenClaw, the wake of events and timers.",
+      "visible": true,
+      "start": 1020.51
+    }
+  ],
+  "21": [
+    {
+      "stamp": "17:45 – 18:14",
+      "text": "This is actually quite different compared to what I'm going to show you next. Any quick questions here? So those are just some quick overview of Always-On Agent setup. Now I'm going to share with you, in addition to perceive, how should we think about learning about the user and the modeling part. So putting everything set by set.",
+      "visible": true,
+      "start": 1065.25
+    }
+  ],
+  "22": [
+    {
+      "stamp": "18:14 – 19:47",
+      "text": "So we mentioned the OpenClaw and also the always on agent from Anthropic. So you can see that they weaken on different conditions. They remember also different type of information. They take actions through different channels. The next thing I want to share with you is called the general user model. Basically, the model is going to recap on what the user does on their screen.\n\nSo the perceptron is actually going to be more ubiquitous here. It does actions or remember stuff about the user by utilizing propositions about the user with some kind of confidence. And then the action is actually more through suggestions, executions, et cetera. So let's take a look. So here is a video, let's see. The user is actually just like watching ice cream recipes online.\n\nAnd then this kind of action, basically, indicates something about the user. It could mean that the user is very interested in ice cream, or maybe they are trying to learn to cook or cetera or maybe they are just browsing something random. With just this on the screen, you can actually make some inference about the user with some confidence. So here, for the shorter video I showed you, one of the proposition could be the user enjoy eating ice cream and the viewing ice cream recipes with a confidence of 0.8.",
+      "visible": true,
+      "start": 1094.65
+    }
+  ],
+  "24": [
+    {
+      "stamp": "19:47 – 21:35",
+      "text": "So as you use your laptop, the model is generating propositions and confidence for you. Now let's look at some of the examples about myself. So this is actually the model. Observe what I'm doing on my computers. And you can see each of the box is basically the proposition and the confidence I have shared with you. So I was nervous, or I'm still nervous about teaching CS224N next quarter.\n\nThe confidence is 0.4. And then I wake up every day at 5:00 AM, 0.9 confidence. I'm very excited about retreat in general, also good confidence. So you can see that as I use my computers, the model is actually generating a lot of propositions about me. And then what happened is that let's say, I was working on my slides trying to make a slides, and then I got this message.\n\nThe message basically triggered the agent. Someone sent me a message asking me, [? Dee, ?] where's your slides. And the model knows that I'm on my PowerPoint. And I was not making any progress. So it actually knows that some of my exciting research is around the general user model. And then it pop up with this suggestion. This is actually here. It says that I drafted a message to your student Omar.\n\nIf you send it, he will finish the talk slides for you. So this is actually very proactive if you reflect that, where it knows me in a way that a lot of my talk slides are actually made by my student. So instead of offering to make slides for me, it knows how I do stuff on my computer, so it proactively make this suggestion. One of the things that I would recommend is that you can look at many of the inference boxes here,",
+      "visible": true,
+      "start": 1187.26
+    }
+  ],
+  "25": [
+    {
+      "stamp": "21:35 – 22:32",
+      "text": "and you will find something interesting or an Easter egg here. OK. So let's look at the underlying methods. I'll first present to you, I think a lot of the proactive agent, today, basically leverage prompting or different type of design. So let's see what it would look like. What the model does at each time step is actually doing inference. But in order to do inference, they need to let's say take a screenshot, and then decide whether that's OK information to use.\n\nThe model is going to, as I said, make propositions about the user, and maybe do some kind of retrieval. Remember our lecture on [? RAG, ?] doing some retrieval and combine them to see whether I want to revise any of my current propositions, et cetera. And then throughout this process, in a continuous fashion, you end up with a local user model.",
+      "visible": true,
+      "start": 1295.39
+    }
+  ],
+  "26": [
+    {
+      "stamp": "22:32 – 22:47",
+      "text": "On top of that, you can actually build this kind of proactive agent. So this is actually one of the system we built called GUMBO. Now, let's go back to the mixed initiative systems that I mentioned earlier.",
+      "visible": true,
+      "start": 1352.17
+    }
+  ],
+  "27": [
+    {
+      "stamp": "22:47 – 25:40",
+      "text": "How many of you still remember Clippy, or used-- so it's a very interesting system earlier days, that's actually largely inspired by this kind of mixed-initiative system. And I want to see that it's actually pretty ahead of its time. So I want to show you some of the equations to see how could we actually use the same idea to build proactive agent. So one of the very important design is when the agent should interrupt the user to offer the suggestion.\n\nSo this is going to be a key design, because this is where the productivity is. So what we are doing is that basically, at each determine, or each critical moment, you need to make a prediction, whether the agent should interrupt the user or not interrupt the user. So you are basically doing this kind of utility trade off here. So now let's flesh out what that means.\n\nSo for interrupting the user, we are going to define a probability called how confident the model think this suggestion or this action is going to be helpful or useful. We also define benefits. If this suggestion is useful, what's the benefit of finishing this useful suggestion for the user. And then you can also define what if the suggestion is not useful, but then you interrupt.\n\nWhat's the cost of false positive here? Not interrupting basically means that if the suggestion is useful, and you didn't do it, so what's the cost of mixing the helpful suggestion? Now you can see that we basically turn this very fuzzy problem into something we can actually quantify at each point. One thing I do want to mention is-- so as I said, this idea actually goes back to really earlier days.\n\nAnd in the last 10-ish years, many researchers, systems, companies probably want to build a models to estimate that. So for the let's say parameter P tau here, or B, all of those assumptions that you need to have a separate model to do feature engineering to build it. So then when you combine everything together. It's going to suffer from error cascade or compound errors.\n\nNow today, because you could have this kind of local user model, you can just ask your user model, what is P tau here? What is B? What is a minus CFP here? So you basically use a meta-ish model to get parameters here. As the user model gets better, you get a better estimation of your parameter. As your parameter gets better, you get a better user model. So this is actually where things become possible.",
+      "visible": true,
+      "start": 1367.97
+    }
+  ],
+  "28": [
+    {
+      "stamp": "25:40 – 26:21",
+      "text": "So now let me show you some results. So the first evaluation of general user model was performed on six-- sorry, 3,600 emails from 18 users. Overall, if you ask people whether the inference are accurate or not, people think in general, it's pretty accurate. The collaboration, basically, stay as a little bit kind of conservative, which is actually like, OK, because you want the models to only make a very confident propositions about you, and then you do not want them to be very uncalibrated.\n\nSo this is only on the prepositions.",
+      "visible": true,
+      "start": 1540.84
+    }
+  ],
+  "29": [
+    {
+      "stamp": "26:21 – 27:37",
+      "text": "For the proactive agent, in this study, five users try out the system for over a week. And you can see that unlike the previous results and tables that I always show you, here, I'm telling you that we can also have a more qualitative approach to see how people use the system. Overall, I think people like it. I will show you some of the prepositions. So participant 1 is struggling with fixing bugs in their research project.\n\nParticipant 3, prioritizing, communicating with their advisors over other people. So as the model sees what are you doing on your computers, it actually gets to make inference about you. This is actually another kind of a [? banker ?] situation we have discovered. So this is a student who was, I think, moving to Seattle for internship. And then they told us that they knew what our budget was, where we were moving, that I was worried about this move.\n\nIt worked backward from our move-in date, planned a schedule, and identified the moving services. And half of my conversation wasn't in English.",
+      "visible": true,
+      "start": 1581.4
+    }
+  ],
+  "30": [
+    {
+      "stamp": "27:37 – 30:48",
+      "text": "So now you can spend some time reflecting here. I think this is the potential power of proactive agent in a way that if it's a reactive agent, you need to tell them, I need to move to Seattle. My budget is $2,000. Find me a flight. I want to move in this day and that day. And then you basically need to talk in English and then send it to AI. Let's see. So there are a lot, a lot of burdens a user needs to know.\n\nAnd many of us probably do not have a super clear idea of what I need to prepare. But now, if the model can actually figure it out in the background and then offer it as a suggestion, that's actually going to be probably a magic moment. OK. I'll stop here. Any questions? Like the GM has a single supervisor [INAUDIBLE] the proposition may out of date or have conflict and how to deal with them, and maybe it will have the more bad influence because it can proactively help [INAUDIBLE].\n\nYeah, great question. So the question is that when the model makes propositions about you, this is going back to the same classic challenge for memory, where information may be out of date or information may conflict with each other. So I think this is actually a core challenge, as you point out. What the system does so far is that it only remember what happened in the, let's say, last two weeks, three weeks, use it as a way.\n\nAnd then always update the information. And then despite the different information that exist, it also have different confidence so you can actually store them even with more contextual descriptors. So you know that, when I said I don't like ice cream on the day, where when I was an adult versus whatever, then you can differentiate them to some extent. So context is going to play a huge role here to situate many of the prepositions.\n\nBut as I will show you later, this is actually a big challenge for proactive agent because the memory needs to remember everything. And the people are evolving. Your preferences are changing sometimes. Especially at the boundaries, it may not capture that very well. OK. So far, I shared a study where what we can learn about the person by really perceiving what they are doing on their computers, and then try to use this mixed-initiative systems to do the design.\n\nSo now let's ask a more specific question. Can we predict what a user would do next on their computer? I also want to give you a disclaimer here that is not every proactive agent has an explicit prediction stage for which I'm going to talk about. Triggers and standing, and other type of goals work too. So basically, what I'm going to show you is if you think a prediction is going to be necessary for your proactive agent, how can we actually build this next action prediction here?",
+      "visible": false,
+      "start": 1657.2
+    }
+  ],
+  "31": [
+    {
+      "stamp": "30:48 – 31:30",
+      "text": "Because with a good next action prediction, it serve as a very universal or generalizable approach that you do not need to write specific rules in previous agents. So again, since we are talking about computer use, and then actions that you are doing on your computer. So I'm going to show you, this is actually someone, probably, watching videos. And then they got a message from their advisors of what's your research updates.\n\nAnd then the model is going to make a prediction of what the user is going to do next. And then what I'm going to show you is this system called the long context next action prediction.",
+      "visible": true,
+      "start": 1848.09
+    }
+  ],
+  "32": [
+    {
+      "stamp": "31:30 – 32:34",
+      "text": "It basically predicts exactly in the next five minutes what this user is going to do. So let's go a little bit concrete here. If you think about this next action prediction, like this is only one approach to think about this. But basically, what we want to do is to make some kind of forecast, what the user is going to do, what is something they are not going to do, because if they were already on the trajectory to correct the typo, then you offer a suggestion that oh, I think you should fix this typo.\n\nIt's probably not going to be very useful and efficient, because it's much faster for the user to fix the typo themselves, since they were about to do it the next second. So here, very formally, you can imagine that in order to do next action prediction, we could just take the very classic framework where we give them some context and we want to predict some future events given those recent contexts here.",
+      "visible": true,
+      "start": 1890.15
+    }
+  ],
+  "33": [
+    {
+      "stamp": "32:34 – 33:12",
+      "text": "And then let's put them into some kind of formulations. So here, you can define what is the past context window size you want to use. Maybe you want to use the last two minutes or last five minutes. And then you can also predict the future, maybe next second, next three minutes. Next one hour is going to be very, very challenging. And then we basically want to learn a policy here that can help us make these kind of predictions.\n\nSo this is a very high level formulation of next action prediction. I'm going to show you a modeling approach.",
+      "visible": true,
+      "start": 1954.06
+    }
+  ],
+  "34": [
+    {
+      "stamp": "33:12 – 34:23",
+      "text": "But you can also use similar mindset to think about, oh, what if I give some past context prompt to summarize what has happened, and then let the model articulate or predict or anticipate, what would happen for the specific user? So one of the key challenge here is that if I want to train, do fine tuning rather than just a prompt optimization, we would need to get a lot of data.\n\nSo here, I'm showing you that actually, when you observe someone, how they are doing stuff on their computer, in addition to screenshots, you actually also have a lot of keyboard activities, like whether they click something, et cetera. So those information, raw clicks, scrolls, can also be used. So what I'm going to show you next is we actually used a data set with several hundred of users, like screen recording themselves for over a month.\n\nAnd then we use only 1,800 hours of screen use, but it's already like 1.9 million screenshots. So now we can actually train a model here.",
+      "visible": true,
+      "start": 1992.24
+    },
+    {
+      "stamp": "39:16 – 39:46",
+      "text": "I think there was some background stories about when you were doing the research part, you used 20 people to collect the data, and how did you design that? Yeah. So here, the data set is called the Screenomics. It's actually an effort at Stanford where they track the over 1,000 people for over a month. So there are a lot of this kind of screen use data. So for us, we randomly sample like 20 users from it.\n\nIt's a huge amount of data even just for a small number of users.",
+      "visible": true,
+      "start": 2356.473
+    }
+  ],
+  "35": [
+    {
+      "stamp": "34:23 – 36:04",
+      "text": "So the model we are going to show you is called the long-context next action prediction. But before I show you the math, I want us to reflect a little bit. What should there be some guiding principles when we think about building a model here? So if you think about next action prediction, new data, basically, should immediately inform what the user is going to do next.\n\nSo we are looking for something very fast here. If you just do like weight-based or latent learning, it's going to be quite slow. We know that the in-context learning is actually very fast. So the key design here is that what if we can train a policy to maybe instead of doing everything, we retrieve some relevant past reasoning for a specific user, and then use those as examples for our in-context learning.\n\nSo here is a very high level idea. On the left, you can see the person was checking their emails and read a paper review here. And then what they have done basically serve as a context to let our models reason and then predict what would happen next. One nice thing about the next action prediction is that you can make several guess about the future. And then as long as you wait for two seconds, one minute, you know what the user actually did.\n\nSo you get your natural or self-supervised label just by waiting here. And then you can assign different reward to see that the user actually do this or that. So you get your reward in this kind of self-supervised fashion.",
+      "visible": true,
+      "start": 2063.86
+    },
+    {
+      "stamp": "39:49 – 44:09",
+      "text": "OK. I think maybe some prediction is objective, but maybe I don't like this kind of [? this project ?] because maybe it will hurt my emotions or something like that. Or I don't know, because this kind of very weird when someone describe your actions, and I don't know, whether if-- I will talk about this kind of influence on the user side like in about 20 minutes.\n\nBut I think it's true that if the model is literally just describing everything in a way that annoy the user, that's definitely not what the system builders want. So I always see there are two things. First is that this is literally going on in the back end model. So the vision is that you are going to have a local model. I'll talk about the local compute and on device agent later.\n\nSo people want agents to help them to do a lot of stuff. But then the key bottleneck today is that the agent does not know you that well. If they only just look at your coding agent sessions, there's no way they know what kind of ice cream you like. So by giving more context, you gain more utility. By gaining more utility, you also get more data exposed to some extent.\n\nSo it's really around a utility and the privacy trade-off to some extent. So this is one thing. Secondly is that just like a qualitative example I have, since like many people were using the systems, people also shared that they start to know more about themselves. So I think there are definitely some interesting parts as you see what the model make inference about you.\n\nThis reminds me a lot of social media where they create profiles. So I was wondering how this relates to social media recommender systems, because it's kind of just recommending your next action or what you prefer. Yeah, great question. So the question is that whether this has connections to recommendation systems and then user modeling, et cetera. So as you can probably see, a lot of those are actually related.\n\nSo recommendation systems, I would view it as an earlier stage of user model. It's basically you have your, let's say, browsing history. And I recommend what you would watch next for your movie. This is a recommendation system. I have your TV watching history. I recommend which TV you are going to do next. I know your friends circle. I'm going to recommend who you should follow next.\n\nThis is recommendation system. I think it's very similar. The only difference is that the context is different. So when you are doing recommendation system, you have one context, one model, one application, one context, one model, one application. Here, with a lot of the proactive agent, this is what I mean by trade-off. You basically could give a lot of context there.\n\nSo when a model knows your shopping history and then your coding agent sessions, it knows more about you. And then the more you give it to them-- the more context you give to them, the more realistic the user models would be. But then by the end of day, it's definitely going to be a design. So how much information we want to give, how much utility we want to get.\n\nSo it's going to be a very interesting trade-off. Here, what I'm showing you is that if we just take some seconds and forget about this really kind of realistic setting, what's the extreme you can go if you give a lot of context. But this is not suggesting that you should just use this for every single application. I think that's a great idea. So the question is that if we have better user models, can we use better user models or the perception prediction to create a better user simulators?\n\nI think so, because then, you can build simulators like more from a digital twin perspective. Not like it was really hard to know what I'm doing on my computer, but now you know that a typical process of how I would do coding is like this. So you actually know more about my workflow, how I would type, et cetera.",
+      "visible": false,
+      "start": 2389.44
+    }
+  ],
+  "36": [
+    {
+      "stamp": "36:04 – 36:48",
+      "text": "So let's go a bit deeper. There are three steps that I want to show you. So as I mentioned, whenever we get a context the model is actually going to do a retrieval. They need to reason about what to retrieve. And then we can use what comes back to reason about the current situation. Finally, you can use such reasoning to really just predict the next few actions.\n\nDuring the training, what you do is that you just wait and just wait and watch for a few seconds. You know what the person actually did. And then you can look at that and your prediction to use that as a reward, to score the prediction.",
+      "visible": true,
+      "start": 2164.87
+    }
+  ],
+  "37": [
+    {
+      "stamp": "36:48 – 37:44",
+      "text": "And I think the best scoring trick is basically go back to the memory. Now this is actually how you make a prediction step by step. So let's look at the results here. Giving this kind of a very sensitive data, sometimes model choices that really matter. Either you need to host them in house or you need to have certain kind of [? CTR ?] [INAUDIBLE]. So on two models we have tried, you can see that LongNAP actually performs better than SFT or just doing few shot [INAUDIBLE].\n\nOne very interesting thing I want to show you is that each of the curve here, since we are actually training a model for each user, you can also train a much bigger model on many users data. But here, if you train each model for each user, you can see that some people are actually very predictable, while others are really, really hard to predict.",
+      "visible": true,
+      "start": 2208.33
+    }
+  ],
+  "38": [
+    {
+      "stamp": "37:44 – 39:11",
+      "text": "So it's actually a very interesting dynamics. So if you visualize what the model is actually doing here. So you can see that it sometimes goes back to a few days ago when they are making predictions for the current step. So it's leveraging this kind of retrieval in a very good fashion. Here, I'm showing you, it's quite interesting to read how models reason about the users.\n\nSo the top, you can see it says that the users actions suggest a habitual and possibly patterned behavior of completing surveys and managing their Yahoo mailbox. This could involve clicking Next on a survey to continue, possibly, indicating the completion of a set of survey questions. And the second one, the user goes through an interactive map. View detailed photos of a house on the listing detail page.\n\nSo as users do stuff, the model is actually extracting those information and then make predictions about what's happening. OK. So that's about the prediction part. So as I mentioned, not every proactive agent that needs to have an explicit prediction stage, but it's actually a very important part if you want to make proactive agent more realistic. Any quick questions here before we move forward?\n\nMaybe this one.",
+      "visible": true,
+      "start": 2264.03
+    }
+  ],
+  "40": [
+    {
+      "stamp": "44:09 – 45:27",
+      "text": "So I think that's definitely one way to think about applications. I will move on and then we can go back to discussion. So I talk about this kind of different visions of how we could build a proactive agent. This is actually a very, very hard topic. I think a lot of the questions we were talking about is actually around this kind of boundaries, what not to suggest, contextual integrity, more context, better results, but also more context, more disclosure of information.\n\nHow should we really think about that? From the technical side, I think, timing is also very critical. When the agent should chime in? If the agent basically just chime in every second, you are going to feel like this is annoying. It just suggests stuff all the time. But if you stay quiet the entire day, you also don't think that's useful because why are they not doing stuff for me.\n\nRelevance. Picking the right time, and then you need to suggest stuff. What if the content is not good? Then you basically waste my time. Think about the extreme, where I'm already like a very focused on my writing. But then there is something urgent happens that's so high value.",
+      "visible": true,
+      "start": 2649.33
+    }
+  ],
+  "41": [
+    {
+      "stamp": "45:27 – 47:02",
+      "text": "Even at that time, the model decided to interrupt me. I won't be annoyed because it's a really high value information. But if we pop up saying like, oh, there's a discount for ice cream, then that's probably-- this is probably the lecture with the most ice cream mentioned in history. So yeah, you can imagine that it's really about this kind of trade-off. That's the thing that I want to share with you.\n\nIt feels like many of those problems, there are reasons-- there isn't a magic threshold. Like here, it's good, there, it's bad. We will have a lot of design choices to make in the process. I will show you a few kind of research methodologies in terms of how to think about the proactive agent evaluation. So one thing you can think about is really from a reward.\n\nWe like a maximization of certain objectives. So if we could define the prediction like I was making earlier, you have the environment information. You have what the action, the user's activity. And then you can predict some of the future possible tasks to offer to users. And then we are going to define a reward. So for this user activities, what if I'm going to do next like Pt here?\n\nAnd then what's my reward? A user going to take that or a user is going to reject it. And then you can put them into a maximization process. So in this way, you can score proactive agent.",
+      "visible": true,
+      "start": 2727.42
+    }
+  ],
+  "42": [
+    {
+      "stamp": "47:02 – 48:26",
+      "text": "So I'll show you a lot of researchers actually try to build a synthetic environment to do such assessment. Because it's actually really hard to do this with real data. So here, the authors use examples from real computer use to build some kind of simulated coding, writing everyday task. And then they got a user agent, a user simulator to role play the person doing the work.\n\nAnd then the environmental gym basically turns their actions into events, and then also keep track of what has happened. So the proactive agent will see those events. And then basically offer help. So that's basically how you get some synthetic data. And then if the simulate the user like a ticket action or accepts the agents basically, just do the certain actions in this environment gym, and that will generate more events.\n\nIf you repeat this loop, you will get a lot of training data points. So here, they got around like 6,000 training events. So then they used a reward model here. Basically, the first get human annotators to judge whether they would accept the proposed help or not. And then their reward model learn to make similar judgment, and scored like a 91.8, which is pretty good.",
+      "visible": true,
+      "start": 2822.1
+    }
+  ],
+  "43": [
+    {
+      "stamp": "48:26 – 49:06",
+      "text": "So I think the key question is that does training on synthetic data help? I think here, both open models actually improve. So if you look at some of the F1-score here from 60 to 67. I also want to let you pay attention to this column. This is the false alarm. So you can see that for Qwen here, it drops from 56 to about 50. It looks impressive. But that's basically half of the time what the model offered are actually rejected.\n\nThis is already after fine-tuned. So this is actually a very high number.",
+      "visible": true,
+      "start": 2906.05
+    }
+  ],
+  "44": [
+    {
+      "stamp": "49:06 – 49:57",
+      "text": "It means that still, chime in the right time, and offering the right support is actually not easy at all. So I just mentioned about scoring the time, you can actually score both the time and the content here. So on timing wise, you can ask when to assist. Is the current time step good? You can frame this as a classification task for each time point, and then quantify accuracy, precision, and recall.\n\nFrom a relevance perspective, you can see how to help. Then we are going to generate a contextual property content, and then evaluate the intention, accuracy, the semantic similarity, et cetera. So this basically turn this task into something we can actually quantify.",
+      "visible": true,
+      "start": 2946.87
+    }
+  ],
+  "45": [
+    {
+      "stamp": "49:57 – 50:45",
+      "text": "So again, if you look at the results sem sims to be pretty standard, many numbers. One thing I do want to let you do contrast is that if you look at the when to assist, those numbers are relative higher 60, 70-ish. If you look at how to assist, this is actually relative lower. Like it's only-- I think the best performance is only 38%. So it's really hard here.\n\nIn this particular setup, they use-- when someone opened an AI tool as a ground truth. But then you can imagine that it's actually really hard to tell whether the person would have welcomed the suggestion two minutes earlier, three minutes earlier, or one minute later.",
+      "visible": true,
+      "start": 2997.69
+    }
+  ],
+  "46": [
+    {
+      "stamp": "50:45 – 51:11",
+      "text": "It's really hard to draw such boundary. So last, I want to show you a case study. This is actually another system. It's a more proactive agent by putting everything together here. So this is a system called Coco. It basically follows like what you are doing on your computer for everything that I have shared with you across apps over time, maybe for a few days.",
+      "visible": true,
+      "start": 3045.15
+    }
+  ],
+  "47": [
+    {
+      "stamp": "51:11 – 52:15",
+      "text": "And then it also needs to decide when that context is enough for it to offer help. The interesting thing I do want to mention for such a design is that there is this very interesting dual agent architecture. So you're basically going to divide the space into two. First is that you are going to have an observer agent. This is an always-on agent on your local computer.\n\nIt learns to trigger proactive support. It learns to observe what has happened. It learns to have the user model, et cetera. So this is the observer, side stays on a local agent. The execution agent will be triggered on demand. The execution agent could be something like on a server, things like that. So you basically have this kind of very clean separation. And then whenever the execution agent does something, the user can interact with it.\n\nAnd such feedback will be used to further improve on-device observer agent.",
+      "visible": true,
+      "start": 3071.21
+    }
+  ],
+  "48": [
+    {
+      "stamp": "52:15 – 52:35",
+      "text": "There are two learning signals that you can quickly leverage in this process. First, there are user reactions, whether users like it, not like it, whether they ignore it. Sometimes people also make edits on top of the suggestions, so you can also use such edit the difference",
+      "visible": true,
+      "start": 3135.64
+    }
+  ],
+  "49": [
+    {
+      "stamp": "52:35 – 53:01",
+      "text": "to learn about the user. The other thing is that you can actually analyze the user's workflow as users do their task, you can see that, oh, this is when they are super focused, so they do not want any kind of chime in. Here is when they are pretty stuck. They may need some help. So the model actually analyzes the workflow and then offer help.",
+      "visible": true,
+      "start": 3155.16
+    }
+  ],
+  "50": [
+    {
+      "stamp": "53:01 – 53:43",
+      "text": "So 10 people use the Coco for a week, and then on this particular study's proxy for what is good timing, you can see that the F1-score jump from 0.2 to 0.5, which is actually pretty big improvement. So the left side is actually a visualization. So Coco, just look at you, what you are doing on your computer, and sometimes you are maybe working on a document. They are going to decide whether they want to help you.\n\nDepends on how you interact with it. On day two, on day three, they basically use such interaction to improve the interaction.",
+      "visible": true,
+      "start": 3181.28
+    }
+  ],
+  "51": [
+    {
+      "stamp": "53:43 – 54:06",
+      "text": "I think, so far, we look at what our agent can do if it has more context. We also talk about some of the evaluation of proactivity. The next part I'm going to go back to many of the questions people have to see what we are comfortable lighting to see and what we are comfortable of lighting to use.",
+      "visible": true,
+      "start": 3223.56
+    }
+  ],
+  "52": [
+    {
+      "stamp": "54:06 – 54:48",
+      "text": "So more from this kind of user interaction aspect. So I want to share you a quote. One of the users said, \"if I didn't know and trust you, I would never install this thing.\" So this actually happened to one of the studies that I mentioned to you. And I think there is always this kind of very interesting paradox. You give model more information, it knows more about you, and become more useful for you.\n\nBut then in the process, there's also a lot of exposure of your personal data. There actually has been some kind of frameworks we can think about. So one of the framework is called privacy as a contextual integrity.",
+      "visible": true,
+      "start": 3246.34
+    }
+  ],
+  "53": [
+    {
+      "stamp": "54:48 – 57:04",
+      "text": "Some information are OK to use for some audience. Certain kind of information is just never OK to use. So information flow is actually very contextualized. So you can use such kind of contextualized privacy to do audit, to not observe something, to not use certain kind of information, to not output a certain type of evidence. So this needs to be something very contextualized.\n\nSo this is actually an example happened a few days ago on X. So you can see this is Muse, a personal agent was trying to suggest something for a user. And it turns out that this is definitely not a great suggestion. And they actually lead to a lot of debate and discussions online, which you can check out. So whenever people think about the proactive agent, I think there are a lot of issues.\n\nContextual privacy, information flows. Some information may be OK for my parents to but not OK for my classmates to know. When you have this kind of always-on observation, your screen, your messages, your calendar, your location, many of those information may be used. How should we think about that? There are also this kind of bystander data, where it's not only just about you on Slack, you are talking to your friends.\n\nSo even you give constant of what is OK. Your friends, other meeting participants on your video call, do they need to give consent? Sensitive inference. If the model knows that certain things that are going on with your health, with your finance, should it help you, what's the boundary here? And last lecture, we talk about safety and risk. So you can also imagine that there may be malicious or unprompted disclosure.\n\nThere may be different type of injections. Wrong audience, wrong recipient. This is definitely a situation of wrong audience or wrong recipient here. So a lot of issues.",
+      "visible": true,
+      "start": 3288.99
+    }
+  ],
+  "54": [
+    {
+      "stamp": "57:04 – 58:38",
+      "text": "But just like many other AI technology, and the advances we have, we need to look at this from how can we actually use them by taking care of their strengths and also limitations to develop better mitigations so we can enjoy this kind of technology in some ways. So I'll briefly share with you some kind of different aspects here. So I talk about privacy is really hard.\n\nIt's contextualized. But you can also do this kind of contextual integrity check to alter the information flow. If you worry about this kind of always-on observation, you can have very minimal information capture. You can use on-device, local capture, where the data and information only belongs to. If you worry about the bystander data, there has been a lot of third-party data removal stuff you can work on.\n\nSensitive inference. Maybe this is something we can give the control back to users. User can opt-in or opt-out sensitive topic inference. Unprompted disclosure, maybe this is something you want to reach out to a user for confirmation before you share it. Prompt injection, and then I think we talk about different mitigations last class. So you can see that it's not like because of this issue, we will not be able to use it.\n\nI think the right mindset to think about is for certain kind of issues, what are some mitigations?",
+      "visible": true,
+      "start": 3424.03
+    }
+  ],
+  "55": [
+    {
+      "stamp": "58:38 – 59:20",
+      "text": "Where could we draw the boundary? So in the next two minutes, I want to quickly show you one such thing. We already look at this from an on device perspective. So the Coco system I mentioned actually is run on DGX Spark. And then basically, you can really set it up on-device local computer fashion to enable this deep personalization. Only the observer agent is local.\n\nAnd then very powerful execution agent. You can still use external APIs or other type of models. So here, you can see that the first token actually comes sooner, and then the model can reuse more of its earlier calculations.",
+      "visible": true,
+      "start": 3518.32
+    }
+  ],
+  "56": [
+    {
+      "stamp": "59:23 – 59:56",
+      "text": "Going a little bit deeper into the genetic system stack here, so this kind of a separation that I mentioned a local on-device observer, and then an external execution agent. You can actually set it up in a very efficient way. I think both definitely need a GPU, but then you can see that the execution manager can actually switch in between the two. And then during inference, the memory manager can actually move training state to host memory, and then bring it back when training kind of resumes.",
+      "visible": true,
+      "start": 3563.42
+    }
+  ],
+  "57": [
+    {
+      "stamp": "59:56 – 60:36",
+      "text": "So this kind of separation is actually a very good way to think about how to balance this kind of on-device versus always-on observation. So just to recap, I think we basically talk about the proactive agent. This is a new topic, very exciting to some extent, and also suffer from a lot of other issues. I think this is also the right way to think about what we can do with it.\n\nAnd a really good way to connect a lot of the topics we have covered in this course.",
+      "visible": true,
+      "start": 3596.98
+    }
+  ],
+  "58": [
+    {
+      "stamp": "60:36 – 61:58",
+      "text": "And I want to end with you with some kind of open questions here. What is the right time for proactively interrupting? How do we know whether the help is useful? What should the agent keep, forget, or never use? How does it take action safely for us? Is always-on really affordable, and for whom? We didn't go deep into the memory, the battery, a lot of the hardware topics today.\n\nBut then if you think about this, if in the future, we are going to have this kind of proactive personal agent, is this really affordable, and how can we make it more affordable? Whose agent is it? A platforms agent may carry certain incentives like engagement or purchase. So when we use different type of agents, or when we build different type of agents, those are all the design questions.\n\nThe bystander effect is that if you think about other people in your chats, calendars, screen use, they are also observed. So there needs to be some way for us to think about this. So I think that basically brings us to the end of today's lecture and also to the end of CS329Z.",
+      "visible": true,
+      "start": 3636.22
+    }
+  ],
+  "59": [
+    {
+      "stamp": "61:58 – 62:03",
+      "text": "I want to say congrats on finishing, and then thank you for being part of the class.",
+      "visible": false,
+      "start": 3718.09
+    }
+  ]
+}

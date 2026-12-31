@@ -1,0 +1,608 @@
+{
+  "1": [
+    {
+      "stamp": "0:05 – 0:14",
+      "text": "We're going to talk a little bit about language models being used as judges and also just details related to evaluation.",
+      "visible": false,
+      "start": 5.44
+    }
+  ],
+  "2": [
+    {
+      "stamp": "0:14 – 3:46",
+      "text": "So just as a little bit of a rehash, last time, we talked a lot about benchmarks, and we got into the nitty gritty of how they generally work, the environment, the problem statement, the verification, these general three building blocks, and then how that template is very conducive to then seeding very practical types of tasks and evaluations in coding and web use and computer use, everything like that.\n\nSo today what we're going to do is we're going to zoom in on verification very specifically. And we're going to just really closely inspect what makes verification tick. So in the first seven minutes, we'll talk a bit about why we even care about verification in the first place. Why is this important? I think everybody already has a pretty good idea of why. But then we'll take a look at different types of graders.\n\nSo maybe you remember this from the prior lecture already, but we alluded to how, with different benchmarks, there's different metrics you can use to report model performance to develop those metrics. There's different types of grading that you can apply. So is this unit testing? Is this with something like Llamrine or with chatbots? Are you doing human preference voting?\n\nAnd there's only so many people and so much time that those people can spend on grading. Can we potentially use language models as a stand-in? And I think that idea started out as a pretty simple concept in NLP literature. So even as far back as 2019, 2018, we were already thinking about these things in the more modern era of transformers being the main language model.\n\nBut we'll look at very quickly how LLM as a judge manifests in different ways, from purely just like, hey, can we replace things like BLEU score and ROUGE and these very traditional compare this block of text with this block of text in terms of semantic similarity to things that are a little bit deeper and more oriented around human preference. And that sort prefaced a lot of the stuff that led to RLHF and led a lot to reward models that resemble human preference.\n\nAnd then we'll take a look at the more recent uses of LLM as a judge where, beyond preferences, now the judge is actually agentic, so if you want to create a model on its ability to create a website or something like that. Maybe just having a bunch of deterministic unit tests, it's very exhaustive. There's certain aspects of the website that are not necessarily of constrained to specific right answers.\n\nAnd so maybe in those settings, you want an agent to actually play with the website or play with the artifact that was generated as a way to do grading. And then we'll talk about the problems with respect to-- models are not perfect. There's people, and then there's models. And these models try to emulate people, but there's some certain issues that might come up in terms of biases.\n\nHow do we establish good ways to test that models are consistent in their grading and that they are aligned with human preference? And then last but not least, we'll also talk about nondeterminism, which is more separate from language model as a judge.",
+      "visible": true,
+      "start": 14.38
+    }
+  ],
+  "4": [
+    {
+      "stamp": "3:46 – 4:32",
+      "text": "This quickly pivots back into this question of, OK, once you've run your verification and you have scores, if you have one task and you run the model on that task multiple times, how do you actually report performance when you have multiple samples on a task? Cool. As usual, please feel free to stop and ask questions whenever. But, OK, let's start with the motivation.\n\nSo hopefully this chart is becoming all too familiar. This is in your homework, too, as well, in case people have started homework 2. And hopefully with homework 2, you're also getting some experience with running a Harbor task and getting exposed to what different coding benchmarks actually look like.",
+      "visible": true,
+      "start": 226.16
+    }
+  ],
+  "6": [
+    {
+      "stamp": "4:32 – 6:44",
+      "text": "And so today we're going to focus on the verification section. So to motivate it a little bit, in your homework, you have engaged with three benchmarks, or you will-- human eval, SWE-bench, and terminal bench. These are pretty representative of the broader lineage of coding benchmarks since 2021. And so, as with in the prior lecture, you've also noticed at this point, with data and with our benchmarks, that pretty much a lot of the verification for coding-related tasks is going to be unit test oriented, which is pretty natural.\n\nThey occur in the wild in production and in many ways when we do coding. We do test-driven development. We write all sorts of tests, unit tests, integration tests, end-to-end testing. And so early on for a lot of benchmarks, unit tests or, more broadly speaking, programmatic coding based tests are pretty good because they're deterministic. Once you generate them, unlike a language model or a human, you don't need to pay this entity again to do regrading.\n\nYou just rerun the test. Generally, coding is very, very expressive. So as with these three columns, out of these three benches, technically the only one that's really a coding task-- we talked about Tau-bench, which is the one with a simulated user in the loop. And for there, you can apply unit test to check that the database that was modified ends up in an end state that has certain properties.\n\nLike, oh, your user wanted to cancel an order or something like that. Then look at the database and check whether that particular record or row corresponding to that order has a canceled status. You can encode that easily as a unit test. And the same is for BrowserComp. For anything where you're looking for an exact match, I mean, stemming from even examination-style benchmarks where you're just looking for one right answer, it's very easy to codify these checks as programmatic things.",
+      "visible": true,
+      "start": 272.69
+    }
+  ],
+  "7": [
+    {
+      "stamp": "6:44 – 8:41",
+      "text": "But, of course, they're not entirely comprehensive for a couple reasons. So one of the first ones is that, yes, they're deterministic. You can check the exact things. A lot of tasks don't have exact solutions, as we've seen a lot in this class, the big, recurring example being instruction following. We created Chatbot Arena to have more open-ended questions, be a form of evaluation.\n\nAnd in that case, both the creation of the question and also the grading is very, very fickle and very sort of specific to the person that created it or the subpopulation that is being asked to grade these questions. And so there's plenty of examples of tasks that have good motivations but are not like, hey, there's just this one canonical reference solution.\n\nBeyond this, I think you can imagine that, in the same way that we've talked about this idea of a model-- the distribution of tasks that is difficult for a model changing over time or changing as you do post-training. Even here, there's tasks where maybe the answer is going to change with time or with some sort of evolving thing. The simplest example is like, if you do actually have web browsing as a component in your task, well, if I run a Google search action today versus four years ago with the same query, I'm going to get different things.\n\nSo you can certainly try to make environment adjustments to make the query engine and the things that it produces fixed. But sometimes that's quite difficult. So you want your grading to be more robust to these potentially nondeterministic, evolving noise or signal over time.",
+      "visible": true,
+      "start": 404.24
+    }
+  ],
+  "8": [
+    {
+      "stamp": "8:41 – 11:05",
+      "text": "Cool. OK. And another thing that we'll talk about today is that similar-- so in the vein, but not quite exactly like the reward hacking stuff that we've talked before, then we hammered on this idea that you want to make sure that, hey, your verification is very well aligned with your problem statement. And that is echoed here, as well. Verification is certainly very important, because beyond the alignment, it does need to be good.\n\nAnd so you want your verification to ultimately grade things that are actually correct to be marked as correct and the things that are wrong to be actually marked as wrong. Conceptually, this sounds very, very simple. In practice, it is important to pay attention to this because you have some examples. So for SWE-bench, there was a paper called \"The SWE-bench Illusion,\" tagged here if you want to look at it later.\n\nBut the idea here is that they found that, OK, according to-- if you actually run the proposed solution on all of the tests in the code base, you'll find that the model solution actually fails. The problem with SWE-bench's task construction is that, because sometimes you have a repository where running the whole test suite takes a very long time, or there are some tests native to the repository that are just kind of flaky, or even those tests itself might have some issues with them, and they're overcalibrated to some details in the repo-- the point being that maybe the solution is actually incorrect, but then if the grader, if it only runs sort of a partial set of tests, then it's going to incorrectly mark that solution as passing.\n\nSo that's not a great situation. On the other hand, if you read that Anthropic blog that they released when they put out Opus 4.5, they found that for Tau-squared-bench, basically second version of Tau-bench where they expanded to different domains and have different kinds of interactions, Opus 4.5 came up with a good solution that wasn't accounted for by its verification.\n\nSo I think with evaluation, you'll find that a lot of these concepts are quite simple. There's nothing mind blowing about it, but it's just having this checklist and making sure you have all these things in mind. It's really important. Cool.",
+      "visible": true,
+      "start": 521.63
+    }
+  ],
+  "9": [
+    {
+      "stamp": "11:05 – 12:14",
+      "text": "And then we'll talk about this more closely with the nondeterminism section at the end. But if you have a task and you run a model a couple times on it, as we've talked about before, with a lot of agentic tasks, you're going to get variation in the outcome. It's not the case that if you just turn the temperature to zero or something like that, that every time you run the model on this agent task, it's going to arrive upon the same solution every single time.\n\nI think if you want to understand why that nondeterminism occurs, it really goes into the math that 336 and some of these more canonical language modeling courses we'll talk about-- but, yeah, for this, we'll just stop at the abstraction that we know language models, even if you turn down the temperature to zero, in a multiturn long horizon setting, there is going to be some level of nondeterminism there.\n\nAnd so when you have this, let's just say you do five rollouts, and two of the five the model perfectly solves, and three out of the five there's some issues where it just completely fails.",
+      "visible": true,
+      "start": 665.852
+    }
+  ],
+  "10": [
+    {
+      "stamp": "12:14 – 14:47",
+      "text": "How do you actually report that? And so there's three techniques we'll take a look at. So yes, you could report the average. And this probably works quite well if the reward for your task is something that is binary, if the task outcome is either 0 or 1. But imagine your task reward is continuous. It's 0 to 1, not 0 or 1. Now it becomes a question of, OK, well, did you score 40% on all of the runs?\n\nOr is it two runs got 1 and three runs got 0? And so that's something that the average obfuscates unintentionally. So you could deal with that with, OK, you have a really hard task and all you care about-- let's say, I'm sure people are quite familiar with the Navier-Stokes Millennium problem, these really incredible things. Yeah, in that case, I don't really care if I solve this problem 40% of the time.\n\nIf I just solve the Millennium problem once, that's already insanely impressive. So maybe you have a task where it's less about whether it gets it every single time and more about whether it even solves it once. And so this is another way to account for variance, which we'll look at, which is Pass@k. So if folks remember the human eval, when we talked about it last lecture, or even in your homework too, there should be a brief excerpt on why they chose to report Pass@k, which is to account for variance and also because they care about the model simply solving the coding task at least once.\n\nThey don't care about how reliable it is. Now, if you use this metric in a customer service setting, that's going to be terrible, because you don't want your model to just succeed at least once on a user query. You want it to succeed reliably given the same user query. And so this is the pass^k. If you take a look at tau-bench, that's what that benchmark piloted, which is-- this is a metric where we do k rollouts, and we only count the model as succeeding on every single k rollout for that task.\n\nIt did well. So if you just draw the Matplotlib curves for pass@k and pass^k, you'll see that with more rollouts, assuming a model solves a task at 10% of the time, then pass@k slowly gets higher and higher, because you have more trials passed. pass^k, gets lower and lower. And so at the end of the day, the point of this is to communicate there's not actually one right answer for which metric to report.",
+      "visible": true,
+      "start": 734.18
+    }
+  ],
+  "11": [
+    {
+      "stamp": "14:47 – 15:09",
+      "text": "It's very catered to the type of task that you're evaluating the model on, and depending on its difficulty and the nature of that task, which one is most appropriate. But OK. We spent a lot of time on motivation, so I'll cut a little bit short on the other parts. Any questions before we move into grader types? I think it's pretty OK. Great. All right.",
+      "visible": true,
+      "start": 887.3
+    }
+  ],
+  "13": [
+    {
+      "stamp": "15:09 – 15:58",
+      "text": "So we'll go through the three of these really quickly. So the mental model as you follow along in lecture is we're going to talk about, in the next 10 minutes, all of these different grading techniques. Generally, you can think of just as three. You have unit tests. You have actually using human annotation, and you have language model as a judge supplanting human effort.\n\nAnd this table, you can imagine cost is like, OK, how expensive is it to use this grader of speed? And I'll let you figure out the other six. So we'll do that first, and then we'll launch into looking at LLM-as-a-judge specifically. And for those 30 minutes, we're going to look at the lineage of LLM just as a stand-in for ROUGE and BLEU score to replacing human preference to simulating human actions, and then we'll talk about the nondeterminism stuff.\n\nSo cool.",
+      "visible": true,
+      "start": 909.02
+    },
+    {
+      "stamp": "16:18 – 18:19",
+      "text": "If some of you-- I'm talking a little bit out of pocket here, so please feel free to correct me. But if you're doing a biology task or something like that, if you want inspiration, look at Terminal-Bench Science. And let's just say that, oh, you are annotating a genome or something like that. Again, I'm not a bio expert, so very much am making things up. But certainly, like, oh, I do some DNA, RNA, transcription, blah, blah, blah.\n\nInput takes in this sequence. The model has to do a bunch of things. It ends up spitting out an artifact where it's just a string of ACGT or something like that. You can write a unit test for that, depending on the task. If it has to be this exact, I don't know, 32-character sequence of text, then that's great. Write a unit test that does equals equals for it.\n\nIf there's a certain amount of variance in the solution, any solution that has ACGT as a repeating pattern or something like that that has to occur three times in your sequence or whatever, great, write it as a unit test. So I personally really like unit testing. I think the benefits here, as shown in the previous slide, is that it's really cheap, and it's really fast.\n\nI mean, before, we would crawl for unit tests in the wild, like SWE-bench. Now for Terminal-Bench, people wrote those, and now the language models are genuinely very good enough that you can ask it to generate tests against the expected artifact that you want to check. And you only have to generate those tests once. GPT-6.1 sole generates the test, and you can use those till the end of time.\n\nAnd so there's a lot of benefits to this. Now, the main issues is that flexibility and nuance, it's a more high-level term to explain it a little bit more. Flexibility simply means-- we've talked about this idea of staticness when we went through benchmarks, that you have these benchmarks where you create the task.",
+      "visible": true,
+      "start": 978.58
+    }
+  ],
+  "14": [
+    {
+      "stamp": "15:58 – 16:18",
+      "text": "All right. So starting with this, we already talked about this quite a bit. But as mentioned, code is actually pretty expressive. And I think, especially for your guys' homework 2 assignment, my guess is going to be that a lot of you end up doing unit testing. Let's say you have-- I don't know.",
+      "visible": true,
+      "start": 958.86
+    }
+  ],
+  "15": [
+    {
+      "stamp": "18:19 – 21:30",
+      "text": "You create the unit tests. And once the models are good enough and they pass those unit tests, that task is not useful anymore. So SWE-Bench Verified is fully saturated at this point, so is SWE-Bench Multilingual, so is Terminal-Bench 1.0, so is WebArena. A lot of that has to do with this concept that they all use coding unit test grading. And once the model does a really good job at that task, really good job-- meaning with respect to the unit test suite, it passes everything-- then those tests aren't useful anymore.\n\nSo in some sense, it's very, very readily available, easy to generate, but it's kind of like fossil fuel in some sense. Once those tests are used, it's not going to give you-- in training, it's not going to give you RL signal anymore. In benchmark land, it's not going to give you the discriminatory signal you're looking for anymore. But anyway, I'm harping on this a little bit long just to remind folks, but I'm sure you guys get the concept at this point.\n\nSo again, this is just to show unit tests are still good. I think there's just a range of things that you can express in unit tests. And oftentimes, if you're creative with your verification, you can get away with a lot of great types of tasks. So one example is for coding tasks. If you think about it, you could write a unit test where the model is supposed to implement a codebase.\n\nAnd the unit test is inspecting that this specific function or this specific class with this specific method header is implemented a certain way-- I don't know-- if you're implementing Fibonacci or something like that. And now you could write a unit test that places these pretty constraining assumptions on the form factor of the code to have to look like this.\n\nThe method header has to look like this. On the other hand, if you look at a more recent benchmark, so there's one called ProgramBench. And the idea there is the model is given an executable, like FFmpeg or jq or grep, whatever your favorite CLI item tool is. Those are also technically unit tests. But the way that the model solution is asserted is it takes the model's codebase, compiles it into an executable, and then runs that.\n\nAnd the tests are formed as invocation of executable on an input with some flags, and asserting that the output artifact or standard output follows the thing. So the reason that's interesting is because they're both unit tests. But in the setting with ProgramBench, you're not constraining on the implementation anymore. You're saying like, hey, I am just at a higher order of abstraction.\n\nThat is where I'm doing my verification. I'm not doing verification against what your codebase looks like. I'm doing verification against what your codebase compiles into. And so a nice way, if you get stuck, of like, oh, man, I really want to create this hard task, but the problem is that my verification can't be too fine-grained in the sense that it constrains the solution space, then a way to think about it is like, how do you go one order of abstraction up in terms of where your verification sits?",
+      "visible": true,
+      "start": 1099.9
+    }
+  ],
+  "16": [
+    {
+      "stamp": "21:30 – 23:37",
+      "text": "Hopefully, that made sense. That's just a very spelled out explanation of what this diagram is showing. We've talked about this. So the big constraints here is that ultimately, even in ProgramBench, you could say-- so for ProgramBench, you could say, all right, the underlying capability of the task or the benchmark is you want to test a model's ability to generate a repository from scratch.\n\nThat's the goal. Oh, can a model vibe code something really, really cool? Now, with something like ProgramBench, it's still problematic, because the verification is still constraining what your program must look like. If you're re-implementing FFmpeg and you're doing testing against executable invocations, then the verification is still implying that, OK, the model has to ingest an MOV file, and the flag has to be named this exact thing.\n\nSo prescriptive just means that by virtue of how the verification is presented in that it's against this level of abstraction, whether it's a function or an executable invocation or something higher, that the abstraction itself becomes something that's necessary. So it's not purely open ended. Does that make sense, hopefully? All right. I see some nods. Great.\n\nStatic, we've talked about. They don't really evolve over time. And reductive is echoing that idea earlier on of like, OK, I want a model to implement some solution. Are the tests actually representing full coverage of that solution space? And depending on your task, that can be very, very difficult. I want to do-- I mean, this is a very theoretical computer science problem.\n\nIf you want to empirically verify that a model does Fibonacci properly, you can write the tests for the first 1,000 Fibonacci numbers, but then maybe you don't have tests for the 1,001 Fibonacci number. And so certainly with that example, you can talk about formal methods and stuff. But anyway, the point is that sometimes your unit tests might not actually cover the whole solution space that well.",
+      "visible": true,
+      "start": 1290.435
+    }
+  ],
+  "17": [
+    {
+      "stamp": "23:37 – 24:05",
+      "text": "So given these weaknesses, which mainly have revolved around the staticness and a lack of nuance and a lack of potentially not full coverage. Then the flip side of it is like, all right, well, a human does the task, just get the human to grade it. So we won't spend too much time here. This is very much like the MT-Bench Chatbot Arena stuff that we've talked about before.",
+      "visible": true,
+      "start": 1417.44
+    }
+  ],
+  "18": [
+    {
+      "stamp": "24:05 – 26:21",
+      "text": "You just have people look at and vote over the responses. Now, the main interesting thing here is that people have gotten more creative with how they use human annotation. So with Chatbot Arena, you just vote between two open-ended questions. But with GDPval, which is an evaluation created by some folks at OpenAI, that takes a look at this suite of economically very useful tasks.\n\nAnd if you look at the tasks, a lot of them are finance things or whatever, and they're operating over spreadsheets or a lot of Microsoft Office-type things that a lot of white-collar work uses. So in this case, yes, they use human grading, because it's difficult to write unit tests for a PowerPoint slide or for an Excel sheet in the sense that, yeah, the human just has to answer a question.\n\nIt doesn't actually matter whether column A is this and column B is this. So to accommodate for all of that flexibility in the original release, GDPval talks about how they use human experts to grade, and they show that, wow, I think it's GPT-4 or something at the time or 5, something was very, very good at this. And then for Co-Gym, which is from Diyi's group by Yijia, again, this is another setting where you have an agent collaborate with a human, and there you have the person grade how well did that collaboration go.\n\nSo the nice thing about-- the commonality between these tasks is that unit tests don't really work here, because your solution space is very large, and it's kind of very subject to the whims of how the task worker executes on it. You could try to make unit tests work by making your problem statement super explicit. For example-- I don't know-- if for GDPval, you can imagine one of the tasks is vetting an S-1 filing or something like that.\n\nNow, you could frame the task as, OK, when you do this, make sure your Excel sheet is named S-1 Anthropic.xlsx. And that column A, B, C, D have to look like this or whatever. But then that's where, by virtue of making the verification for unit testing work, your problem statement suddenly become super prescriptive.",
+      "visible": true,
+      "start": 1445.96
+    }
+  ],
+  "19": [
+    {
+      "stamp": "26:21 – 27:09",
+      "text": "So this tug-of-war between the prescriptiveness of the problem statement and then the comprehensiveness of the unit test, you can break out of it by having a human judge in the loop, because human grading, we're treating it essentially as we're the oracles of what we want done. But then, of course, we're very expensive, and rightfully so. I hope it stays that way.\n\nSo certainly, you need to pay humans to annotate the test. The bigger potential issue is more so, to me, I think, disagreement. It's not deterministic code. If you have the same solution, the same unit test, and you run it multiple times, barring the unit test being flaky, you're going to get pass or fail every single time.",
+      "visible": true,
+      "start": 1581.99
+    }
+  ],
+  "20": [
+    {
+      "stamp": "27:09 – 29:13",
+      "text": "You might not even get consistency from the same human grader. And so that's something to account for. One day, you wake up, and you look at the same rubric, and you interpret it a little bit differently. And so it's not that human grading is not good to use. And disagreement is not a Achilles' heel. You can use human graders. But then the expectation is that you have done some confidence interval, statistical testing to ensure that the human grading is reliable and reproducible.\n\nBut even then, that's costly and difficult and hard to rerun. So that motivates very well of like, OK, well, language models are getting so good. Why don't we use them as a stand-in for humans more and more? And that will constitute the next 30 minutes of today's lecture. So to preface it a little bit, with language model as judge, there's a couple of ways that we generally can frame the way judgment is carried out.\n\nSo generally, you can think of it as here's a solution. Here's a model. Here's either some rubric-- sorry. Here's the model. Here's a rubric and a solution. The model applies the rubric to the solution. The alternative is here's the model. Here's two solutions. The model chooses between the two, or it does some ranking-related thing. So reference based and rubric scoring and assertions.\n\nThis is kind of like, hey, model. Here's a rubric, or here's some checklist of things that needs to happen or some text. Apply this body of text to this artifact. And so those are the specific instantiations. The pairwise one, which we've seen over and over and over again, is the Chatbot Arena one. Here's A. Here's B. Pick the one that you like more. And sometimes in there, when it's supposed to pick the one that it likes more, you can put a rubric in there.\n\nSo conceptually pretty straightforward. I think it just looks like what's on the right. But yeah.",
+      "visible": true,
+      "start": 1629.01
+    }
+  ],
+  "21": [
+    {
+      "stamp": "29:13 – 30:25",
+      "text": "And so we'll dive deeply into this in the next set of slides. But again, the nice thing is that-- the nice thing with LLM-as-a-judge is that you can imagine it doing the full spectrum of both unit tests and humans in that, yes, you can write some things where it's like you do want the language model to check that for this GDPval question that-- I don't know. When it filed this financial form or, I don't know, TaxBench or something like that, it has to put down your Social Security number or your match number.\n\nThere's no way around it. And so the language model as judge. It should be able to do that. On the other hand, if it's like, OK-- I don't know for TaxBench what an open-ended preference is. Maybe the shady or gray-area things where the model applies your deductions very well or whatever. And so there's no exact answer. The point of-- sorry, that was a weird analogy.\n\nBut the point is to say that, if you look at the spectrum of benchmarks that use LLM-as-a-judge, you see this range of both exact checks and also more open ended. Tell me what you think, but this is generally what I'm looking for.",
+      "visible": true,
+      "start": 1753.95
+    }
+  ],
+  "22": [
+    {
+      "stamp": "30:25 – 30:34",
+      "text": "And so again, postlecture, if you want, you can just look at that table from the original first slide and the section.",
+      "visible": true,
+      "start": 1825.78
+    }
+  ],
+  "23": [
+    {
+      "stamp": "30:34 – 31:22",
+      "text": "But there's pros and cons to all of them. So before we dive deeply into LLM-as-a-judge, when you think about your homework, too, and how you're going to do grading there, you can just do these checks and balances and weighing of which one's better and which one's not. Any questions before we move on to LLM-as-a-judge? OK, cool. All right. So LLM-as-a-judge has shown up in a lot of different ways over time.\n\nI think even before language models as we know them today in terms of transformers and attention and blah, blah, blah, we have tried to use artificial intelligence in the most general term to do human judgment. So we're not going to focus on those things.",
+      "visible": true,
+      "start": 1834.86
+    }
+  ],
+  "25": [
+    {
+      "stamp": "31:22 – 32:05",
+      "text": "We're just going to talk about post-2018, 2019 innovations that came with BERT and ELMo and the early-on modern LLMs that came about in 2017 and stuff. So I'm going to break it down into three phases. So the first one is if you guys remember from the benchmark lecture last week where we talked about all these examination-style benchmarks and whatever, and even before that-- sorry, when we talked about the canonical things, like entailment or stuff like that.\n\nWe'll talk about how we use language models to replace things like BLEU score and exact match and stuff like that, and we'll talk about human preference and then human action.",
+      "visible": true,
+      "start": 1882.73
+    }
+  ],
+  "27": [
+    {
+      "stamp": "32:05 – 33:50",
+      "text": "And you've read the slide at this point. So cool. Let's dive in. So one of the first papers to take a look at this, or I guess it's a little bit more modern, but address this question quite specifically, is this paper called G-Eval. So the idea here is that before we would grade text summarization by taking a document, having gotten a reference summary from somewhere, and then the model generates the summary, and then we compare the summary against the reference by doing n-gram overlap.\n\nAnd so the idea there is that, OK, in theory, we want a model to generate a summary that shares a similar set of tokens and says a similar set of things as some reference written by some human expert. So remember, this is before the language models that we have today were generating text is cheap. We're talking about seven years ago when generating text was less cheap.\n\nSo as you can imagine also within your homework-- remember with BM25, I think you guys have all been doing the quizzes. Even there, folks have identified, OK, well, one of the issues with BM25 is that, if you have a query that has the word-- I don't know-- queen in it and it's looking for similar text, it's not going to match with text that has empress or princess or things that have meaning-level similarity, but no semantic similarity.\n\nAnd so you can apply the same skepticism to n-gram overlap grading for summarization. It doesn't account for those meaning-level similarity. So they do this on two tasks.",
+      "visible": true,
+      "start": 1925.97
+    }
+  ],
+  "28": [
+    {
+      "stamp": "33:50 – 34:59",
+      "text": "There's also the dialogue generation one. So this is pretty straightforward. Instead of using n-gram overlap, grade it with a person. The main thing-- oh, sorry. Instead of n-gram overlap, grade it with a language model, not a person. The main thing to pay attention to is that very quickly in this paper, they noticed that setting the model at a certain temperature or whatever, it's not going to give it the same score every single time.\n\nSo the task setup is here's the summary. Here's maybe the reference summary, or something like that, score it on a scale of one to five. If you run the language model on the same reference model's proposed solution pair, you don't actually get the same number every time. So this is, I think, very early on in a very distinct flavor echoes this pass@k case stuff that we'll talk about before.\n\nSo to account for that variance, they do multiple rollouts, and that's where you get this distribution on the bottom here, and then you simply take the weight of the distribution or the average.",
+      "visible": true,
+      "start": 2030.72
+    }
+  ],
+  "29": [
+    {
+      "stamp": "34:59 – 35:41",
+      "text": "So that's a very simple way to express that. Oh, hey, in our table, we show that compared to these traditional, compare the semantic form of the text, and you have these big compositions of heuristics that do this, or they do some clever statistical modeling of the text as a distribution and then compare those distributions. Let's throw away all that complexity.\n\nTurns out the models are pretty dang good. And so what they show here is they show how well each metric correlates with a human's score along the same dimension.",
+      "visible": true,
+      "start": 2099.47
+    }
+  ],
+  "30": [
+    {
+      "stamp": "35:41 – 37:06",
+      "text": "So both the language-- the model is going to-- the human given a human annotation pool, given all of these qualities that you're looking for in your summary, is rating all of them. And then they see how well this metric correlates with the human score or preference there. So I think a lot of the ideas in this paper get developed and become their own things later on.\n\nBut even here, you can see some sentiment of like, OK, we need to show that the language model is capable of supplanting whatever the traditional metric was. And a good way to show this is that it aligns with human preference. And you're going to see this echoed again and again throughout this entire section. Cool. And so GPTScore does something quite similar as well, but it starts to generalize things.\n\nSo beyond just here's a reference, and then here's what the model generated. Compare the two. This is a little bit what happened with T5 from a modeling perspective when we took all those tasks and united them under the same general given an input, generated an output formulation. For GPTScore, they expand this to a whole suite of different types of tasks and also different types of dimensions.",
+      "visible": true,
+      "start": 2141.15
+    }
+  ],
+  "31": [
+    {
+      "stamp": "37:06 – 38:05",
+      "text": "So I think that this table is probably the main takeaway from it. So summarization, dialogue, machine translation slash Google Translate. And I think a couple-- I guess not too many in this. But then you also have all these dimensions. So from the previous paper, we saw in that table there were four dimensions. You can get really, really thorough and granular with how do you rate a body of text.\n\nI think the funny thing about this is, if you look at papers in this era, you'll typically see that a lot of them tackle grading of text by being very, very comprehensive and exhaustive in their listing of what makes a body of text good, and those typically cater it for one type of task, a text generation task.",
+      "visible": true,
+      "start": 2226.85
+    }
+  ],
+  "32": [
+    {
+      "stamp": "38:05 – 39:24",
+      "text": "And then what typically happens is that when language models come around, people decide, oh, actually, you can unify these tasks both in terms of how they're presented to the model and how they're expected to output their solution and then in terms of their grading as well. And so you see the repetition of this aggregation that we saw with separate linguistics benchmarks becoming SuperGLUE and MMLU and stuff like that.\n\nAnd you're seeing that happen also at the verification level itself. So the funny thing is we do this. And then at some point, especially when Chatbot Arena and MT Arena come around, they just decide, all right, the human is just going to-- the human just represents all of this. So we're not going to get super granular and specific with how we break down the quality of text anymore.\n\nBut again, they do this big sweeping run, 19 language models of varying sizes on four different tasks. Those 22 aspects that we talked about. They run a bunch of data sets through this, and then they show that, oh, using a language model as grading is just more correlated with human preference. So it's the same story as before. The point of this paper is just to show that it gets expanded to more tasks, and the conclusions hold across more models.",
+      "visible": true,
+      "start": 2285.273
+    }
+  ],
+  "33": [
+    {
+      "stamp": "39:24 – 40:02",
+      "text": "Cool. And then this paper just outright asks the question that, is the fundamental research question behind language models as a judge? And this one starts to inspect more of the reliability. So again, human evaluation is hard to reproduce and unstable as we've talked about. It's difficult to do those reruns. So if we have a language model, can we check that it's aligned with the humans?\n\nAnd when it comes to comparisons with humans, is it sort of like-- is the variance and how it answers or judges these things?",
+      "visible": true,
+      "start": 2364.5
+    }
+  ],
+  "34": [
+    {
+      "stamp": "40:02 – 40:42",
+      "text": "How does it compare to human variance when presented with the same set of judgments? And so the setup is quite straightforward. So you give the language model identical instructions, samples, questions used with expert raters on these two general tasks here. So as you might notice here with the tasks, they're much more open ended than the ones that we were looking at before.\n\nAnd so open-ended story generation. And then, we present the language models and the human evaluators with a short description and the story to be evaluated. And then there's these four grading criteria.",
+      "visible": true,
+      "start": 2402.98
+    }
+  ],
+  "35": [
+    {
+      "stamp": "40:42 – 41:45",
+      "text": "So unlike before where the solutions are a bit more exact, we're asking this question of, can it deal with open-ended tasks better? And so I guess the conclusion gets repeated here. But it's the same as before, which is like, yeah, the language models are super aligned with the experts, which is great. And they're actually quite stable in the sense that they give you the same answers, but they are more lenient than experts on unnatural text.\n\nSo this line prefaces-- I don't think we'll get to this explicitly as a paper in the lecture today. But if you're interested, this starts to lean into the separate research question of, if I have Opus 5.5, GPT-6.1-- I don't know-- Gemini 4 and Muse 1, and they all generate summaries or something like that. But my grading model is just Opus 5.5. Does Opus 5.5 grade its own stuff better compared to other models?\n\nAnd so that's a separate lineage of papers that this starts to hint at.",
+      "visible": true,
+      "start": 2442.98
+    }
+  ],
+  "36": [
+    {
+      "stamp": "41:45 – 42:17",
+      "text": "We're not going to dive into that, but I think that is a very interesting set of a more specific category of LLM-as-a-judge robustness that we're checking. And so what they do show is that the models, at least a year or two ago, tend to have preferences for their own for their own generations. Cool. Now, we're going to move on to human preference. So before, we were talking about, all right, are language models better than traditional NLP metrics?",
+      "visible": true,
+      "start": 2505.11
+    }
+  ],
+  "37": [
+    {
+      "stamp": "42:17 – 43:09",
+      "text": "And we came back and said yes for a lot of these. So as we saw the verification continues to rely on, oh-- or validating the verification relies on showing that it's very aligned with human preference. So then the natural question is then, can language models just resemble human preference altogether? And so there's three questions that we'll answer across the next three papers.\n\nCan we learn a judge from human preferences? So if we have a language model, how do you post-train it or just do some data intervention on top of it to make it mimic the things that you and I prefer? Maybe it's an individual human. Usually, it's across a large population of humans. Can a prompted language model then stand in for human raters? So this is like, can it resemble our preferences?\n\nThis is like, can it operationalize our preferences?",
+      "visible": true,
+      "start": 2537.52
+    }
+  ],
+  "38": [
+    {
+      "stamp": "43:09 – 45:23",
+      "text": "And then the third, always the question is, all right, if we use a language model as a stand-in, how reliable is it? So I would say this area of research is quite interesting, because it does constitute a good amount of what-- oh, yes, question? [INAUDIBLE] Yes. This is referring to unnatural text. Oh, unnatural text. The question is, what the heck does unnatural text refer to?\n\nYou can think of this as actually a very strange form of reward hacking. Maybe not strange. Maybe a simple thing is-- we'll see this in a couple slides later. What they found with summarization and with some language model responses is that a language model grader will be biased towards longer responses. If you don't constrain how long your summarization can be and your grading rubric is not accounting for that, the model could just say, OK, I'm learning to generate a summarization where I just repeat the same sentence over and over again.\n\nIt's a simple reward hack where the summary is one sentence. But if I just say the same sentence three times, for some reason, the LLM judge is going to grade something repeated three times better than that single sentence. Does that make sense? Did I lose [AUDIO OUT]? Yeah, exactly. [INAUDIBLE] Exactly. Exactly. So I think it's a great question that you point out, because especially in this regime of human preference and stuff like that, it is definitely gray in that we are projecting our own preferences onto it.\n\nAnd so unnatural in a very fine-grained sense could mean very different things to you and me. But I think in their case, they're just referring to everybody agrees that it's really weird if you have a summary that repeats the same sentence 10 times. Great question. Cool. So continuing here, I think something that I like about this research, that maybe it will be cool to you as well, is that a good amount of this actually constituted what openAI was doing early on where they were just a nonprofit publishing NeurIPS papers.\n\nAnd so, we'll dive into some of these.",
+      "visible": true,
+      "start": 2589.7
+    }
+  ],
+  "39": [
+    {
+      "stamp": "45:23 – 47:21",
+      "text": "So one of the first ones that is quite popular, and I think we highlight this lineage of work specifically, is because this actually very much prefaced everything that led to RLHF, which I think hopefully people have talked about, if not in this course, then in separate language model courses where RLHF generally refers to this paradigm of reinforcement learning from human feedback where we took the base model.\n\nWe applied SFT instruction tuning to it to be able to do dialogue, but this was one of the first instances of applying some post training/RL/preference based rewards to language models as a training technique. So I won't go into full detail about how it works, but it's very similar to the TRPO stuff that we talked about when we went over data and evals. So in this section, again, they start with a similar preface of ROUGE and reference summaries.\n\nThis is still traditional NLP metrics. They only proxy quality, but they don't directly address it. So can we train a model to predict exactly what humans prefer? And so in this case, the modeling objective is less G-Eval in the way that, oh, you just see if the model produces scores that are similar, and it's more of we're showing that it's able to predict what a human predicts.\n\nSo it's subtle, but the difference-- but again, I guess I don't know how to say it better. It's more about predicting what humans prefer, so modeling humans. And so I guess the motivation is quite similar to before. So don't worry if I lost you a little bit there. Ultimately, it's just seeing if models can gauge what we prefer. The more interesting thing about this paper is the training paradigm that they come up with.",
+      "visible": true,
+      "start": 2723.74
+    }
+  ],
+  "40": [
+    {
+      "stamp": "47:21 – 50:10",
+      "text": "So first in evaluation paradigm, but then it lends itself very, very well into then training a language model, turning the benchmark into data, as we've seen repeated a lot in this course so far. So what they do is they basically just do LLM Arena at scale, and people are tapped into it. This is very much the data that LLM Arena has sold to companies. It's all this human preference data.\n\nI have a model generation A, model generation B. Human establishes the preference. And then what I do is I train a reward model that takes those two model generations and predicts which one the human prefers. So it's a very simple preference-wise reward model. Given A or B, I asked the model to predict. So this is basically just Chatbot Arena and MT-Bench, but you train a model on that data.\n\nSo data collection to generate tuples of output 1, output 2. Which one was preferred between the two? Once you have that huge list of tuples of training records, then you can train a reward model on top of it. And the reward model simply just says, OK, I'm trained to mimic human preferences by being trained on this objective of given these two samples. I'm going to predict the one that the human likes more.\n\nOnce you have that reward model, you can then apply it as what generates rewards for a language model, sorry. So to explain this more explicitly, now, we can incorporate tasks like summarization-- I don't know-- joke understanding or these things that are a little bit more open ended, and we have the model generate the solution. And then instead of having to pay human annotators to rate these things and be part of the training loop, we remove the human completely from the training loop.\n\nAnd the reward model is what's giving back reward to this. So the model, given this, it generates multiple summaries, and then the reward model picks which summary is the best. And that's how we train the model. Does this make sense? Hopefully, I didn't lose people in the middle. We're not using unit tests. This is just to explain, yes, in theory, this reward model here, it totally could be a human.\n\nYou could imagine training a model by having an army of 10,000 human annotators that are just sitting and ready, receiving model generations as they come in, rating them, and sending the reward back. Clearly, that doesn't work for a number of reasons, both in terms of cost, in terms of technical feasibility. So we're training a reward model as a stand-in for the human.",
+      "visible": true,
+      "start": 2841.07
+    }
+  ],
+  "41": [
+    {
+      "stamp": "50:10 – 51:11",
+      "text": "So the point here is to show that beyond the benchmarking, which we've talked a lot, this is a way that preference data was operationalized in a way to train models, to mimic, and then follow human preferences more. Cool. All right. And then with this paper, they do an early prototype of this. And then they just show echoing the prior papers that we saw that, hey, this training paradigm works very well.\n\nIn the prior papers, we were showing that we validated the metrics with respect-- we validated the verification. Here, we're validating that this training paradigm that incorporates this verification at scale works very well. So TLDR-- I train a model on human preferences and use that to provide reward signal when I do post-training on a separate language model, and I show that the language model gets better at generating text that you and I really like.",
+      "visible": true,
+      "start": 3010.23
+    }
+  ],
+  "42": [
+    {
+      "stamp": "51:11 – 52:01",
+      "text": "Cool. All right. And then you'll see a couple more follow-up papers that do this. So in the previous one, we took a look at just summarization. InstructGPT is a very, very sort of a milestone, a big paper, where they did this, but they, of course, applied a bunch of other tasks to this. So again, another repetition of the paradigm of you make it work for one NLP task, and then you can apply the same procedure to a whole suite of things.\n\nSo before it was summarization on the right, as you can see. We can throw a lot of different open-ended text generation problems, and it will work. Cool. And then that's where you get the RLHF stuff. So it's funny in that these two are two separate diagrams from these two papers.",
+      "visible": true,
+      "start": 3071.7
+    }
+  ],
+  "43": [
+    {
+      "stamp": "52:01 – 52:40",
+      "text": "But it really is-- spiritually, it's communicating the same stuff at the end of the day, collect annotations. I think the main thing that's interesting here is, as we talked about before, with LLM-as-a-judge, you can instantiate the grading in a lot of different ways. Is it a rubric? Is it preference? Is it yada, yada, yada? Depending on the task, you can collect a lot of different of human preferences with respect to text generation.\n\nAnd then you just update the way you train the reward model to be more accommodating of all of those different kinds of formulations of that data.",
+      "visible": true,
+      "start": 3121.9
+    }
+  ],
+  "44": [
+    {
+      "stamp": "52:40 – 52:53",
+      "text": "So that's all that's happening here. It's pretty much the exact same recipe as before, though. And then, again, they show improvement on open-ended things. So cool. And I'll speed up a little bit.",
+      "visible": true,
+      "start": 3160.89
+    }
+  ],
+  "45": [
+    {
+      "stamp": "52:53 – 53:02",
+      "text": "I'm a little behind. So Chatbot Arena. I think we can probably just go through this really quickly, because this might be the second or third time that we've seen this.",
+      "visible": true,
+      "start": 3173.71
+    }
+  ],
+  "46": [
+    {
+      "stamp": "53:02 – 53:31",
+      "text": "And so similar to before, I think the main contribution of this paper, if you read deeply into this, is to explore different kinds of LLM-as-a-judge variations. So they make, what we talked about earlier, explicit pairwise voting, single-answer grading. And if you give the reference to a language model, does it grade it a bit better? They create a lot of examples of what these different setups look like.",
+      "visible": true,
+      "start": 3182.05
+    }
+  ],
+  "47": [
+    {
+      "stamp": "53:31 – 55:48",
+      "text": "I think the main contribution behind Chatbot Arena is that they do a lot of confidence bounds with respect to the reliability of the language model. How well it represents actual human judgment and then its reliability. So if you want to investigate that paper more, that has plenty of math there that demonstrates how to show that language models as judge works very well.\n\nSo the one thing that's worth pointing out here, that we'll then dive into a later slide, is that they show there are biases. So one of the simple things that showed up is you have two answers based on whether it's answer A or answer B. The A or B itself leads to inconsistencies in the judgment. So position bias of different language model judges that they've applied.\n\nConsistency is the percentage of cases where when you swap the results, A becomes B. B becomes A. The model still answers with-- it's consistent in its preference. And as you can see, it's biased towards the first one a huge percentage of the time. So these biases, you then see a lineage of papers that emerge. And they identify different biases such as biases towards the ordering of the answers or biases towards the length of the answers or these different spurious signals that you don't actually care about.\n\nAnd so this is kind of like-- it's not really unnatural text, but this is just unnatural or unwarranted biases popping up at scale. And so that's something that they identify. I think with a lot of these things, the intervention to suppress these bad preferences is actually quite simple. You can then create a whole data set of Q&A questions like this and take the same question and mix up the order of what you're supposed to prefer, and you just use data to whack-a-mole this behavior out.\n\nMakes sense? Cool.",
+      "visible": true,
+      "start": 3211.81
+    }
+  ],
+  "48": [
+    {
+      "stamp": "55:48 – 56:48",
+      "text": "And then, again, I think the fun thing here is that because they created a whole platform to collect human questions. And it's not constrained to the traditional NLP tasks that we've seen before, is that they show, oh, well, with Chatbot Arena, if you create a good platform and you gamify it a little bit and you make it presentable to the world, people will ask all sorts of different questions.\n\nAnd so for all sorts of different questions across very broad sweeping categories, we can just show that, oh, the judge agrees with the human a lot. This table is answering the question of, OK, how much does LLM-as-a-judge vary with respect to alignment with humans and consistency when it's judging coding-related questions or math-related questions or extraction-related questions?\n\nToday, it probably seems quite obvious that it would generalize well.",
+      "visible": true,
+      "start": 3348.73
+    }
+  ],
+  "49": [
+    {
+      "stamp": "56:48 – 57:47",
+      "text": "But people weren't as bought into the idea of transfer back then. Cool. And then last but not least, before we move on to the language model as agent section, the question here, which we've already seen, is, can you train an open-source model to judge with rubrics? So this is from a group at CMU or a PhD student who's now at CMU. And what they did was with a lot of these prior works that OpenAI had done, this was for their GPT-3 models and what wasn't quite open source.\n\nThis paper put out a nice recipe that just makes very explicit and provides concrete assets for that reward model training loop that we saw from before. So as you can see here, we have fine-grained evaluation with user-defined score rubrics.",
+      "visible": true,
+      "start": 3408.81
+    }
+  ],
+  "50": [
+    {
+      "stamp": "57:47 – 57:59",
+      "text": "So they just take this stuff that was already in the literature of RLHF, and they operationalize it. And so they take a bunch of open-source models, a lot of different rubrics, a lot of different instructions.",
+      "visible": true,
+      "start": 3467.3
+    }
+  ],
+  "51": [
+    {
+      "stamp": "57:59 – 58:56",
+      "text": "This recipe just imbues a model with behaviors that we've been talking about this whole time. So cool. And then the main reporting that's-- yeah. You'll see this heat map in other papers as well, which is just to show that, OK, each Punnet-- sorry, each square represents how correlated this judge is with humans and the rubrics on some particular dataset here.\n\nSo usually, when you want to show that-- with this paper, it's less a benchmark paper, more like a modeling paper. With a modeling paper, you typically want to show that, hey, my model is comparable to the state of art. And the training paradigm that I've put forth is generalizable, and it works well for all different instruction-following benchmarks, and it's not overfit to one particular thing.\n\nCool.",
+      "visible": true,
+      "start": 3479.68
+    }
+  ],
+  "52": [
+    {
+      "stamp": "59:00 – 59:59",
+      "text": "I guess a brief excerpt before we end this section is what the rubrics look like. We've talked about this, hinted at this a little earlier, but with Prometheus and RLHF. There's different ways that you can do grading. So on the right, the pairwise stuff that we're super familiar with. On the left, you can make the model generate separate scores for each of them and then compare those scores.\n\nI think at least I haven't seen any paper that clearly shows that one is better than the other. I think people come up with a lot of these different grading paradigms simply to demonstrate that, hey, for different types of rubrics where you want the model to generate a score versus a preference or whatever. The downstream training objective is amenable to ingesting preferences presented in a variety of ways.\n\nCool. All right.",
+      "visible": true,
+      "start": 3540.41
+    }
+  ],
+  "54": [
+    {
+      "stamp": "59:59 – 60:12",
+      "text": "So for the original questions that we posed, each of these papers goes about answering it. I have 20 minutes left, so I'm going to be a little quicker with the last couple sections.",
+      "visible": true,
+      "start": 3599.63
+    }
+  ],
+  "55": [
+    {
+      "stamp": "60:12 – 62:51",
+      "text": "But are there any questions before I move forward? Cool. All right. So last but not least, I think this is the most-- out of the three, the most evolving, cutting-edge what people are investigating today. So it's just that, hey, from before, what we had is the language model produces some artifact, typically, just some text output. Can the model choose between them or apply the right scoring to them correctly?\n\nThis makes an observation that, OK, language models are becoming very capable. They can do much cooler things beyond generating a piece of text. And so a nice motivation you can imagine here is you have language model generate a Minecraft reproduction or something like that, and you want to grade how well it's reproduced Minecraft. Well, if you want to take Minecraft as its code form, as something that's runnable in the browser or whatever, it's very difficult to just dump the whole thing into the language models context window and just ask for an answer.\n\nAnd so in the same way that language models are agents when they come to solving the problem, why not make language models agents when they go about grading the problem? And so for something like game development, you can imagine that's super well motivated. The language model is actually able to click different buttons and go to different screens. Make sure that the button works.\n\nMake sure that the screen and the aesthetics of it look good. And that if you do different button combinations or something, that things are working. And that's just for games. You can imagine a lot of digital artifacts where language model as an agent is a very, very effective grading paradigm. So a couple of things that we'll look at, which are a little bit different from the prior questions that were addressed, is, A, so can a language model tell whether an agent's trajectory succeeded?\n\nSo the first thing is, OK, switch out a summary or something like that. Give the model the trajectory that it performed when it tried to do a SWE-bench task or a Terminal-Bench task or something like that. Without showing the model the unit test, can the model simply look at the problem, look at the trajectory, and tell you whether the trajectory succeeded at the task or not?\n\nAnd so that is a good preface for, OK, well, if a model is able to understand an agent trajectory pretty well, can it then just carry out grading as an agent itself?",
+      "visible": true,
+      "start": 3612.65
+    }
+  ],
+  "56": [
+    {
+      "stamp": "62:51 – 64:09",
+      "text": "And again, the reliability question. So another small difference here that's worth noting is that beyond the grading of the end state of the environment, we're now thinking about grading against the trajectory as well, or the problem-solving sequence. Cool. So WebVoyager is one of the first papers that takes a look at this for web benchmarks and for these web-style tasks that we've talked a lot about at this point.\n\nAnd so what you can imagine is that, if you-- let's say that you wanted to grade a model on its ability to recreate airbnb.com or something like that. So one way you could go about it would be like, OK, well, I have the Airbnb source code. The model generates the source code. I can write a bunch of unit tests generated against the reference Airbnb source code, and then I can run the model solution against that set of tests created based on the reference.\n\nAnd that would work. The problem is that we don't have Airbnb source code. We can just see only the website and the public-facing artifact.",
+      "visible": true,
+      "start": 3771.97
+    }
+  ],
+  "57": [
+    {
+      "stamp": "64:09 – 66:00",
+      "text": "And so with WebVoyager, what they say is, all right, maybe instead of requiring the source code, the way to overcome this is you have a language model, or in this case, you have a user send query, return query, whatever the case may be, the model can do a random walk on the website, and that random walk effectively just becomes a grading trajectory, if that makes sense.\n\nSo you have a language model go. It goes to airbnb.com. It clicks on login and then booking and then toggling the price and everything. That trajectory in and of itself should be replayable on a model solution that attempts to recreate airbnb.com. And so you are using language models as agents to generate a trajectory that serves as verification and that replaces the need to actually have the original source code.\n\nSo methodologically, what they do is similar to the WebArena papers before where we talked about how you take these different surfaces that are not necessarily super amenable to what a language model is able to do natively. And you take the surface, create bounding boxes and clickable things. If people have played with Selenium or web scraping stuff like this, Beautiful Soup, or whatever, you take the website.\n\nYou ingest it, expose the things that are clickable, along with the screenshot itself, and you make it possible for the agent to navigate around. So save screenshots of the agent's navigation where it clicked, and it went from this website to this one to this one, and then have a judge model take a look at the trajectory and the final answer. And so this is basically trying to create a language model judge for web-based tasks.",
+      "visible": true,
+      "start": 3849.1
+    }
+  ],
+  "58": [
+    {
+      "stamp": "66:00 – 66:20",
+      "text": "And then they, of course, show that it works quite well. So I think something that's worth poking into this paper, if this stuff interests you, is that they do some ablations of, OK, when we only give the text to the model, or in this case, they give all the tools.",
+      "visible": true,
+      "start": 3960.33
+    }
+  ],
+  "60": [
+    {
+      "stamp": "66:20 – 67:58",
+      "text": "They give all the screenshots. They give the whole trajectory, everything it needs for grading. And then for a lot of these things, they swap out the model, or they only present a subset of this information that doesn't include any visual components. How does that affect the grading? And so generally, I think what this speaks to is that when you apply language model as an agent for grading, it could be-- it's worth thinking about from the rollout of this task, which artifacts do you actually want to give the model to ask it to come up with a score for?\n\nCool. And then there's high agreement there. And then, so similar to how web and GUI have interacted in the benchmarking regime, you then have this expansion of, all right, let's step back from web stuff, and let's take a look at computer use. So the motivation here is for things like OSWorld, these web and device agents only get graded by handwritten benchmark checks.\n\nIf you look at OSWorld, all of that verification was human generated. In this case, this is more inspecting or more asking the question, can a model judge a trajectory and use that to improve the agent? So it's kind of like, OK, assume the setting where you don't have human-written verification anymore. Can we just look at the trajectory itself directly and skip all of the need to have human annotators create unit tests and stuff for the trajectory and just have the model come up with-- OK, it looks like the trajectory failed here.",
+      "visible": true,
+      "start": 3980.85
+    }
+  ],
+  "61": [
+    {
+      "stamp": "67:58 – 69:36",
+      "text": "We can immediately propagate this as a reward signal to make the upstream model perform better. So we propose to automatically evaluate user instructions and arbitrary agent trajectories with, again, domain general neural models as revisiting that reward model paradigm that we saw from before. And so the rest of it just talks about there's two ways they surface the reward.\n\nSo caption-then-reason approach where the VLM takes a look at screenshots and then the language model. So because the language model doesn't have visual understanding capabilities, you take a weaker VLM that is capable of, just given the screenshot, annotate, describe what's happening, and then the language model reasons across those text annotations, whether the agent succeeded.\n\nThe second approach is, all right, there's no need to do this OCR and then reason across the OCR. Can we just take a very strong vision model and have it evaluate the trajectory directly? And so there's some examples here. Here's the original problem statement. The model does click and scroll in this web trajectory that we've seen before. And then you have a model reason over, OK, well, it looks like the user's intent was to post LGTM, and the task is successful despite the early stop.\n\nThis is the verdict. And then the evaluator correctly judges the task execution as successful, despite the task ending with an exception.",
+      "visible": true,
+      "start": 4078.69
+    }
+  ],
+  "62": [
+    {
+      "stamp": "69:36 – 70:04",
+      "text": "So what this paper showed, and this is also revealed in some of the coding agent trajectories as well, is that models are actually not particularly good out of the box at determining, given a trajectory, did the model succeed at the task? So this judgment against trajectory stuff did not work as well as we thought immediately. So we're running a little low on time.\n\nSo I'll skip over the graphics a bit.",
+      "visible": true,
+      "start": 4176.3
+    }
+  ],
+  "64": [
+    {
+      "stamp": "70:04 – 70:14",
+      "text": "Agent-as-a-judge explores this for all sorts of different domains. So again, like before, not just web, not just GUI. We're taking a look at coding.",
+      "visible": true,
+      "start": 4204.68
+    }
+  ],
+  "65": [
+    {
+      "stamp": "70:14 – 70:25",
+      "text": "We're taking a look at anything that might be worth throwing an agent at. And so they come up with a separate benchmark to demonstrate this use case.",
+      "visible": true,
+      "start": 4214.78
+    }
+  ],
+  "66": [
+    {
+      "stamp": "70:25 – 70:46",
+      "text": "And as you can see, there's a whole list of rubrics that come with every query. And so they show here. Again, with all of these papers, they always show the language model as a judge, or in this case, the agent as a judge, is better than whatever the prior method is. It's aligned with human preference, but that there's some issues and consistency and stuff like that.",
+      "visible": true,
+      "start": 4225.143
+    }
+  ],
+  "67": [
+    {
+      "stamp": "70:46 – 70:53",
+      "text": "So cool. Anyway, I zoomed through this section a little bit, because we're not going to make it all the way through today.",
+      "visible": true,
+      "start": 4246.89
+    }
+  ],
+  "68": [
+    {
+      "stamp": "70:53 – 71:02",
+      "text": "But hopefully, that made sense. Are there any quick questions about this section? No? All right. So biases and validating judgment.",
+      "visible": true,
+      "start": 4253.55
+    }
+  ],
+  "70": [
+    {
+      "stamp": "71:02 – 71:26",
+      "text": "We've hinted at this before. This is just pointing at this idea that with your language models, when you create a reward model, you need to properly make sure that they're giving rewards for the right reason. And so the two case studies we'll look at is-- from before, we already saw a reward model might be biased by the order of your answers, and you don't want that, and then also by the length.",
+      "visible": true,
+      "start": 4262.75
+    }
+  ],
+  "71": [
+    {
+      "stamp": "71:26 – 71:45",
+      "text": "So the order I'll go through very, very quickly. So this is a paper that examines this very directly, which we saw in the previous paper. And so, oops, that's repeating the text from before. But it's a very simple thing where it's like, yeah, we swap the order of the responses, and we just check if the models are consistent.",
+      "visible": true,
+      "start": 4286.73
+    }
+  ],
+  "73": [
+    {
+      "stamp": "71:45 – 72:05",
+      "text": "The paper shows that the models are not consistent, and then they devise a way to make them more consistent. And so there's some stuff-- there's some math in the paper. I think they develop a lot of formalizations that properly address this. You can read the paper more thoroughly if you want to understand how.",
+      "visible": true,
+      "start": 4305.01
+    }
+  ],
+  "75": [
+    {
+      "stamp": "72:05 – 72:27",
+      "text": "But anyway, that's one thing. The other thing is concurrent to the Chatbot Arena stuff. We have probably talked about the Alpaca paper before. And with Alpaca, what they did was, OK, let's take a look at using GPT-4o or GPT-4 mini as the judge instead of humans to allow for automated benchmarking of instruction following.",
+      "visible": true,
+      "start": 4325.01
+    }
+  ],
+  "76": [
+    {
+      "stamp": "72:27 – 73:14",
+      "text": "A follow-up paper from Yann Dubois, one of the original members of the Alpaca group, as they found out that, if you don't constrain the length of the summarization or the length of the model's output, that your reward model is going to start training and biasing-- be trained in a way where it's biased towards the length of the completion, and longer answers are better.\n\nAnd so this is clearly not something that's good, especially when it comes to something like summarization. So here, they apply-- the general high-level idea is that, all right, we're going to investigate this setting where let's apply a length penalty both to the benchmark, but then also to the post-training objective for instruction following.",
+      "visible": true,
+      "start": 4347.68
+    }
+  ],
+  "77": [
+    {
+      "stamp": "73:14 – 73:35",
+      "text": "Let's see what happens. And so what they show here is that, with these original models, if you just grade in the vanilla AlpacaEval setting, you'll see that the verbose completions always score better than the more concise ones, and that's evidence of the models being biased towards longer things.",
+      "visible": true,
+      "start": 4394.56
+    }
+  ],
+  "78": [
+    {
+      "stamp": "73:35 – 73:42",
+      "text": "Once we control for length, the scores get more normalized. Cool.",
+      "visible": true,
+      "start": 4415.98
+    }
+  ],
+  "79": [
+    {
+      "stamp": "73:42 – 74:36",
+      "text": "And then, Autometrics, which is Michael's paper, with some tasks, some open-ended text completion tasks, it's pretty easy to grade. The questions are not particularly challenging. And so you don't really need an expert to grade that instruction. And here, what Autometrics takes a look at is it's motivated by, all right, there's some new tasks where this paradigm of having these new tasks and then generating a bunch of human preferences that vote between different completions.\n\nIt's pretty expensive. And so can we very quickly use bootstrap just like a handful of human labels that produces a judge that mimics this judgment? So this is, I guess, before people called it few-shot learning.",
+      "visible": true,
+      "start": 4422.9
+    }
+  ],
+  "80": [
+    {
+      "stamp": "74:36 – 75:30",
+      "text": "But it's like, when you have a much more limited data sample, can you properly mimic human judges? And the idea here is that Michael devised this big set of metrics along with and then filtering down these metrics. So there's this whole pipeline. But the idea is that we identify a set of metrics that are most in line for this particular task to this human judgment.\n\nSo I think a simplified way to understand this is that, hey, you have a metric bank, and you have a very different set of tasks that you might grade on and then a human population. How do you create more customized metrics for these type of tasks and these type of language model grading-- sorry, and these types of human graders very quickly?",
+      "visible": true,
+      "start": 4476.77
+    }
+  ],
+  "81": [
+    {
+      "stamp": "75:30 – 75:43",
+      "text": "So it's customized to more specific populations of human grading and types of tasks and generating judges for those very quickly. So anyway, sorry, this is very quick.",
+      "visible": true,
+      "start": 4530.58
+    }
+  ],
+  "84": [
+    {
+      "stamp": "75:43 – 76:03",
+      "text": "I know I have three minutes left. So just to get through the rest of this, for the nondeterminism, we covered this question early on of, when you have multiple rollouts-- this is taking a step back from language model as judges-- how do you report the scores properly?",
+      "visible": true,
+      "start": 4543.9
+    }
+  ],
+  "85": [
+    {
+      "stamp": "76:03 – 77:33",
+      "text": "And so you've already seen this slide before. So to go through each of these concretely, pass@k was introduced before the HumanEval paper. There are already some coding problems that looked at it, but this is the one where they made it explicit. And in this case, especially for your homework 2, I think pass@k is worth using as your key metric if you find that you are challenging the language model with a task that is fundamentally quite difficult and you just care that it passed at least once.\n\nSo the math on the right, so the high-level goal here is you want a metric that just reports, how often does the model solve the task at least once? The reason we have these combinatorics and this expected value and all this sort of math around it is to make the calculation of this metric agnostic to order. And so you can read the paper a little bit more specifically, but it's basically saying, OK, if we do five rollouts-- and you have a couple numbers.\n\nSo 5 in this case is going to be n, and your k is going to be 3 Let's do five rollouts. What is our pass at three, given we're doing five rollouts? And so the idea here is that your pass@3 basically means, hey, if we do three runs, how many times does it pass at least once out of those three?",
+      "visible": true,
+      "start": 4563.3
+    }
+  ],
+  "86": [
+    {
+      "stamp": "77:33 – 78:14",
+      "text": "And you can do this calculation and make sure that the score that you report is agnostic to the ordering of these trials, if that makes sense. Cool. Pass^k is basically the inverse of this. So this is kind of like the tau-bench scenario where with customer service or something, you care more that the language model gets the problem correct every single time. And so this score is simply measuring, hey, if you do n rollouts and you're calculating a pass^k or something like that, then how many times-- if you do these three trials, what's the likelihood that every single trial is going to result in a pass?",
+      "visible": true,
+      "start": 4653.43
+    }
+  ],
+  "87": [
+    {
+      "stamp": "78:14 – 79:02",
+      "text": "And so that's a different way to report this metric. And then this is just making it very explicit about why average is potentially not a good idea. So just to make it very concrete, you guys will create your one task for homework 2, and you can imagine when you do rollouts. And when you run Gemini 3.8 on all of those tasks, it can look very different. So I guess in the homework case, you're only going to create one task.\n\nBut if you created a benchmark where you have multiple tasks, agent A and agent B, they solve it clearly in very, very different ways. If you simply report the average, it's going to look the same. But if you report pass@k versus pass^k, you'll get very, very different numbers for the performance of A and B.",
+      "visible": true,
+      "start": 4694.38
+    }
+  ],
+  "88": [
+    {
+      "stamp": "79:02 – 79:57",
+      "text": "And so again, at the end of the day, depends on the task in terms of which one you report. There's not necessarily an absolutely correct one to use. Cool. So I guess to summarize a little bit, with pass@k, this is maybe you have a super hard math problem. You're not afraid of throwing a lot of compute at it. You just care that it gets solved once. pass^k, you care more about reliability.\n\nOK, cool. All right. This is the last slide. I guess I won't see you guys for the next lecture. Next week, we'll talk about agent safety. The next lecture, we'll have Carlos and Alex, who are part of the original SWE-bench team, come. So we'll do a guest lecture with them on Monday. And then I'll see you guys one last time for the coding agents lecture after Thanksgiving.\n\nCool. Thanks, everybody. Thanks.",
+      "visible": true,
+      "start": 4742.64
+    }
+  ]
+}

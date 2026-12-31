@@ -60,7 +60,7 @@ export default function Slides({route}) {
     return <section className="study slide-list">
       <a href="#">← All sections</a>
       <h2>standford agentic development</h2>
-      <p><a href="https://cs329z.stanford.edu/" target="_blank" rel="noreferrer">Stanford CS329Z ↗</a> · Each deck saves your last page in this browser.</p>
+      <p><a href="https://cs329z.stanford.edu/" target="_blank" rel="noreferrer">Stanford CS329Z ↗</a> · Slides and searchable English transcripts. Each deck saves your last page in this browser.</p>
       {Object.entries(agents).map(([id,d]) => {
         const n = saved(id);
         return <a className="deck-row" key={id} href={"#agentic/"+id}>
@@ -196,7 +196,7 @@ function DocumentReader({id, start}) {
           offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
       </div>
     </div>
-    {deck.course === "agents" && <Companion id={id} deck={deck} page={page}/>}
+    {deck.course === "agents" && <Companion id={id} page={page} onPage={setPage}/>}
     </div>
   </section>;
 }
