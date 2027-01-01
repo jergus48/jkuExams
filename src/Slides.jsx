@@ -78,11 +78,12 @@ export default function Slides({route}) {
     <a href="#semester3">← Semester 3</a>
     <h2>{subject} · {course === 4 ? "Worksheets and solutions" : "Slides"}</h2>
     <p>Each PDF remembers your page in this browser. Use the reader controls to save your place.</p>
-    {decks.map((deck,i) => {
-      if (deck.course !== course) return null;
+    {decks.map((deck,i) => ({deck,i})).filter(({deck}) => deck.course === course)
+      .sort((a,b) => (a.deck.lecture ?? a.i) - (b.deck.lecture ?? b.i))
+      .map(({deck,i}) => {
       const n = saved(i);
       return <a className="deck-row" key={i} href={library(course) + "/" + i}>
-        <strong>{deck.name}</strong><span>{n ? "Resume · " + n + " / " + deck.pages : deck.pages + " pages"} →</span>
+        <strong>{deck.name}</strong><span>{deck.transcript && "Transcript · "}{n ? "Resume · " + n + " / " + deck.pages : deck.pages + " pages"} →</span>
         <progress value={n} max={deck.pages} aria-label={deck.name}/>
       </a>;
     })}
@@ -219,6 +220,7 @@ function SlideDivider() {
 
 function DocumentReader({id, start}) {
   const deck = deckFor(id);
+  const transcriptId = deck.course === "agents" ? id : deck.transcript;
   const [page, setPage] = useState(() => start >= 1 && start <= deck.pages && Number.isInteger(start) ? start : saved(id) || 1);
   const [wide, setWide] = useState(false);
   const [zoom, setZoom] = useState(100);
@@ -244,6 +246,7 @@ function DocumentReader({id, start}) {
   return <section className="study slide-view">
     <a href={library(deck.course)}>← {subjects[deck.course] || "CS329Z"} library</a>
     <h2>{deck.name}</h2>
+    {deck.lecture === 1 && <p>Moodle does not list a transcript for this lecture.</p>}
     <div className="slide-controls">
       <form onSubmit={event => {event.preventDefault(); setPage(Number(event.currentTarget.elements.num.value));}}>
         <input key={page} name="num" aria-label="Page number" type="number" required min="1" max={deck.pages} defaultValue={page}/>
@@ -254,22 +257,25 @@ function DocumentReader({id, start}) {
         <button disabled={page === deck.pages} onClick={() => setPage(page + 1)}>Next →</button>
       </div>
       <label>Zoom <input type="range" min="60" max="220" step="10" value={zoom} onChange={e => setZoom(+e.target.value)}/></label>
-      {deck.course === "agents" && <button className="slide-width" aria-pressed={wide}
+      {transcriptId && <button className="slide-width" aria-pressed={wide}
         onClick={() => setWide(value => !value)}>
         {wide ? "Side by side" : "Full width"}
       </button>}
+      {deck.transcript && <a download href={offline
+        ? "../computer%20vision/transcripts/Lec"+String(deck.lecture).padStart(2,"0")+".vtt"
+        : "./transcripts/"+deck.transcript+".vtt"}>Download VTT</a>}
       <a href={file(id) + "#page=" + page} target="_blank" rel="noreferrer">Original PDF ↗</a>
     </div>
     <p ref={warning} hidden role="alert">Browser storage is disabled. Your page won’t be saved.</p>
-    <div className={deck.course === "agents" ? "lecture-layout" : undefined} data-wide={wide} data-zoomed={zoom > 100}>
+    <div className={transcriptId ? "lecture-layout" : undefined} data-wide={wide} data-zoomed={zoom > 100}>
     <div ref={pane} id="lecture-slide" className="slide-pane" tabIndex={0}>
       <div style={{width:zoom+"%",margin:"auto"}}>
-        {deck.course === "agents" ? <LecturePage key={page} id={id} deck={deck} page={page}/> :
+        {(transcriptId || deck.course === 3) ? <LecturePage key={page} id={id} deck={deck} page={page}/> :
           offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
       </div>
     </div>
-    {deck.course === "agents" && <SlideDivider/>}
-    {deck.course === "agents" && <Companion id={id} page={page} onPage={setPage}/>}
+    {transcriptId && <SlideDivider/>}
+    {transcriptId && <Companion id={transcriptId} page={page} onPage={setPage}/>}
     </div>
   </section>;
 }

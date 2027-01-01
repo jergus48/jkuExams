@@ -1,0 +1,1694 @@
+WEBVTT
+
+00:00:05.000 --> 00:00:16.000
+So, hello everyone and welcome back to Computer Vision. I hope you can understand and see me
+
+00:00:16.000 --> 00:00:19.000
+Can you hear me?
+
+00:00:19.000 --> 00:00:31.000
+Okay, thank you very much. So topic today is segmentation. The last or the 1st assignment is over 1st assignment was on simple image processing
+
+00:00:31.000 --> 00:00:47.000
+I think mainly using OpenCV on blob detection, simple feature computations without machine learning. The second assignment and all following assignments will be on using machine learning for solving particular computer vision tasks
+
+00:00:47.000 --> 00:00:59.000
+Second assignment will be on segmentation and feature extraction using machine learning. So basically things that we have talked about last week and things that we will talk about
+
+00:00:59.000 --> 00:01:00.000
+Today
+
+00:01:00.000 --> 00:01:16.000
+And so on the next assignment, assignment number three will be on detection, more detection, motion detection using vision reasoning, these kind of things. So we'll actually walk you through the lectures
+
+00:01:16.000 --> 00:01:20.000
+With more application-oriented focus.
+
+00:01:20.000 --> 00:01:31.000
+trying to show you also the most up-to-date computer vision approaches for solving particular things. But the first assignment was, I think, no computer vision for simple model based
+
+00:01:31.000 --> 00:01:41.000
+Standard OpenCV image processing. So we talked about feature extraction last week. I showed you how to do this using simple models
+
+00:01:41.000 --> 00:01:52.000
+computing features. I showed you also what the limitations are in these previous or past approaches, and then I showed you how features can be
+
+00:01:52.000 --> 00:02:08.000
+Our feature extraction can be learned, and what the advantages of that. And of course, these learned features represent the basis for everything that follows. So, of course, I can use these features, those extracted features that I learned from training data
+
+00:02:08.000 --> 00:02:19.000
+For classification, for segmentation, for both. We'll talk about this today. So topic today is mainly segmentation, with the initial question
+
+00:02:19.000 --> 00:02:21.000
+What is segmentation at all?
+
+00:02:21.000 --> 00:02:38.000
+So this is where we are in the course, talking about segmentation, continuing next week on optical flow, so we look at motion, motion signals and how to represent this in computer vision. And then we go towards object detection
+
+00:02:38.000 --> 00:02:48.000
+And from here on, we will move more and more towards 3D vision. So how to extract 3D and depth information from images and how
+
+00:02:48.000 --> 00:02:58.000
+Machine learning approaches can be used to do this and how to use them for scene understanding in 3D. So far, everything is in 2D
+
+00:02:58.000 --> 00:03:13.000
+So here's one addition for last week's class, which was on feature extraction for those pros of you who are who want to dig deeper in feature extraction. I think this article is quite
+
+00:03:13.000 --> 00:03:26.000
+Quite interesting, it came out just a few weeks ago with the title, neural networks are already clean, and if you read through this article, you will actually see a little bit about
+
+00:03:26.000 --> 00:03:36.000
+the way how neural networks learn features in different layers, and this is that this is not just
+
+00:03:36.000 --> 00:03:42.000
+It's something that you can't understand, but there's actually some understanding on how
+
+00:03:42.000 --> 00:03:48.000
+And what features are learned from training data in what layer
+
+00:03:48.000 --> 00:03:56.000
+So if you are interested in digging a bit deeper into the topic, then I recommend this article.
+
+00:03:56.000 --> 00:04:05.000
+Okay, so what is segmentation? Segmentation is basically identifying groups of pixels that belong together.
+
+00:04:05.000 --> 00:04:21.000
+And the last part of this statement that belong together, that is very a bit unclear, right? So what does that mean? What does it mean if pixels belong together and how can you make a decision if two pixels belong together?
+
+00:04:21.000 --> 00:04:24.000
+So you need some sort of function
+
+00:04:24.000 --> 00:04:39.000
+That tells you if two pixels share some properties that make them similar and make them belong together, and that could be, for example, similar color. So if pixels have similar color, they might belong together, and you might group them
+
+00:04:39.000 --> 00:04:41.000
+into a segment
+
+00:04:41.000 --> 00:05:00.000
+But you could think of more sophisticated properties rather than color. Color is very simple and it's very fuzzy, I guess. You could also think about texture. So for texture, you have to look at not only single pixels, but you have to look at the neighborhood
+
+00:05:00.000 --> 00:05:07.000
+pixels to understand if a pixel of interest and its neighborhood
+
+00:05:07.000 --> 00:05:09.000
+shares the same
+
+00:05:09.000 --> 00:05:19.000
+Texture statistics compared to another pixel and its neighborhood. So you can look at neighborhood pixels and try to find out
+
+00:05:19.000 --> 00:05:25.000
+Is the pattern in enabled similar? And that goes beyond color.
+
+00:05:25.000 --> 00:05:36.000
+And of course, you can consider maybe that pixels with similar color or similar texture are only
+
+00:05:36.000 --> 00:05:48.000
+Similar, and belong together if they are close in the image. So if you, for example, have some red region here and some red region here, maybe with similar texture
+
+00:05:48.000 --> 00:05:55.000
+That might not belong together, simply because they are spatially separated.
+
+00:05:55.000 --> 00:06:09.000
+So these are just some examples for, say, objective functions that you could come up with to identify quantitatively if pixels belong together or not. And let's say we have such a function
+
+00:06:09.000 --> 00:06:17.000
+With that function, we can actually now try to identify groups of pixels
+
+00:06:17.000 --> 00:06:32.000
+that share the same properties. So segmentation is always split into these two things. One is to come up with a good function that allows me to identify two pixels that are very similar
+
+00:06:32.000 --> 00:06:41.000
+Based on all sorts of properties like color, texture, spatial similarity, and so on.
+
+00:06:41.000 --> 00:06:54.000
+And then we need some method to group or cluster those pixels that have strong similarity properties. So these two things, these two problems have to be solved in segmentation
+
+00:06:54.000 --> 00:07:10.000
+And we can either try to solve them using models, and we look at some of these models, or we can use this and we can solve this by learning, by learning these properties. And as you might already guess, learning these properties is a bit more efficient
+
+00:07:10.000 --> 00:07:17.000
+Because modeling becomes very quickly too complex and too difficult to do
+
+00:07:17.000 --> 00:07:33.000
+While learning is much more efficient, but relies on your training data set. So if your training data set is from a distribution point of view, not good, then, of course, learning how to do segmentation
+
+00:07:33.000 --> 00:07:36.000
+At the end is not good
+
+00:07:36.000 --> 00:07:46.000
+So here's a few types of different segmentation options that you can think of. You see an input image here.
+
+00:07:46.000 --> 00:07:48.000
+And if you
+
+00:07:48.000 --> 00:07:50.000
+Group pixels together
+
+00:07:50.000 --> 00:08:06.000
+Based on glasses, for example, all cars belong to the same class. All traffic lights belong to the same class, all pixels of streets belong to the same class. Then we call this segmentic segmentation.
+
+00:08:06.000 --> 00:08:12.000
+A semantic segmentation. So this is based on classes, and we are not able to differentiate
+
+00:08:12.000 --> 00:08:15.000
+different instances
+
+00:08:15.000 --> 00:08:17.000
+of the same class
+
+00:08:17.000 --> 00:08:21.000
+inside a segmentation result.
+
+00:08:21.000 --> 00:08:34.000
+So in addition, if you basically try to do segmentation based on objects, not based on classes, so basically you identify individual objects and
+
+00:08:34.000 --> 00:08:37.000
+Those pixels that belong to the same object
+
+00:08:37.000 --> 00:08:42.000
+are grouped together, then this is called instance segmentation
+
+00:08:42.000 --> 00:09:00.000
+If you combine both, segmentation and instant segmentation to basically group pixels together that belong to the same instance, but you still understand that that instance belongs to particular class, for example, you understand this is a car, this is a car
+
+00:09:00.000 --> 00:09:04.000
+This is covered. They are three different cars here
+
+00:09:04.000 --> 00:09:09.000
+Then we call this panoptic segmentation
+
+00:09:09.000 --> 00:09:23.000
+So these are the different options in segmentation, but the overall goal is always the same. We need to group pixels that belong together because they are belonging, say, to the same object in an image.
+
+00:09:23.000 --> 00:09:35.000
+to the same instance or same class or to the same instance of the same class. So this is actually what we try to do in segmentation
+
+00:09:35.000 --> 00:09:42.000
+Yeah, what's the difference to classification? We'll talk about classification in about two weeks from now.
+
+00:09:42.000 --> 00:09:53.000
+In classification, we simply want to understand that the particular class is present in an image. For example, we want to understand
+
+00:09:53.000 --> 00:10:08.000
+that we see a cat in this image. and maybe we get some additional information something like the bounding box of where the cat is present, and maybe some confidence information. How confident the neural network
+
+00:10:08.000 --> 00:10:16.000
+or classifier in general is in CNCAD. So this is what we understand under classification
+
+00:10:16.000 --> 00:10:31.000
+Segmentation goes further than that because segmentation does not give you just a bounding box around where a classified object was found, but it actually groups those pixels together that belong to the
+
+00:10:31.000 --> 00:10:40.000
+Checked. So either in a semantic way where basically pixels of the same class get the same id
+
+00:10:40.000 --> 00:10:42.000
+In the segmentation
+
+00:10:42.000 --> 00:10:56.000
+Or in, in a way where we can even differentiate different classes like cats and dogs, but also different instances of the same class in the segmented
+
+00:10:56.000 --> 00:10:59.000
+in the segmentation results.
+
+00:10:59.000 --> 00:11:14.000
+While in object detection, in classical object detection, we can only identify, we can classify individual objects. We maybe get bounding boxes and confidence doors, but we don't get a per pixel
+
+00:11:14.000 --> 00:11:31.000
+assignment of what pixel in the image belongs to what object or what class. So that's basically the main difference between classification and segmentation. Topic today is segmentation. We'll talk about classification later on
+
+00:11:31.000 --> 00:11:41.000
+So what is applications of segmentation? Of course, you would use, for example, segmentation for image editing applications
+
+00:11:41.000 --> 00:11:53.000
+or for autonomous driving, where you actually need to be on a per pixel basis, be able to identify cars, street lanes, lane markings, and so on
+
+00:11:53.000 --> 00:12:07.000
+And, of course, in medical imaging, when you're interested in identifying tumor regions, segmenting tumor regions, pixel per size, and not only with the bounding box and classifying them.
+
+00:12:07.000 --> 00:12:17.000
+Actually, our human visual perception also performs segmentation. Question on the chat, what does semantic mean in the case of images
+
+00:12:17.000 --> 00:12:30.000
+Now, semantic means that you understand when you do segmentation that pixels that are grouped into the same segments belong to the same class. For example, you have an understanding
+
+00:12:30.000 --> 00:12:46.000
+Maybe from training that you're looking for segments of cars or you're looking for segments of streets. And that's the semantic behind this. You need a little bit of information about what you're looking at in terms
+
+00:12:46.000 --> 00:12:59.000
+segmentation, and that is what normally is being part of the training process. So when we talk about training later, you will actually see how this happens.
+
+00:12:59.000 --> 00:13:10.000
+Now, semantics is not only limited to text, right, to sentences, but also to images. Also, images can have semantics, right? So if you do image understanding
+
+00:13:10.000 --> 00:13:19.000
+You understand maybe, okay, there's cars on streets and there's some semantics in images as well, not only in textual information
+
+00:13:19.000 --> 00:13:34.000
+Okay, so segmentation is done by our visual perception as well. Here's a few examples again where I think each of you and your brains are able to segment regions
+
+00:13:34.000 --> 00:13:40.000
+In those images that belong together, very often based on
+
+00:13:40.000 --> 00:13:55.000
+experience, for example, some of you see a triangle here, while there is actually no connected edges, you can see or you can actually guess where you get connected edges over here. You see a water line here
+
+00:13:55.000 --> 00:14:11.000
+You see a sphere here while there's actually no pixel connections in these contours, this is actually what our brain comes up with while reasoning about these images.
+
+00:14:11.000 --> 00:14:26.000
+Based on our experience of understanding the world and seeing actually these kind of shapes and animals and objects before we have a good idea about
+
+00:14:26.000 --> 00:14:37.000
+Where segments stop, where they begin, and where the boundaries are, although there's in these images, there's no segmentation boundaries.
+
+00:14:37.000 --> 00:14:42.000
+So this is, of course, much harder for machine learning to do
+
+00:14:42.000 --> 00:14:43.000
+What can be learned
+
+00:14:43.000 --> 00:14:58.000
+So let's quickly look at some model-based approaches on segmentation. And that means, again, we need to come up with math or with algorithms to solve segmentation problems. And we are not trying to learn
+
+00:14:58.000 --> 00:15:02.000
+from training data, how segmentation can be done
+
+00:15:02.000 --> 00:15:13.000
+I'll show you a few common approaches. One is, without going into the details of those different approaches, because there are many different
+
+00:15:13.000 --> 00:15:29.000
+options in, for example, doing segmentation by clustering and all the other approaches that I show you before. I just want to give you an idea how this is done in principle. So segmentation by clustering, if you think about that each pixel
+
+00:15:29.000 --> 00:15:39.000
+is assigned to properties. In the simplest way, just to a 3D vector of colors, RGB, right? So every pixel has a color in red, green, and blue color
+
+00:15:39.000 --> 00:15:48.000
+color channels, and that could be represented in a three-vector per pixel, and we have some function that simply computes the
+
+00:15:48.000 --> 00:15:54.000
+The distance in color space between two pixels of the two different colors.
+
+00:15:54.000 --> 00:16:00.000
+So in this case, if we assign pixels only to 3D vectors of colors
+
+00:16:00.000 --> 00:16:07.000
+You can think of a 3D parameter space, right? A 3D space where each color
+
+00:16:07.000 --> 00:16:14.000
+And is located to one particular position in that RGB color space
+
+00:16:14.000 --> 00:16:17.000
+So we can now look at all pixels
+
+00:16:17.000 --> 00:16:35.000
+and see where they are located in that RGB color space. And we can try to identify if you try to identify pixels that are closely related, what we would need to do is we would need to separate clusters, so both basically those regions
+
+00:16:35.000 --> 00:16:49.000
+individual pixels with very similar, maybe not identical colors bundle in clusters, and where the clusters are different enough from other clusters representing other colors
+
+00:16:49.000 --> 00:17:01.000
+So we would need to be able to find identify these clusters and separate these clusters and the pixels group in these clusters. And this principle
+
+00:17:01.000 --> 00:17:09.000
+principles that are based on that idea are called segmentation by clustering. I'll show you a few examples in a minute
+
+00:17:09.000 --> 00:17:23.000
+So the functions that we can use to, or the parameters that we can use to compare pixels can be, of course, more sophisticated than three-dimensional. It can be, for example, color
+
+00:17:23.000 --> 00:17:27.000
+plus an XY coordinate if you want to
+
+00:17:27.000 --> 00:17:34.000
+understand that pixels are only correlated not only if they have the same color, but if they're also close to each other
+
+00:17:34.000 --> 00:17:44.000
+So in this case, our parameter space would already become five-dimensional. We have RGB and an XY coordinate that parameterizes a pixel
+
+00:17:44.000 --> 00:17:57.000
+And we would, of course, also need a function that is able to compute the distance in that five dimensional parameter space to compare two pixels in similarity.
+
+00:17:57.000 --> 00:18:14.000
+So let's assume we have that function. The question is, how do we carry out clustering? And the simplest way of doing this is to use a classical clustering approach that you might know from your algorithms class, which is called k-means clustering
+
+00:18:14.000 --> 00:18:22.000
+So, K-means clustering is very simple. I explain you how this works from a general point of view
+
+00:18:22.000 --> 00:18:35.000
+So K and K means stands for K clusters that you want to find. So in this case, you already assume that you know the number of clusters that are present in an image
+
+00:18:35.000 --> 00:18:40.000
+And with that fixed number of clusters
+
+00:18:40.000 --> 00:18:45.000
+With that fixed k number of clusters, you start your algorithm
+
+00:18:45.000 --> 00:18:58.000
+And this algorithm will always identify k clusters, not less, not more. So that one limitation of this, obviously, is that you need to have an idea how many clusters you're looking for.
+
+00:18:58.000 --> 00:19:07.000
+So what happens in k-means is let's assume in 2D you have some entries in your parameter space. We have basically
+
+00:19:07.000 --> 00:19:16.000
+two parameters here, let's say X and Y coordinates, you're only trying to find similarities based on spatial neighborhood
+
+00:19:16.000 --> 00:19:21.000
+So what happens in K-means is, let's say
+
+00:19:21.000 --> 00:19:25.000
+You identify, you define k to be two
+
+00:19:25.000 --> 00:19:31.000
+is that it starts to randomly choose K
+
+00:19:31.000 --> 00:19:44.000
+potential cluster centers, K potential positions in your parameter space randomly at the beginning, because you have no clue where your clusters are. So your first choice must be random
+
+00:19:44.000 --> 00:19:48.000
+Right, so let's say you choose randomly this position
+
+00:19:48.000 --> 00:19:56.000
+As your cluster, as your potential cluster center and this position. And again, initially, this is done randomly
+
+00:19:56.000 --> 00:19:59.000
+So what happens now is you simply
+
+00:19:59.000 --> 00:20:10.000
+Based on the greedy choice, you take your distance function, which in this example is simply the geometric distance between your cluster center and another point
+
+00:20:10.000 --> 00:20:15.000
+You simply compute these distances and assign those points
+
+00:20:15.000 --> 00:20:22.000
+to those cluster centers that are closest. So you might end up with this kind of assignment
+
+00:20:22.000 --> 00:20:24.000
+Initially, right?
+
+00:20:24.000 --> 00:20:30.000
+So once you have done this, you take all assigned points
+
+00:20:30.000 --> 00:20:36.000
+Those points that have been assigned to a cluster, and compute the center of gravity
+
+00:20:36.000 --> 00:20:43.000
+And that is basically the average position of all of these points. And that updates your center
+
+00:20:43.000 --> 00:20:56.000
+of the cluster. So you actually get a new cluster center here, and here the center of gravity looks quite different. Maybe it's somewhere here when you update it, so there's no longer exist
+
+00:20:56.000 --> 00:21:01.000
+And then you keep on doing this again. You basically go through all of your
+
+00:21:01.000 --> 00:21:08.000
+your points in your parameter space, and assign those points to the nearest
+
+00:21:08.000 --> 00:21:11.000
+Now, updated cluster centers
+
+00:21:11.000 --> 00:21:19.000
+And then you maybe get new assignments right? So maybe this guy here is now assigned to this cluster center.
+
+00:21:19.000 --> 00:21:23.000
+You keep on doing this iteratively in this loop
+
+00:21:23.000 --> 00:21:31.000
+Until your cluster centers do not change anymore in position or change very little. There might be a little bit of noise.
+
+00:21:31.000 --> 00:21:33.000
+And once you're done
+
+00:21:33.000 --> 00:21:46.000
+You have found your optimal k clusters in this case k equal to clusters. You have the assignment of each point to do to those clusters.
+
+00:21:46.000 --> 00:22:01.000
+So this is what k-means does. It has several advantages and disadvantages. Advantage is very simple. It's relatively fast. Disadvantage is we need to know K. And the second disadvantage is
+
+00:22:01.000 --> 00:22:18.000
+Because it relies on random selections at the beginning, it's not deterministic, right? So every time you run it again, you will get maybe different… a different outcome, because your seed points, your initial seed points, are randomly chosen
+
+00:22:18.000 --> 00:22:34.000
+So if you apply k-means now to images, yeah, so again, the only thing that you need to do here is you need to come up with a function that allows you to correlate to pixels that tells you if two pixels are similar or not
+
+00:22:34.000 --> 00:22:44.000
+Not binary, right? It gives you a value that tells you how much similarity you have. But if you have this function, you can run for clustering this k-means algorithm
+
+00:22:44.000 --> 00:22:50.000
+And it gives you a segmentation. So here you actually see segmentation based on color
+
+00:22:50.000 --> 00:22:57.000
+where you choose, you start with K being 2. That means it tries to group
+
+00:22:57.000 --> 00:23:15.000
+Those pixels only in two main color segments, and that's the result. If you increase K, you see that actually we get more and more clusters, and we can represent more and more colors with that as well. So the assignment will become more and more difficult
+
+00:23:15.000 --> 00:23:20.000
+But of course, more and more precise if you're interested in a
+
+00:23:20.000 --> 00:23:26.000
+detailed segmentation in color space of your image
+
+00:23:26.000 --> 00:23:41.000
+So the problem with these clustering in general, with these clustering approaches is usually these kind of scenarios where this is again just an example for a two-dimensional parameter space. So let's assume just XY coordinates
+
+00:23:41.000 --> 00:23:43.000
+Where you have
+
+00:23:43.000 --> 00:23:50.000
+points that belong together being read and some other points that belong together being blue here
+
+00:23:50.000 --> 00:23:53.000
+And if you try to cluster these
+
+00:23:53.000 --> 00:24:03.000
+correctly, you will have issues, right? Because there is, if you think about, say, bounding boxes that cluster them, there is a certain overlap
+
+00:24:03.000 --> 00:24:10.000
+In the clusters that you can find where you have difficulties on finding
+
+00:24:10.000 --> 00:24:12.000
+unique assignments
+
+00:24:12.000 --> 00:24:27.000
+So once you do this kind of clustering in your clusters overlap at the end, you will have problems with uniquely identifying points with parameters that are in the overlap overlapping region. You don't know, are they belonging
+
+00:24:27.000 --> 00:24:34.000
+to the one or the other cluster because they are in the overlapping region
+
+00:24:34.000 --> 00:24:39.000
+So these are usually problems that we have with clustering in general.
+
+00:24:39.000 --> 00:24:44.000
+In particular, also with k-means, of course, right?
+
+00:24:44.000 --> 00:24:59.000
+Okay, so here's another example for k-means just for another image, and it actually shows you the segmentation that is being done with more or with less, with a larger or with a smaller K
+
+00:24:59.000 --> 00:25:13.000
+And where you can also see the boundary of clusters where the objective function that correlates to pixels does not only contain color information, but also the spatial neighborhood. So same color
+
+00:25:13.000 --> 00:25:21.000
+is our pixel with same colors only correlated if it's close to another pixel of same color.
+
+00:25:21.000 --> 00:25:25.000
+And that's why you see a spatial segmentation here as well.
+
+00:25:25.000 --> 00:25:27.000
+So the larger
+
+00:25:27.000 --> 00:25:33.000
+The more precise, of course, your segmentation is
+
+00:25:33.000 --> 00:25:36.000
+So this is one example. This is
+
+00:25:36.000 --> 00:25:50.000
+An example for segmentation by clustering. So we use clustering clustering algorithms to solve the segmentation problem in one classical algorithm is the k-means algorithm
+
+00:25:50.000 --> 00:25:56.000
+Another option for segmentation is to do segmentation using graphs
+
+00:25:56.000 --> 00:26:06.000
+So you can think of that you represent your image as a big, fully connected graph
+
+00:26:06.000 --> 00:26:10.000
+Where each graph node is one pixel
+
+00:26:10.000 --> 00:26:15.000
+So each pixel becomes one graph node, or one node in your graph
+
+00:26:15.000 --> 00:26:19.000
+And the edges between those graph nodes
+
+00:26:19.000 --> 00:26:36.000
+is basically what your objective function delivers. Yeah, it basically tells you how closely are these two pixels, for example, related, or how closely are these 2 pixels are related. If I'm looking at these edges. So these edges are weighted, and the weights is basically the
+
+00:26:36.000 --> 00:26:47.000
+the way it's A here is telling you how closely are those pixels related based on your objective function. So how similar are those pixels?
+
+00:26:47.000 --> 00:26:51.000
+And if you compute that correlation
+
+00:26:51.000 --> 00:26:58.000
+Between each pixel pair in the image, you end up with a fully connected weighted graph
+
+00:26:58.000 --> 00:27:05.000
+And now the question is, how do we carry out segmentation? What is the graph
+
+00:27:05.000 --> 00:27:09.000
+algorithm, or what's the algorithm that uses graphs
+
+00:27:09.000 --> 00:27:13.000
+for solving the segmentation problem
+
+00:27:13.000 --> 00:27:28.000
+So I mentioned already a couple of classical algorithms here with their names. So some are using graph eigenvectors, some apply graph cutting or yeah, graph cutting with variation of graph cutting
+
+00:27:28.000 --> 00:27:38.000
+Without going into the details of these methods, I would explain you the main principle now, okay? And that is based on
+
+00:27:38.000 --> 00:27:43.000
+processing graphs that represent your images in that way
+
+00:27:43.000 --> 00:27:53.000
+So first of all, you might remember from your algorithms course that you can represent these graphs as a matrix
+
+00:27:53.000 --> 00:28:02.000
+So this matrix sometimes called affinity matrix. And this is just a matrix that stores basically
+
+00:28:02.000 --> 00:28:06.000
+All pixels in rows and columns
+
+00:28:06.000 --> 00:28:22.000
+or represents all pixels and rows and columns, and the coefficients in that matrix are basically the weights. So the matrix here, these affinity matrix. If you have n pixels in your image is n by n
+
+00:28:22.000 --> 00:28:33.000
+And it correlates with the coefficients, basically all pixels. So it's basically storing all of these weights of these affinity matrices are matrix representations
+
+00:28:33.000 --> 00:28:42.000
+of these connected graphs, and it's full. It's basically complete complete matrix, because you have a fully connected graph
+
+00:28:42.000 --> 00:28:56.000
+So we are trying to process now for solving that segmentation problem, this matrix to find a solution and explain you how this is done using eigenvectors. We actually talked about eigenvectors already, I think two weeks ago
+
+00:28:56.000 --> 00:29:01.000
+Well, last week, I don't remember. I think two weeks ago
+
+00:29:01.000 --> 00:29:08.000
+And I explained to you what the main idea is. I think we talked about it in the machine learning class when we talked about
+
+00:29:08.000 --> 00:29:14.000
+principal components in general and that we can use eigenvalue decomposition
+
+00:29:14.000 --> 00:29:22.000
+for finding principal components of in data, and that is actually the same thing we are trying to do here.
+
+00:29:22.000 --> 00:29:25.000
+So if you think about
+
+00:29:25.000 --> 00:29:34.000
+How those weights, how those coefficients of a group of pixels should look like that you think
+
+00:29:34.000 --> 00:29:36.000
+form a strong cluster
+
+00:29:36.000 --> 00:29:50.000
+Then maybe you come up with that description that I have here. So let's say you pick a group of pixels in your image, and just to find out, is that selection good or not
+
+00:29:50.000 --> 00:29:55.000
+Do they form a strong cluster? What you would look for is
+
+00:29:55.000 --> 00:30:09.000
+Are they closely related among the group of pixels? Are they strongly related to the other pixels in the same cluster that I selected, and do they fit well to the cluster?
+
+00:30:09.000 --> 00:30:19.000
+And that statement, that is something that we have to formulate mathematically in terms of being able to optimize this
+
+00:30:19.000 --> 00:30:25.000
+So the idea is we just pick a group of pixels and we need to find out now
+
+00:30:25.000 --> 00:30:40.000
+Is that a good selection or not? And that cannot be done by just comparing two pixels with our objective function, right? Because I need to compare each pixel with each other pixel inside that cluster and come up with a statement, okay.
+
+00:30:40.000 --> 00:30:43.000
+Overall, that selection is pretty good
+
+00:30:43.000 --> 00:30:52.000
+So I cannot do this just by looking at two individual pixels. So how can we mathematically formulate this?
+
+00:30:52.000 --> 00:31:05.000
+And that actually, at the end of the day, will lead us to a principal component analysis. Again, basically by the eigenvector decomposition of the affinity matrix
+
+00:31:05.000 --> 00:31:13.000
+Okay, so this is what I'm showing you here. Let's say we have this affinity matrix A, which represents our graph
+
+00:31:13.000 --> 00:31:17.000
+And let's say we come up with a vector
+
+00:31:17.000 --> 00:31:24.000
+And a vector of n coefficients if our matrix is n by n
+
+00:31:24.000 --> 00:31:37.000
+That basically does this assignment to our cluster that we want to form in the simplest way you can think of that W is a binary vector
+
+00:31:37.000 --> 00:31:48.000
+Every time you have a 1 in that vector, that means that corresponding pixel is part of the selected cluster. If it's zero, it's not part of the selected cluster.
+
+00:31:48.000 --> 00:31:56.000
+So with that vector W, we can make a selection, right? So again, we have as many
+
+00:31:56.000 --> 00:32:06.000
+coefficients in that vector as we have pixels, and we just make a binary assignment, yes or no, saying, okay, that pixel is part, that pixel is not part of the cluster
+
+00:32:06.000 --> 00:32:12.000
+But instead of this binary decision, we can of course make a
+
+00:32:12.000 --> 00:32:24.000
+basically a softer decision, right? So we can say that pixel is maybe 95% part of the cluster, and that pixel is maybe 10% part of the cluster. So, actually, the coefficients
+
+00:32:24.000 --> 00:32:34.000
+In the vector w are not binary, but they are basically numbers between 0 and 1, telling us how likely is
+
+00:32:34.000 --> 00:32:39.000
+A particular pixel part of a wrong… of a strong cluster
+
+00:32:39.000 --> 00:32:50.000
+So let's say we have this vector. We can come up with it manually. We just make a manual assignment by
+
+00:32:50.000 --> 00:32:53.000
+Assigning those weights and the coefficients
+
+00:32:53.000 --> 00:33:01.000
+Then we can use this equation to find out if our selection was good or not. So actually, this equation
+
+00:33:01.000 --> 00:33:02.000
+Mathematically
+
+00:33:02.000 --> 00:33:08.000
+does exactly what we what we formulated verbally here
+
+00:33:08.000 --> 00:33:12.000
+What happens is, first of all, we multiply
+
+00:33:12.000 --> 00:33:16.000
+Our assignment vector to the affinity matrix
+
+00:33:16.000 --> 00:33:27.000
+And then we multiply from the right-hand side the assignment vector again to the result. And if you know the assignment, the multiplication here results in a vector
+
+00:33:27.000 --> 00:33:35.000
+If you multiply this by the ordinal vector, we end up with a scalar value, which is called lambda in this case.
+
+00:33:35.000 --> 00:33:45.000
+So the outcome, if you want to think about what the outcome of the first multiplication is, this is basically the association of a pixel
+
+00:33:45.000 --> 00:33:50.000
+to a cluster, right? And if I have made this association
+
+00:33:50.000 --> 00:34:07.000
+If I multiply now with that second matrix, or with that second vector, then I actually compute the affinity of all the clustered or the selected pixels within one cluster
+
+00:34:07.000 --> 00:34:14.000
+So if that number at the end is high, then obviously the vector that I defined
+
+00:34:14.000 --> 00:34:23.000
+was good. So my selection of pixels that I think belong to a strong cluster was a good selection.
+
+00:34:23.000 --> 00:34:37.000
+If that value is low, then obviously my selection was bad. I have to come up with a better assignment. And again, the assignment is done by coming up with those contribution weights in the weight vector.
+
+00:34:37.000 --> 00:34:40.000
+So if you look at this
+
+00:34:40.000 --> 00:34:48.000
+Then I guess you understand mathematically from two weeks ago when we talked about eigenvector decomposition
+
+00:34:48.000 --> 00:34:54.000
+what that actually is, right? You can reshape this equation to this equation
+
+00:34:54.000 --> 00:34:59.000
+And what that equation says, okay, if you have a matrix, let's call it A,
+
+00:34:59.000 --> 00:35:02.000
+If I multiply this by a vector
+
+00:35:02.000 --> 00:35:11.000
+And the result is exactly the same vector, same direction. It can only change in length, right? It can be shorter or longer
+
+00:35:11.000 --> 00:35:24.000
+Then, actually, if we have this condition, then these vectors w are called eigenvectors of that matrix A, right? So this, we are looking for eigenvectors in this case
+
+00:35:24.000 --> 00:35:31.000
+And obviously the value lambda are the corresponding eigenvalues.
+
+00:35:31.000 --> 00:35:46.000
+So having understood this simply means for computing clusters or for computing best assignments for strong clusters, we have to carry out an eigenvector decomposition on A
+
+00:35:46.000 --> 00:35:52.000
+And that gives me a list of eigenvectors together with the eigenvalues
+
+00:35:52.000 --> 00:36:05.000
+And we can sort them based on the eigenvalue strength. So the eigenvector which is doesn't an assignment in W that has the the largest eigenvalue
+
+00:36:05.000 --> 00:36:08.000
+Represent your strongest cluster
+
+00:36:08.000 --> 00:36:23.000
+And the eigenvalue of the second sorry the eigenvector of the second highest eigenvalue represents your second strongest cluster and so on. So by carrying out an eigenvector decomposition
+
+00:36:23.000 --> 00:36:34.000
+To the affinity matrix, we can start clustering with the little problem. If I, for example, look for the strongest cluster and the second strongest cluster, there's some overlap.
+
+00:36:34.000 --> 00:36:43.000
+Right? There might be some overlapping contributions in the first eigenvector as well as in the second
+
+00:36:43.000 --> 00:36:47.000
+eigenvector, and now the question is, in these overlaps
+
+00:36:47.000 --> 00:36:58.000
+To which cluster do I assign those pixels, right? So it's actually similar issue as we have seen here, right? So we have to do something in addition
+
+00:36:58.000 --> 00:37:10.000
+to just eigenvector decomposition. That's not the full story for solving a segmentation or clustering problem using graph eigenvectors
+
+00:37:10.000 --> 00:37:20.000
+So the full story is actually to build a little algorithm around eigenvector decomposition that helps us to resolve these overlaps
+
+00:37:20.000 --> 00:37:24.000
+So that is what happens. We take
+
+00:37:24.000 --> 00:37:37.000
+We compute our affinity matrix. and we carry out eigenvector decomposition. So we get a list of eigenvectors with their corresponding eigenvalues. We sort them
+
+00:37:37.000 --> 00:37:41.000
+And then we take the eigenvector
+
+00:37:41.000 --> 00:37:45.000
+That corresponds to the largest eigenvalue
+
+00:37:45.000 --> 00:37:50.000
+And we take exactly now those weights from that eigenvector
+
+00:37:50.000 --> 00:37:58.000
+And assign the corresponding pixels to the first cluster
+
+00:37:58.000 --> 00:38:06.000
+But we now do not take the second eigenvector, the second strongest eigenvector to find the second cluster
+
+00:38:06.000 --> 00:38:11.000
+What we now do is we take those already assigned
+
+00:38:11.000 --> 00:38:15.000
+points from the first eyeing vector
+
+00:38:15.000 --> 00:38:27.000
+and zero out their coefficients in the affinity matrix. So every pixel that has been assigned already to a cluster is zeroed out
+
+00:38:27.000 --> 00:38:28.000
+In A.
+
+00:38:28.000 --> 00:38:39.000
+And then we keep on doing this again. So with this updated matrix A that has no pixels anymore, no contribution of pixels that have been already assigned
+
+00:38:39.000 --> 00:38:54.000
+to a cluster, we try for the remaining pixels now find again the strongest eyeing vector with the highest eigenvalue, and that gives me the second cluster. We make the assignment, we zero out assigned points
+
+00:38:54.000 --> 00:39:05.000
+Get a new matrix, and we repeat. We keep on repeating this until A is empty. And that is how clustering by graph eigenvectors is done.
+
+00:39:05.000 --> 00:39:07.000
+So, question in the chat.
+
+00:39:07.000 --> 00:39:13.000
+Isn't this clustering tech? Yeah, PCA is principal component analysis and that is what
+
+00:39:13.000 --> 00:39:19.000
+eigenvector decomposition is, right? So this is Pca
+
+00:39:19.000 --> 00:39:24.000
+It's also called eigenvector decomposition.
+
+00:39:24.000 --> 00:39:33.000
+The shape of A is, if you have n pixels, yeah, then A is n by n is a square matrix
+
+00:39:33.000 --> 00:39:37.000
+Yeah, because you associate every pixel by
+
+00:39:37.000 --> 00:39:42.000
+Every… every other pixel. So you have an affinity
+
+00:39:42.000 --> 00:39:47.000
+For every pixel pair in the image. And of course, the affinity of
+
+00:39:47.000 --> 00:39:56.000
+pixel to itself is zero, right? So it's a minimum minimal distance in this case
+
+00:39:56.000 --> 00:40:00.000
+Okay, so this is relatively simple
+
+00:40:00.000 --> 00:40:09.000
+By searing out points, do you mean that those pixels present
+
+00:40:09.000 --> 00:40:14.000
+Yeah, if you, in your example, if you choose in your first round
+
+00:40:14.000 --> 00:40:25.000
+Your first iteration in this loop, if you choose pixels number one, three and five to be part of your first cluster because they have very strong
+
+00:40:25.000 --> 00:40:33.000
+coefficients in the first eigenvector and the strongest eigenvector that you get if you make that decision.
+
+00:40:33.000 --> 00:40:37.000
+Then you take basically out the entire rows and columns
+
+00:40:37.000 --> 00:40:44.000
+of the affinity matrix that belong to pixels 1, 3, and 5.
+
+00:40:44.000 --> 00:40:56.000
+We can, instead of, you know, instead of taking them out, you can also zero them out. But I think taking them out and reshaping the matrix by really removing the columns and the
+
+00:40:56.000 --> 00:41:05.000
+And the rows of those pixels that are already gone is probably more efficient.
+
+00:41:05.000 --> 00:41:07.000
+Okay.
+
+00:41:07.000 --> 00:41:11.000
+So this is clustering by graph eigenvectors
+
+00:41:11.000 --> 00:41:21.000
+And these two clustering methods that I explained to you before, so this graph based approach and
+
+00:41:21.000 --> 00:41:34.000
+Clustering k-means clustering approach. They make no assumption about the clusters themselves. They make no assumption about how big the clusters are or if they should have a particular shape or so
+
+00:41:34.000 --> 00:41:47.000
+But if you notice, if you have some additional information about the clusters you're looking for, then you can actually come up with much more efficient clustering approaches.
+
+00:41:47.000 --> 00:41:50.000
+Rather than those general approaches.
+
+00:41:50.000 --> 00:41:59.000
+So one option that you can think of is that maybe you are trying to find those pixels in an image
+
+00:41:59.000 --> 00:42:14.000
+that are located on a particular geometric shape. For example, lines right? So if you want to find out all lines, all pixels that belong on the same line in an image. So your geometric constraint is
+
+00:42:14.000 --> 00:42:25.000
+Pixels must be located on the same line, but you can also think about other geometric constraints, for example, pixels are located on the same circle, or something like this. So if you have some
+
+00:42:25.000 --> 00:42:36.000
+Some information about how the cluster should look like that you're interested in, then we can apply segmentation techniques that are in general called segmentation by fitting
+
+00:42:36.000 --> 00:42:49.000
+Fitting means that the choice of your segmentation of your segments should fit to the expectations of segments you want to find. In this case, lines
+
+00:42:49.000 --> 00:43:03.000
+So finding lines in an image is not so easy as it sounds, right? So you want to find basically all pixels that are located on all sorts of straight lines on the same line in an image.
+
+00:43:03.000 --> 00:43:20.000
+And the basic idea of such approaches is to carry out a transformation from image space to some parameter space. So we did talk about image transformations already before. We have seen how to transform images from
+
+00:43:20.000 --> 00:43:35.000
+like a spatial domain space where your image is described by X, Y coordinates of pixels into frequency domain where your images are described now by frequencies in a spectrum
+
+00:43:35.000 --> 00:43:51.000
+And we use transformations like the Fourier transformation and inverse Fourier transformation to go forth and back. Something similar we have here now. So we need to transform our images from spatial domain. So where pixels are encoded
+
+00:43:51.000 --> 00:44:00.000
+In X and Y parameters, we have X here and y here into some parameter domain that is different
+
+00:44:00.000 --> 00:44:11.000
+And parameters here that we choose depend on the type of segments we try to find. If we try to find lines
+
+00:44:11.000 --> 00:44:20.000
+Then we can try to represent lines in 2D with two parameters. So this is one option you can think of
+
+00:44:20.000 --> 00:44:33.000
+Any line in 2D can be represented by two parameters like the radius, the distance from the origin, r, and say the angle relative to some
+
+00:44:33.000 --> 00:44:40.000
+Basis, right? X in the X axis in this case. So these 2 parameters alone
+
+00:44:40.000 --> 00:44:51.000
+Make a line unique, assuming that your line is always perpendicular to this vector. So you can use these 2 numbers, R and theta
+
+00:44:51.000 --> 00:44:57.000
+to describe any line in 2D space, even if that line is infinite long
+
+00:44:57.000 --> 00:45:01.000
+and has an infinite number of points on it
+
+00:45:01.000 --> 00:45:03.000
+Okay.
+
+00:45:03.000 --> 00:45:06.000
+Question
+
+00:45:06.000 --> 00:45:08.000
+Okay.
+
+00:45:08.000 --> 00:45:17.000
+So this is our parameter space into which we try to transform those pixels in spatial domain
+
+00:45:17.000 --> 00:45:25.000
+toward, in this case, is called half-domain, because the transformation we are carrying out here is called half
+
+00:45:25.000 --> 00:45:26.000
+transform.
+
+00:45:26.000 --> 00:45:33.000
+So we are looking for this kind of transformation, half transform the guy who came up with this idea is called Hough
+
+00:45:33.000 --> 00:45:45.000
+That's why this space is called Half Space, but the half space does not necessarily have to have these two parameters. This is only an example for
+
+00:45:45.000 --> 00:45:51.000
+Looking for lines. If you think about a half transformation that works for circles in 2D
+
+00:45:51.000 --> 00:46:03.000
+Then, I guess you need more than these two parameters. You would maybe need distance to the origin and maybe a radius. Yeah, so two parameters still
+
+00:46:03.000 --> 00:46:08.000
+In this case. But actually two parameters doesn't work. It's the distance
+
+00:46:08.000 --> 00:46:18.000
+The angle and the radius. So you actually for parameterizing circles, you need three parameters already, and you have space would become three-dimensional.
+
+00:46:18.000 --> 00:46:35.000
+Okay, let's take… let's stick with lines again and let's use these two parameters. That's actually the equation that you can use for finding every pixel on that line that's located at R and Teta
+
+00:46:35.000 --> 00:46:48.000
+And again, every line in 2D space has its individual R and teta, making sure this always perpendicular. You get actually different R and a different theta for a different line
+
+00:46:48.000 --> 00:46:55.000
+So it's unique. Every R and theta combination gives you uniquely one line in 2D space.
+
+00:46:55.000 --> 00:47:10.000
+So how do we do the transformation now from image space from spatial domain where pixels are encoded with X, Y coordinates into this line space parameterization where the two coordinates we are looking at
+
+00:47:10.000 --> 00:47:14.000
+Teta and R
+
+00:47:14.000 --> 00:47:24.000
+So here's an example. This is just an image. And the first thing we do is we remove all pixels that are not possibly located on a line.
+
+00:47:24.000 --> 00:47:40.000
+And that's those pixels that are located in uniform regions, right? So a pixel here in the center or pixel here can certainly not be located on the line, because it's surrounded by the same colored pixels, so there is no gradients here, no
+
+00:47:40.000 --> 00:47:45.000
+that could possibly indicate it's located on a line
+
+00:47:45.000 --> 00:47:59.000
+So the first thing is we apply an edge detector. We can use our Sobel operator. Remember, that's what we used for detecting edges that filters out those pixels at high gradient edges
+
+00:47:59.000 --> 00:48:06.000
+to be left. All other pixels in uniform regions are taken out. So we get a binary mask
+
+00:48:06.000 --> 00:48:22.000
+After thresholding, for example, that tells me in pretty much an exact way which pixel is located on an edge. But what I don't know is that all of these pixels are located on the same edge, on the same line
+
+00:48:22.000 --> 00:48:32.000
+While those pixels are located on the same but another line. So we need now to carry out that transformation from
+
+00:48:32.000 --> 00:48:47.000
+Still special domain, even after edge detection, we still are looking at an image, right? Every pixel has an XY coordinate into line space, into our half space, where the 2D the 2 dimensions are
+
+00:48:47.000 --> 00:48:50.000
+In this case, R and Theta
+
+00:48:50.000 --> 00:48:55.000
+So the way it works is we go through every pixel
+
+00:48:55.000 --> 00:49:00.000
+that is left in our after our edge detection, we only visit those edge pixels
+
+00:49:00.000 --> 00:49:08.000
+And we now determine all possible lines on which an edge pixel could be located
+
+00:49:08.000 --> 00:49:11.000
+So let's pick this guy here
+
+00:49:11.000 --> 00:49:23.000
+This guy could be located on this edge, it could be located on this edge, it could be located on this edge, could be located on this edge, and so on. There's a finite number of edges simply because our
+
+00:49:23.000 --> 00:49:39.000
+resolution in our half space is also finite, right? So we have a discrete. We have discrete steps in Teta changes and R changes. And if these are, if you have a finite number of steps, that means
+
+00:49:39.000 --> 00:49:52.000
+If you have a finite resolution here that basically means we have also a finite number of possible lines that potentially can pass through the same point in space.
+
+00:49:52.000 --> 00:50:07.000
+So for all those lines that are now available for one that could be potentially a crossing line to that particular point in special domain
+
+00:50:07.000 --> 00:50:11.000
+We simply increment a counter
+
+00:50:11.000 --> 00:50:19.000
+In our line space. So again, line space would have these 2 parameters say are here and tet are here.
+
+00:50:19.000 --> 00:50:34.000
+So if I select one of these lines, I know the corresponding theta and R values. I go to the corresponding position in my line space and increase a counter. Initially, I start with the line space to be all zero, right?
+
+00:50:34.000 --> 00:50:38.000
+But every time I find a line
+
+00:50:38.000 --> 00:50:52.000
+that could potentially cross a selected edge pixel. I just go to the corresponding coordinate, and the coordinate now is a an R and tetacordinate, and I increase the counter
+
+00:50:52.000 --> 00:50:55.000
+So that is what I actually do
+
+00:50:55.000 --> 00:51:03.000
+For every edge pixel that is left here. And what I end up with at the end of the day is something like this
+
+00:51:03.000 --> 00:51:09.000
+So not sure if you can see this in Zoom very well. You actually see some
+
+00:51:09.000 --> 00:51:18.000
+Some curved structures here with certainly areas that are highlighted. So actually where your counter
+
+00:51:18.000 --> 00:51:31.000
+as what is being visualized here is the counter, right? So if you have a high counter, it's dark. If you have a… if you have a low counter, it's dark. When you have a high counter, it's bright. You can actually see those
+
+00:51:31.000 --> 00:51:48.000
+those places where you obviously have a high counter value. And if you apply thresholding to this now and select those places that have a high counter entry, the corresponding R and teta coordinates
+
+00:51:48.000 --> 00:51:57.000
+give you the lines that most likely cross through your edges in your image. Yeah, and depending on your threshold that you choose.
+
+00:51:57.000 --> 00:52:13.000
+You might… you might be still a little bit fuzzy. That means you don't get a single line for a single edge, but maybe multiple, and they vary slightly in the parameters, simply because you did not pick a single spot here, but maybe
+
+00:52:13.000 --> 00:52:22.000
+Some close neighborhood that have similar high counters. And that's why you get multiple lines.
+
+00:52:22.000 --> 00:52:32.000
+So, the line space looks like scans of MI. It's similar, but it's still a bit different. So
+
+00:52:32.000 --> 00:52:48.000
+MRI scans, when you do tomographic projection is a similar idea, right? You basically get these senoids in an MRI or CT scan. Same thing. You basically measure
+
+00:52:48.000 --> 00:52:59.000
+along a line, what's the absorption of X-ray until when it goes through a body and detects basically a sensor on the other side
+
+00:52:59.000 --> 00:53:12.000
+So this information, when you actually rotate your X-ray and sensor, you get basically parameter space in two dimensions, right? So one is the dimension of the
+
+00:53:12.000 --> 00:53:15.000
+ray that you shoot
+
+00:53:15.000 --> 00:53:20.000
+Along your sensor array, and the other one is the rotation of your sensor.
+
+00:53:20.000 --> 00:53:32.000
+So you get a similar representation, maybe a two-dimensional representation that give you similar appearance here. The parameters are different, of course, yeah, because you have
+
+00:53:32.000 --> 00:53:40.000
+In this case, a ray position along your sensor and the rotation of your whole sensor
+
+00:53:40.000 --> 00:53:48.000
+And the goal is, from this senoid representation, basically
+
+00:53:48.000 --> 00:53:59.000
+To go back into this world and reconstruct the image that gives you the attenuation of X-ray radiation at every single position in 2D space.
+
+00:53:59.000 --> 00:54:11.000
+It's similar though, but it's a different transformation, but it has in this case also two parameters. So here the idea is to get basically lines detected
+
+00:54:11.000 --> 00:54:13.000
+While in
+
+00:54:13.000 --> 00:54:18.000
+Basically, in X-ray data, when you do
+
+00:54:18.000 --> 00:54:23.000
+image reconstruction, you're interested in reconstructing the attenuation
+
+00:54:23.000 --> 00:54:33.000
+Basically, the intensity or the density of every single point in an image that absorbs X-ray radiation
+
+00:54:33.000 --> 00:54:36.000
+But definitely related.
+
+00:54:36.000 --> 00:54:53.000
+Okay, so this is how we can detect lines, right? Using half transformation. And this is just an example for segmentation, simply because you're grouping pixels together with the condition, they must be located on the same
+
+00:54:53.000 --> 00:55:01.000
+On the same geometric structure. And in this example, they have to be located on the same line. So this is another
+
+00:55:01.000 --> 00:55:10.000
+Option for segmentation with constraints. Yes, you know something about your segment, and that is, okay, your segments have to be lines
+
+00:55:10.000 --> 00:55:21.000
+and can be used for line estimation in images. But that idea of Hive Transform, you can extend right to more dimensions, to different shapes
+
+00:55:21.000 --> 00:55:24.000
+and so on. You just have to
+
+00:55:24.000 --> 00:55:29.000
+to uniquely describe your constrained shapes
+
+00:55:29.000 --> 00:55:37.000
+in a parameter space. And then you have to follow the same principle to basically map
+
+00:55:37.000 --> 00:55:43.000
+From spatial domain space into this parameter space
+
+00:55:43.000 --> 00:55:46.000
+And then you can start looking for
+
+00:55:46.000 --> 00:56:00.000
+high counts in the parameter space, so basically for the statistical likeliness of your shape being present at a particular parameter constellation in your image. So that's the basic idea.
+
+00:56:00.000 --> 00:56:08.000
+Okay, enough model-based segmentation. Let's take a quick look at how this is done
+
+00:56:08.000 --> 00:56:10.000
+On a learning basis, right?
+
+00:56:10.000 --> 00:56:14.000
+So I showed you this already. So from
+
+00:56:14.000 --> 00:56:30.000
+From what you know so far, at least from my lecture here, I assume you understand the principles of machine learning. You understand a bit about feature extraction. We talked about CNNs and how in principle they work for extracting features
+
+00:56:30.000 --> 00:56:41.000
+So with that knowledge, and if you try to come up with ideas on how to learn, how to do segmentation, not coming up with a model, right?
+
+00:56:41.000 --> 00:56:44.000
+Not with an equation or an algorithm
+
+00:56:44.000 --> 00:56:46.000
+But you want to learn how to do it
+
+00:56:46.000 --> 00:56:49.000
+Then, I guess
+
+00:56:49.000 --> 00:56:58.000
+simplest idea you can come up with is, okay, I produce training data. So I have images, and I have ground truth segments.
+
+00:56:58.000 --> 00:57:01.000
+And if I have enough of these
+
+00:57:01.000 --> 00:57:07.000
+you know, I can think about what is the, like, a neural network model
+
+00:57:07.000 --> 00:57:12.000
+that I can use for achieving segmentation
+
+00:57:12.000 --> 00:57:28.000
+For learning how to do this, from training data. Okay, so your input is just an RGB image and your output is a segmentation mask where each color in this case, in reality is represented by an identifier
+
+00:57:28.000 --> 00:57:37.000
+So say this is 0 representing all pixels have the value 0, because they represent the segment of of of a class
+
+00:57:37.000 --> 00:57:39.000
+zero, and here we have
+
+00:57:39.000 --> 00:57:55.000
+pixels all with ones representing class one and two and three and so on. So this is the outcome, and you have lots of training data that give me the correlation between RGB images and the segmentation masks
+
+00:57:55.000 --> 00:57:57.000
+So the simplest thing
+
+00:57:57.000 --> 00:58:00.000
+You can think of is
+
+00:58:00.000 --> 00:58:16.000
+Okay, I use a CNN for that, right? So input is an image RGB and you know I just do what we talked about. We just do convolution. We do max pooling downscaling, and we keep on repeating this
+
+00:58:16.000 --> 00:58:25.000
+And what that's supposed to do is it should learn those filter kernels on the way
+
+00:58:25.000 --> 00:58:28.000
+In each conf layer
+
+00:58:28.000 --> 00:58:41.000
+are good for solving the segmentation tasks. So when we talked about CNNs before and training CNNs, we always use the example for classification, right? So the end
+
+00:58:41.000 --> 00:58:52.000
+Your CNN was always a fully connected layer that takes the last CNN layer, which is relatively small because we will
+
+00:58:52.000 --> 00:59:10.000
+Keep on downsampling it such that the input is overseeable in terms of parameters. You pass this into a fully connected layer for carrying out classification. And that gives you my loss, that gives you the loss, right? If your classification was right
+
+00:59:10.000 --> 00:59:15.000
+Your loss is low if your classification was wrong, the loss is high
+
+00:59:15.000 --> 00:59:20.000
+So we train those kernel weights
+
+00:59:20.000 --> 00:59:25.000
+Based on a classification task. Right? So what it learns is how to
+
+00:59:25.000 --> 00:59:28.000
+classify objects in an image
+
+00:59:28.000 --> 00:59:44.000
+But we would not be able with that idea to learn how to do segmentation because we learned already that classification is not the same thing as classification. So we need to learn how to make an assignment on a per pixel basis
+
+00:59:44.000 --> 00:59:51.000
+To one of the classes that I have in my training data.
+
+00:59:51.000 --> 00:59:52.000
+So
+
+00:59:52.000 --> 01:00:01.000
+What you're not having here is an MLP, right, that takes the last layer and makes some
+
+01:00:01.000 --> 01:00:16.000
+class, some some classification in terms of one number like in classification that tells you, okay, what I see here is of class one of class 2, of class 3 up to a certain confidence
+
+01:00:16.000 --> 01:00:24.000
+But what your goal is, you need to make an assignment, right, of pixels belonging to a particular class.
+
+01:00:24.000 --> 01:00:34.000
+So the reason why this idea is not good, at least if you stop at this level, is one obvious reason already
+
+01:00:34.000 --> 01:00:37.000
+Your input images
+
+01:00:37.000 --> 01:00:41.000
+have a completely different resolution
+
+01:00:41.000 --> 01:00:46.000
+Then, the last layers of your CNN, the last conf layers of your CNN
+
+01:00:46.000 --> 01:00:56.000
+So there's already resolution mismatch in this particular idea. It makes no sense. Obviously
+
+01:00:56.000 --> 01:00:59.000
+makes the sense for other reasons
+
+01:00:59.000 --> 01:01:03.000
+Either to go with a classical CNN
+
+01:01:03.000 --> 01:01:08.000
+Like that. So there is actually no way with this to learn segmentation.
+
+01:01:08.000 --> 01:01:13.000
+So of course, you can just use this as a front end
+
+01:01:13.000 --> 01:01:16.000
+For extracting important features
+
+01:01:16.000 --> 01:01:22.000
+And then you come up with some… something else afterwards to use these extracted features
+
+01:01:22.000 --> 01:01:35.000
+For doing some segmentation on top. But the question is, what is that? So is that a model? Are you using this only for feature extraction? Then you apply some model later on for doing the segmentation
+
+01:01:35.000 --> 01:01:42.000
+Yeah, so obviously this is not fully cooked idea. The next idea you could have
+
+01:01:42.000 --> 01:01:45.000
+To avoid the problem
+
+01:01:45.000 --> 01:01:53.000
+that we have different resolutions here. So your input is of much higher resolution than your last conf layer
+
+01:01:53.000 --> 01:02:08.000
+is to simply forget about the max pooling and downsampling right when we talked about Cnn's we said, you keep on doing convolution max pooling down sampling convolution max pooling down sampling. Okay, but we don't have to do
+
+01:02:08.000 --> 01:02:13.000
+Max pooling part and downsampling part. We can only do convolution
+
+01:02:13.000 --> 01:02:25.000
+And if you do that, then obviously we are not downscaling. That means the input image has the same resolution, spatial resolution than the output
+
+01:02:25.000 --> 01:02:40.000
+Yeah, so here we have H times W, which is the image resolution times 3, which is RGB. And here we have basically H times W where the values that you get are your class values for the prediction
+
+01:02:40.000 --> 01:02:44.000
+But every layer now has
+
+01:02:44.000 --> 01:02:47.000
+the same spatial resolution
+
+01:02:47.000 --> 01:03:03.000
+Actually, in principle, that would work, but it's very inefficient because you have to you know that convolution is really a performance killer, right? So you have every time you have to carry out convolution, it's really very, very expensive computationally
+
+01:03:03.000 --> 01:03:13.000
+And if you have to do convolution on many layers with many kernels that all have a high resolution, that's not going to be very efficient.
+
+01:03:13.000 --> 01:03:21.000
+And that is why you come up with an even better idea that combines these two
+
+01:03:21.000 --> 01:03:23.000
+principles
+
+01:03:23.000 --> 01:03:25.000
+We actually do
+
+01:03:25.000 --> 01:03:36.000
+A CNN. In a classical way, we keep on convolving the top max pooling and down sampling as we discussed
+
+01:03:36.000 --> 01:03:42.000
+But then, once we have our lowest resolution conflayers
+
+01:03:42.000 --> 01:03:48.000
+We keep on inverting this thing again. We basically upsample
+
+01:03:48.000 --> 01:03:53.000
+And con… and carry out convolution. So in the first part
+
+01:03:53.000 --> 01:04:09.000
+This part is sometimes called encoder, and this part is called the decoder, and obviously what we are looking at here is an auto encoder. I guess most of you know what autoencoders are, but I'm explaining you here the reason why autoencoders actually
+
+01:04:09.000 --> 01:04:15.000
+are quite efficient for solving or for learning segmentation is
+
+01:04:15.000 --> 01:04:26.000
+First of all, we make sure that input and output have the same spatial resolution. So your RGB images have exactly the same number of pixels than the predicted segmentation masks
+
+01:04:26.000 --> 01:04:31.000
+So every pixel has its individual segmentation class.
+
+01:04:31.000 --> 01:04:37.000
+But to be efficient, and also to be efficiently trained
+
+01:04:37.000 --> 01:04:45.000
+We cannot deal in all of these layers with the same high spatial resolution
+
+01:04:45.000 --> 01:04:47.000
+With down sample
+
+01:04:47.000 --> 01:04:54.000
+In the classical way, using convolution max pooling, downsampling, and we upsample
+
+01:04:54.000 --> 01:04:56.000
+From here
+
+01:04:56.000 --> 01:05:06.000
+The question is on NP carry out convolution, of course, in between. And the question is, how do we do the upsampling, downsampling is clear
+
+01:05:06.000 --> 01:05:12.000
+After max pooling, how to downsample an image, I just leave every second pixel out or something like that.
+
+01:05:12.000 --> 01:05:17.000
+But how do we do upsampling and convolution on that side
+
+01:05:17.000 --> 01:05:30.000
+And that is where we need this transposed convolution idea that I explained to you two weeks ago already for, right? So we talked about convolution
+
+01:05:30.000 --> 01:05:45.000
+We talked about deconvolution and we talked about transposed convolution, and two weeks ago, I explained to you how this works. So you might want to revisit this lecture on details. But I also told you this is being used
+
+01:05:45.000 --> 01:05:49.000
+For upsampling in CNNs
+
+01:05:49.000 --> 01:05:59.000
+So, what you end up with, this architecture here is an autoencoder. And what you are going to learn. So obviously you can now
+
+01:05:59.000 --> 01:06:07.000
+compute a loss right? So we can actually compare the predicted segmentation masks
+
+01:06:07.000 --> 01:06:12.000
+With a ground truth segmentation mask that we have in the training data set
+
+01:06:12.000 --> 01:06:19.000
+And from that we can compute a loss because they have the same per pixel loss, right? Because they have the same resolution.
+
+01:06:19.000 --> 01:06:25.000
+So what we actually learn when minimizing this loss
+
+01:06:25.000 --> 01:06:31.000
+is, of course, the filter kernel weights in all of these layers here
+
+01:06:31.000 --> 01:06:37.000
+But also, all the filter kernel weights in the layers here, right? That actually have to deal
+
+01:06:37.000 --> 01:06:45.000
+with straited transpose convolution, while actually here we have strided convolution
+
+01:06:45.000 --> 01:06:54.000
+So we learn all of these filter kernel weights to minimize the loss in our predicted segmentation.
+
+01:06:54.000 --> 01:06:57.000
+And that is why these autoencoders
+
+01:06:57.000 --> 01:07:04.000
+are good for learning how to do segmentation.
+
+01:07:04.000 --> 01:07:07.000
+With a limit, right? There is
+
+01:07:07.000 --> 01:07:14.000
+Of course, still very simple. They are much more sophisticated models that you can come up with which do segmentation better
+
+01:07:14.000 --> 01:07:18.000
+But at least the simplest kind of
+
+01:07:18.000 --> 01:07:29.000
+Network architecture that you can come up with is such a such an auto encoder, right? And I hope you understand how it's being trained
+
+01:07:29.000 --> 01:07:34.000
+So it's the number of unique segments in the input learned
+
+01:07:34.000 --> 01:07:40.000
+I'm not sure what that means, but what it learns is what you actually
+
+01:07:40.000 --> 01:07:45.000
+have in your mask, right? So if in your training data
+
+01:07:45.000 --> 01:07:59.000
+Your training data is an RGB image plus a ground truth mask. It will learn how to convert your RGB image into that ground truth mask, whatever you encode into the ground truth mask
+
+01:07:59.000 --> 01:08:10.000
+So if you encode in that ground truth mask only numbers that correspond to the same classes, you end up with semantic segmentation
+
+01:08:10.000 --> 01:08:12.000
+Right?
+
+01:08:12.000 --> 01:08:29.000
+So this is basically what an auto encoder does. That's why you can use it for all sorts of things, not only for segmentation, right? You can also use it for denoising. For example, if your input image and your output image, if your input image is a noisy image and your output image is a noise-free image
+
+01:08:29.000 --> 01:08:40.000
+You can also learn how to do denoising, and that has nothing to do with segmentation. It's certainly not the most efficient architecture for demoising. There are better ones
+
+01:08:40.000 --> 01:08:45.000
+But that is what an autoencoder in principle does. It learns how to map one image into another.
+
+01:08:45.000 --> 01:08:55.000
+And in this case, it actually maps basically to a segmentation mask that you define
+
+01:08:55.000 --> 01:09:08.000
+Okay, so there's a problem here with this idea still. It's of course very simple, but it has a principle problem, and that has to do with the fact that we downsample here
+
+01:09:08.000 --> 01:09:19.000
+So at that point, we end up with really low resolution features that are extract or the other way around. We extract features in very low resolution conf layers
+
+01:09:19.000 --> 01:09:36.000
+And from here on, we just try to learn how to upsample this again. So this is what the kernel weights do here. They try to learn how to, you know, take these low resolution features and upsample them in the most efficient way
+
+01:09:36.000 --> 01:09:41.000
+But the problem, the principal problem is that if you have lost
+
+01:09:41.000 --> 01:09:48.000
+details already, while downsampling, it's really hard to learn
+
+01:09:48.000 --> 01:10:05.000
+how to recover them from upsampling. Yeah, it's of course not as extreme, but you can think of taking an image and downsampling it, and then upsampling it using some sort of nearest neighbor interpolation or linear interpolation
+
+01:10:05.000 --> 01:10:21.000
+You can get more pixels, but you might not get the details back that were in your original image. So, of course, with a CNN, this is better because you can learn from the training data how to fill in details, but you cannot learn this perfectly
+
+01:10:21.000 --> 01:10:29.000
+And that is why when you use simple, what we call unconnected autoencoders, so these classical autoencoder structures
+
+01:10:29.000 --> 01:10:48.000
+If you use this for segmentation, you get predicted segmentation marks that are sometimes very fuzzy, so they're not showing small details, right? And that is because you're actually downsampling to a relatively small resolution feature space
+
+01:10:48.000 --> 01:10:53.000
+And then you try only to learn how to upsample from here
+
+01:10:53.000 --> 01:11:00.000
+A better way to overcome this is to change your autoencoder a little bit
+
+01:11:00.000 --> 01:11:12.000
+And by introducing skip connections. A skip connection is really simple. You see your autoencoder again here. This is the encoder part, the decoder part
+
+01:11:12.000 --> 01:11:22.000
+And what you're doing now is you basically for connected auto encoder, which is called a UNET
+
+01:11:22.000 --> 01:11:28.000
+is you basically take the output
+
+01:11:28.000 --> 01:11:32.000
+of your corn flares in the encoder
+
+01:11:32.000 --> 01:11:44.000
+And pass them as an input, you actually concatenate them to the tensor in the decoder layer on the same level
+
+01:11:44.000 --> 01:11:48.000
+Right? So the output here
+
+01:11:48.000 --> 01:11:55.000
+is actually concatenated to the tensor on the encoder part.
+
+01:11:55.000 --> 01:12:00.000
+And this idea is called skip connections. And these skip connections actually
+
+01:12:00.000 --> 01:12:06.000
+help to preserve details when you actually learn how to
+
+01:12:06.000 --> 01:12:19.000
+Yeah, how to actually predict your segmentation loss. So instead of getting these kind of fuzzy segmentation masks, you get segmentation masks that preserve details, and that is
+
+01:12:19.000 --> 01:12:28.000
+achieved by using these skip connections.
+
+01:12:28.000 --> 01:12:45.000
+Yeah, it learns basically. So the question is what does the latin space learn here? As you can imagine, we talked about this already when we talked about CNNs. It's all about feature extraction, right? So your conf layers
+
+01:12:45.000 --> 01:12:59.000
+contain the most important feature information of your image at multiple scales. And that is what your latent space learns. Yeah, what's the most important
+
+01:12:59.000 --> 01:13:01.000
+features
+
+01:13:01.000 --> 01:13:03.000
+in the image
+
+01:13:03.000 --> 01:13:14.000
+That is what your latent space is if you look at the con flares only, right? There. And basically in the decoder, you learn how to upsample this.
+
+01:13:14.000 --> 01:13:22.000
+how to use these most important features, but to bring in also details again.
+
+01:13:22.000 --> 01:13:32.000
+So maybe it's a little bit difficult to explain this visually, but maybe it learns that features of cars
+
+01:13:32.000 --> 01:13:36.000
+Which you are interested in segmenting
+
+01:13:36.000 --> 01:13:51.000
+are always very similar, like maybe an image of a car is more like a, you know, the aspect ratio is more like same height and width or something like this, while the aspect ratio of people in features is more long than
+
+01:13:51.000 --> 01:13:59.000
+then white. So this is the kind of feed, the important features that you learn probably in the Latin space
+
+01:13:59.000 --> 01:14:10.000
+So it learns about what are the most important features to distinguish segments of class one from segments of class two.
+
+01:14:10.000 --> 01:14:20.000
+And the decoder upsamples it to an appropriate spatial resolution.
+
+01:14:20.000 --> 01:14:32.000
+Okay, but it's a bit difficult to explain what is… that's why I gave you the link at the, you know, at the beginning of the class to this paper, because this really well, I think, explains
+
+01:14:32.000 --> 01:14:35.000
+You know, what
+
+01:14:35.000 --> 01:14:49.000
+neural networks really learn. And why this is indeed understandable what they learn, even if you actually visualize the conflare responses, as we did last time, it looks a bit
+
+01:14:49.000 --> 01:14:55.000
+You know, you can't understand it, but actually they are
+
+01:14:55.000 --> 01:14:57.000
+They are actually learning in
+
+01:14:57.000 --> 01:15:07.000
+Yeah, in a way that we can understand what they… what they learn. But the paper that I gave you at the beginning is not focused on segmentation problems. Again, this is only, you know.
+
+01:15:07.000 --> 01:15:25.000
+What's the loss function that you use to train the weights in such an autoencoder? And that is based on segment… that's based on the segmentation task here, and not on the classification task, but you can come up with all sorts of other classes which changes your loss function.
+
+01:15:25.000 --> 01:15:30.000
+But the principal statement, I think, of this paper at the beginning is the same
+
+01:15:30.000 --> 01:15:41.000
+So there is a strategy in these neural networks on how to learn those features for a particular task. And that strategy you can understand. It's not something
+
+01:15:41.000 --> 01:15:45.000
+so complicated that you don't understand what's going on.
+
+01:15:45.000 --> 01:15:58.000
+So I recommend to to look at this paper, even if you don't understand every single detail. I think you will understand the big picture. And it has actually quite good illustrations. It actually shows you
+
+01:15:58.000 --> 01:16:04.000
+images of conflers of a pre-trained network to actually see
+
+01:16:04.000 --> 01:16:15.000
+What the responses of these conf layers are when you pass in an input image, and you know what the structure is in the conflayers to identify for classification, for example.
+
+01:16:15.000 --> 01:16:18.000
+for classification tasks
+
+01:16:18.000 --> 01:16:26.000
+these particular objects. So I thought it was pretty interesting in particular because of the visualizations
+
+01:16:26.000 --> 01:16:29.000
+because it makes a bit more clear
+
+01:16:29.000 --> 01:16:34.000
+What actually these CNNs learn
+
+01:16:34.000 --> 01:16:39.000
+Okay, here's a small finish up question
+
+01:16:39.000 --> 01:16:42.000
+The question is, if you look at
+
+01:16:42.000 --> 01:16:52.000
+what that last step does, here's a little agenda that explains you what these little arrows means. It's, you know, convolution steps value
+
+01:16:52.000 --> 01:17:07.000
+copy and crop max pooling. Then you have up convolution is our trends transpose convolution step. But there's one thing here which you sometimes find
+
+01:17:07.000 --> 01:17:13.000
+In CNNs, which does a convolution with a 1 by 1 filter kernel. And that makes
+
+01:17:13.000 --> 01:17:17.000
+Probably no sense, right? At least at the first glance
+
+01:17:17.000 --> 01:17:24.000
+So you remember how convolution works right? We have a filter kernel of, say, 3 by 3
+
+01:17:24.000 --> 01:17:27.000
+And you basically compute a weighted
+
+01:17:27.000 --> 01:17:35.000
+some of the contributions of underlying pixels, and that's how convolution works, but if your filter kernel is only one by one
+
+01:17:35.000 --> 01:17:38.000
+Got it. Should do nothing, right?
+
+01:17:38.000 --> 01:17:40.000
+Can anybody
+
+01:17:40.000 --> 01:17:42.000
+Without looking at the next slide.
+
+01:17:42.000 --> 01:17:53.000
+I give an explanation why your last step here is actually a one by one convolution or convolution by one by one filter kernel.
+
+01:17:53.000 --> 01:17:59.000
+Yes. So it basically combines the channels. In your last layer, you have
+
+01:17:59.000 --> 01:18:05.000
+In this case, you can not read this like 64 different
+
+01:18:05.000 --> 01:18:15.000
+responses of 64 different filter kernels that you have learned. And at some point you want to reduce the dimensionality
+
+01:18:15.000 --> 01:18:21.000
+from 64 input channels to maybe two channels, because that separates
+
+01:18:21.000 --> 01:18:37.000
+your two classes, for example, and for dimensionality reduction, actually, I have that answer already here. That is actually what it does. It does not really do a convolution, but it's compatible to your CNN that does convolution at every single
+
+01:18:37.000 --> 01:18:41.000
+layer, but what it actually does is at every single pixel
+
+01:18:41.000 --> 01:18:48.000
+It combines the channels basically throughout the different layers.
+
+01:18:48.000 --> 01:18:58.000
+It reduces dimensionalities. For example, in this example from 64 to 2 at the end of the day.
+
+01:18:58.000 --> 01:19:12.000
+So this concludes basically what I wanted to share with you in terms of segmentation deadline. I cannot delete for some reason. Do you have any questions?
+
+01:19:12.000 --> 01:19:17.000
+There will be an assignment, there will be an assignment on segmentation
+
+01:19:17.000 --> 01:19:34.000
+That will be the next assignment that you, I guess, have already or will get very soon. And in that assignment you can play with segmentation from a practical point of view. It will be on feature extraction and segmentation. So next week we'll talk about optical flow
+
+01:19:34.000 --> 01:19:44.000
+being continued. So this is about motion, right? So we have to understand how motion is represented in computer vision. And then we talk about object detection
+
+01:19:44.000 --> 01:19:49.000
+So, if you have no more questions, then thank you very much for attending and
+
+01:19:49.000 --> 01:19:52.000
+I've done a bit early today
+
+01:19:52.000 --> 01:19:54.000
+Okay, thank you very much.
+
+01:19:54.000 --> 01:20:03.000
+Bye-bye
+

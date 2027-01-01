@@ -1,0 +1,2105 @@
+WEBVTT
+
+00:00:06.000 --> 00:00:12.000
+So, welcome back to computer vision. I hope you can hear and see me.
+
+00:00:12.000 --> 00:00:18.000
+And some one of you lets me know in the chat if that is okay.
+
+00:00:18.000 --> 00:00:32.000
+Okay, thank you very much. So the topic today is feature extraction. And we talked about basically machine learning basics last time, fundamentals in computer vision, and we have looked at
+
+00:00:32.000 --> 00:00:39.000
+various types of machine learning approaches, in particular CNNs
+
+00:00:39.000 --> 00:00:41.000
+In the course of computer vision
+
+00:00:41.000 --> 00:00:48.000
+Today we basically revisit this again, but with a special context, and that's feature extraction today.
+
+00:00:48.000 --> 00:01:05.000
+So this is where we are in the course, talking about feature extraction, and then we go on with a bit more higher level principles. But I think feature extraction is very fundamental to understand what's going on here, not only to know how models are used
+
+00:01:05.000 --> 00:01:13.000
+So before we start, I would like to offer you the option to participate in a research challenge
+
+00:01:13.000 --> 00:01:19.000
+I do this usually every semester. This is in parallel, and in addition
+
+00:01:19.000 --> 00:01:22.000
+To your assignments as an option
+
+00:01:22.000 --> 00:01:38.000
+So the way it works is if you think you are basically the assignments are too easy for you, because we have all sorts of different students here, some with no computer vision background, some with computer vision background, and those assignments are basically
+
+00:01:38.000 --> 00:01:50.000
+Doing a trade-off between, you know, being not too difficult and not too easy. But for those of you who find these assignments too easy
+
+00:01:50.000 --> 00:01:57.000
+Because you have already computer vision background. For those of you, these research challenges are
+
+00:01:57.000 --> 00:01:58.000
+offered
+
+00:01:58.000 --> 00:02:03.000
+So it's basically a small research project that you can do
+
+00:02:03.000 --> 00:02:07.000
+And you can submit your results to me
+
+00:02:07.000 --> 00:02:17.000
+And you will be able to get extra points for your lab grade. So basically the research assignment, the research challenge, if you succeed
+
+00:02:17.000 --> 00:02:33.000
+will give you up to 25% in addition to whatever you get from your assignments. So this is equivalent to one full assignment. You get this on top, so you can either leave out one assignment, or you can do this in additional
+
+00:02:33.000 --> 00:02:47.000
+To improve your grade. Yeah, so this is how it works. I give you some more details in a minute, but just quickly, what this is about. I actually showed you this this idea already last time
+
+00:02:47.000 --> 00:03:05.000
+Basically, a computer vision system that is able to detect and track insects in the wild, so not under control conditions where you actually look at very tiny, fast moving insects in complex environments like forest or other or other vegetations
+
+00:03:05.000 --> 00:03:16.000
+So this is what we are doing, and I showed you this result also. This is basically the result from a signal processing step that we get
+
+00:03:16.000 --> 00:03:34.000
+that gives you flight trails in a single image. That's the color-coded part that you see here, encoding motion. So we have actually I show you this in the next slide, we have two different types of channels to encode motion. One is a value channel that indicates how strong motion
+
+00:03:34.000 --> 00:03:48.000
+is at a particular time and instance, and the channel that you're seeing here, which is color coding information, is actually the time at what
+
+00:03:48.000 --> 00:03:55.000
+a particular motion happens. So the color coding going from, I think, blue to red here means
+
+00:03:55.000 --> 00:04:11.000
+The basically the color coding is the time channel, and you can see where the insect was at a particular amount of time. So what you're seeing here is encoding motion, and we integrate over a certain duration this motion with a special
+
+00:04:11.000 --> 00:04:15.000
+Image processing with a special signal processing technique
+
+00:04:15.000 --> 00:04:17.000
+to make a flight
+
+00:04:17.000 --> 00:04:20.000
+paths of insect visible
+
+00:04:20.000 --> 00:04:35.000
+But you see also some clutter in the background, and that's motion from the vegetation in the background. You can actually see when particular leaves or other parts of vegetation move during time, and you can actually also see which direction they move and how quick
+
+00:04:35.000 --> 00:04:37.000
+Thanks.
+
+00:04:37.000 --> 00:04:50.000
+And one aspect here is to be able to separate the insect motion from the motion in the background. So we need to do some segmentation
+
+00:04:50.000 --> 00:05:00.000
+And what we can do is this, right? So this is the result that we get after, you know, having vision reasoning method
+
+00:05:00.000 --> 00:05:06.000
+that understands what is, you know, the statistical distribution of
+
+00:05:06.000 --> 00:05:24.000
+Insect motion versus background motion. So if you, if you look at this from from a human point of view, I think it's easy for you to identify those pixels that belong to insect motion trails versus those pixels that belong to vegetation motion
+
+00:05:24.000 --> 00:05:27.000
+Simply because you understand
+
+00:05:27.000 --> 00:05:34.000
+That insect motion is smooth in space and time, right? So you have a smooth trajectory
+
+00:05:34.000 --> 00:05:42.000
+in space, but also in time. So you're looking for continuity here in space and in color coding here, which is time
+
+00:05:42.000 --> 00:05:55.000
+And in the background, when you look at the background motion of the plants, they don't share this pattern. They don't share this kind of distribution. They are maybe swinging very quickly in a local neighborhood
+
+00:05:55.000 --> 00:06:00.000
+And that is how, by looking at this, you can actually
+
+00:06:00.000 --> 00:06:16.000
+distinguish between those parts that belong to insect motion and background motion, and so can vision reasoning, right? So vision reasoning understands this very efficiently comes up with very good results. The problem is it's not fast. You cannot do this
+
+00:06:16.000 --> 00:06:22.000
+And very, very quickly, because for reasoning, you need some time
+
+00:06:22.000 --> 00:06:23.000
+So
+
+00:06:23.000 --> 00:06:38.000
+Your research challenge, if you want to accept this, is to implement a segmentation method. Of course, a deep learning based segmentation method. You don't even have to try with model-based approaches
+
+00:06:38.000 --> 00:06:47.000
+That allows you to separate background motion from insect motion in each image.
+
+00:06:47.000 --> 00:06:54.000
+So the data that you get from us are different videos. So 10 recordings
+
+00:06:54.000 --> 00:07:01.000
+in 10 different settings, looking at different, you know, insects and vegetation
+
+00:07:01.000 --> 00:07:08.000
+They are all recorded at a relatively high speed at 240 frames per second, so relatively short
+
+00:07:08.000 --> 00:07:11.000
+movies, like, 2 or 3 minutes each
+
+00:07:11.000 --> 00:07:18.000
+And in each recording, you have three different sub-movies, if you wish.
+
+00:07:18.000 --> 00:07:24.000
+And they encode the already pre-processed signal processing part.
+
+00:07:24.000 --> 00:07:41.000
+So one is basically I have to switch here. Wait a minute
+
+00:07:41.000 --> 00:07:49.000
+So, how do I switch back to the mouse
+
+00:07:49.000 --> 00:07:56.000
+Wait a minute, I just restart PowerPoint. Don't know exactly how to switch
+
+00:07:56.000 --> 00:08:02.000
+From the laser pointer back to the mouse, which I need to start the videos
+
+00:08:02.000 --> 00:08:07.000
+Okay, so just… basically, the first channel, which is called TMPV
+
+00:08:07.000 --> 00:08:10.000
+Is this channel that gives you
+
+00:08:10.000 --> 00:08:12.000
+a value
+
+00:08:12.000 --> 00:08:27.000
+Which is a very high if you have no motion in this case, and very low if you have a lot of motion. So the black parts, unfortunately, the video playback here in PowerPoint is not very smooth, but the videos are that you will look at are smooth
+
+00:08:27.000 --> 00:08:42.000
+You can actually see these motion trails, these darker motion trails. That's actually insect motion. And you see a little bit of background variation in the intensities. That's the vegetation that's actually
+
+00:08:42.000 --> 00:08:44.000
+That is basically
+
+00:08:44.000 --> 00:08:56.000
+moving in the wind. So I explained your questions later on. Let me finish explaining the research channel, and then we can basically answer your questions.
+
+00:08:56.000 --> 00:09:11.000
+So this is one channel, TMPV. TMP stands for temporal max pooling. That's the signal processing method. And the V-channel is the value channel indicating the strength of motion. And you can clearly see already there is some
+
+00:09:11.000 --> 00:09:16.000
+trail patterns that are at least smooth in space.
+
+00:09:16.000 --> 00:09:27.000
+The second channel is the time encoding. And of course, all of these videos are synchronized, right? The same frame is the same time. And here you can get these motion trails
+
+00:09:27.000 --> 00:09:43.000
+color-coded and each color represents a particular instance in time. And of course, you see also the color coding in the background as soon as you have movement, as soon as you have motion, it's basically giving you also color coding
+
+00:09:43.000 --> 00:09:58.000
+But you see mainly that you end up with noise in the background, simply because the motion of the background is very, very different from the motion of insect. So this is the two main channels
+
+00:09:58.000 --> 00:10:04.000
+that come from signal processing. And all of these 10 videos that you will find in this link
+
+00:10:04.000 --> 00:10:21.000
+are already pre-processed. You find these two videos per recording, and you find also the multiplication of these 2 channels right? So multiplying these 2 channels suppresses the background motion, because the insect motion is much stronger
+
+00:10:21.000 --> 00:10:26.000
+And that is how you get a little bit of clearer signal.
+
+00:10:26.000 --> 00:10:32.000
+So this is the three signal channels that we provide for a total of 10 different cases.
+
+00:10:32.000 --> 00:10:49.000
+And recorded under different conditions, different background vegetation, different insects. You see, you get insects that are very quick and far away, giving you small trails, but other insects that are relatively close to the camera or
+
+00:10:49.000 --> 00:10:56.000
+Moving very quick. So this is all the different conditions that we get. So each video is about
+
+00:10:56.000 --> 00:10:59.000
+two to three minutes times
+
+00:10:59.000 --> 00:11:10.000
+240 frames per second. You get actually a lot of images from all of these videos. And that you can use to come up with a machine learning based method
+
+00:11:10.000 --> 00:11:22.000
+that learns how to compute a binary mask for each of these frames. So you can decide which of these signal channels are good for your model
+
+00:11:22.000 --> 00:11:34.000
+So which ones have most of the information such that you can train a model to identify those pixels that belong to the background, and those pixels that belong to the insects.
+
+00:11:34.000 --> 00:11:40.000
+It's up to you. You can use all three channels, you can use only one channel, you can use any combination.
+
+00:11:40.000 --> 00:11:55.000
+And what should come out is always a binary mask for the same frame. And that binary mask should be one for those pixels belonging to insects and zero for those pixels that belong to the background
+
+00:11:55.000 --> 00:11:58.000
+So this is the task, right?
+
+00:11:58.000 --> 00:12:14.000
+Everything else is completely up to you. So whatever you use is entirely whatever model you use, whatever you approach you use, whatever approach you use for producing training data from this is completely up to you.
+
+00:12:14.000 --> 00:12:20.000
+What you need to deliver is basically the results basically for
+
+00:12:20.000 --> 00:12:31.000
+the videos that you're using for inference for testing, and they should be representative, not only one, but you have to show it works for all sorts of conditions.
+
+00:12:31.000 --> 00:12:39.000
+You need to provide videos with these binary masks, so we can compare, basically, your mask versus the input signal
+
+00:12:39.000 --> 00:12:50.000
+And you need to produce all reproducible code and trained models so we can reproduce your results and see if you have really achieved this or not.
+
+00:12:50.000 --> 00:12:59.000
+So it's not an option to just upload the views to a vision reasoning model to Gemini and ask for the results, which it certainly will give you.
+
+00:12:59.000 --> 00:13:09.000
+and then provide the results. We need also your code and your trained model to see if you have really done it by yourself.
+
+00:13:09.000 --> 00:13:16.000
+This is relatively high level, right? It's not so easy. And you have to have a little bit of experience, I think
+
+00:13:16.000 --> 00:13:21.000
+in machine learning and training these models to be successful.
+
+00:13:21.000 --> 00:13:35.000
+You have to submit by December 20th and we will only consider working approaches. So don't submit anything that doesn't work really good.
+
+00:13:35.000 --> 00:13:43.000
+If it does not produce proper results, it will be rejected. You will not get any points for this. There's no
+
+00:13:43.000 --> 00:13:53.000
+Just a little bit of points for something that only works a little bit that we don't do. We give you additional points for something that works really good.
+
+00:13:53.000 --> 00:13:56.000
+Up to 25%.
+
+00:13:56.000 --> 00:13:59.000
+And that, again, is equivalent to one full assignment
+
+00:13:59.000 --> 00:14:13.000
+Okay, this is the research channel and I'm open for question. First question who's in, is there any literature we can use for this project? No, you don't need any literature because this is
+
+00:14:13.000 --> 00:14:23.000
+What I provide, I explained you what you get and what you need to do, and to do literature research, if you don't have already a good background
+
+00:14:23.000 --> 00:14:25.000
+to make a decision
+
+00:14:25.000 --> 00:14:37.000
+In which direction you can go is part of this research channel, a challenge, right? So we do not provide any additional on purpose. We do not provide any additional information here.
+
+00:14:37.000 --> 00:14:43.000
+It's really a challenge. This is something where like the assignments are pretty guided
+
+00:14:43.000 --> 00:14:53.000
+This is not guided, right? You get a problem, and those of you who are really good will come up with a solution.
+
+00:14:53.000 --> 00:14:55.000
+Okay.
+
+00:14:55.000 --> 00:14:58.000
+Any more questions?
+
+00:14:58.000 --> 00:15:07.000
+No, you will not get any feedback. You will submit before December 20th your results and you will get your grade.
+
+00:15:07.000 --> 00:15:18.000
+There is no intermediate feedback that I can't unfortunately do your 500 students if everybody sends me intermediate results
+
+00:15:18.000 --> 00:15:31.000
+in between, and I have to give feedback that doesn't work. And again, it's more like a challenge project, as you have it in other challenges where you also do not get any feedback, but you have to compete later on
+
+00:15:31.000 --> 00:15:35.000
+with other solutions and see if you
+
+00:15:35.000 --> 00:15:37.000
+If you
+
+00:15:37.000 --> 00:15:40.000
+Doing well or not.
+
+00:15:40.000 --> 00:15:52.000
+No, this is on top, so this has nothing to do with the points that you get for your sign. So if you do your four assignments, you get your normal, if you do them all well, you get your 100%.
+
+00:15:52.000 --> 00:16:04.000
+And these 25% you get in addition. So if you don't do this challenge and you only do the assignments, it's the normal way of doing your lab grades
+
+00:16:04.000 --> 00:16:14.000
+But this is just on top. So everybody as an addition can do this to improve your grade or to skip an assignment
+
+00:16:14.000 --> 00:16:20.000
+But you cannot get worse with that. The worst thing that can happen is you don't get any points for this
+
+00:16:20.000 --> 00:16:28.000
+But that still means you can still get a grade of one if you do all your lab assignments well.
+
+00:16:28.000 --> 00:16:41.000
+So, I mean, will we know if we get the points before? Yes, as soon as you submit in December, I need a little bit of time to go through your submissions, right? But as soon as
+
+00:16:41.000 --> 00:16:48.000
+I went to it. You will get your results. And that will be before
+
+00:16:48.000 --> 00:16:59.000
+The lab assignments are done. At least, I guess the last I don't have the schedule in my head until the last lab assignment is done. I try to do this as quick as possible
+
+00:16:59.000 --> 00:17:02.000
+So to give you an idea
+
+00:17:02.000 --> 00:17:09.000
+When I do this each year, it's usually just a handful students that are able to do
+
+00:17:09.000 --> 00:17:19.000
+to do these challenges and submit good results. And it's for me, not too much work to look through the results of a handful submissions
+
+00:17:19.000 --> 00:17:26.000
+I guess it will be similar here, but I try to give you as quick as possible
+
+00:17:26.000 --> 00:17:30.000
+feedback on your… on your results.
+
+00:17:30.000 --> 00:17:34.000
+Can we ask questions concerning the challenge during
+
+00:17:34.000 --> 00:17:38.000
+The deployment, no. And you should do this now
+
+00:17:38.000 --> 00:17:42.000
+Because everybody should have the same
+
+00:17:42.000 --> 00:17:58.000
+The same, you know, starting point. I don't want to give some of you more hints than others. Of course, you can ask me if you don't understand the data or something like this, but I think this is something that you can ask me already now
+
+00:17:58.000 --> 00:18:10.000
+Or at least maybe within the next couple of days when you looked at these videos, if you have problems understanding what the videos show or if you
+
+00:18:10.000 --> 00:18:15.000
+Basically, everything I said already now is
+
+00:18:15.000 --> 00:18:28.000
+Should be enough for getting started. But if you have still some issues with understanding the data, I can answer this, but not beyond what I have told you already now
+
+00:18:28.000 --> 00:18:31.000
+Okay, so it's really a challenge
+
+00:18:31.000 --> 00:18:38.000
+And you have to consider this as a challenge. It's not an easy problem. It's advanced
+
+00:18:38.000 --> 00:18:52.000
+And I'm pretty sure you will not go along with standard models that are out of the box. So don't try to use SAM or anything like this. This is with that data not going to work. I think you need to train something
+
+00:18:52.000 --> 00:19:07.000
+Your own model. But if you look at the signal that you see here compared to say training some other segmentation model, this is relatively easy. So it's a relatively constrained
+
+00:19:07.000 --> 00:19:10.000
+distribution of data that you have to learn.
+
+00:19:10.000 --> 00:19:15.000
+But I'm pretty sure it will not be part of a standard
+
+00:19:15.000 --> 00:19:22.000
+Segmentation model, right? Because this is very, very different data
+
+00:19:22.000 --> 00:19:25.000
+You cannot work in teams. So this is
+
+00:19:25.000 --> 00:19:31.000
+Per student only, you get only one grade for one person, one submission
+
+00:19:31.000 --> 00:19:35.000
+Okay, can we ask questions?
+
+00:19:35.000 --> 00:19:45.000
+I think I… I read all the comments now, or did I miss anything? If I missed anything, please let me know.
+
+00:19:45.000 --> 00:19:58.000
+Yeah, of course, I will… for those of you who just see this in the recording and then have questions when you look at the data, I will answer this. But again, not beyond what I have explained here. I will not give hints
+
+00:19:58.000 --> 00:20:11.000
+on what you could do, and I will not give you intermediate feedback if things are good or not, if it's in the right direction or not. This is really a research challenge, and not a lab-assigned
+
+00:20:11.000 --> 00:20:20.000
+You don't need to present it. If you submit your results and your code and we get this to work, right? So then I think
+
+00:20:20.000 --> 00:20:39.000
+And we can give you a grade for based on your results and your… and your code and your model, but if you have problems getting your stuff to work, then either you are rejected, or if it's only a little question, then we contact you and maybe ask for help to get it working. But you should really try to
+
+00:20:39.000 --> 00:20:42.000
+prepare your submission such that we can really
+
+00:20:42.000 --> 00:20:50.000
+Verify it, yeah, that we can look at your results, compare them, and get your code and your models working.
+
+00:20:50.000 --> 00:20:53.000
+But I think a presentation is not needed.
+
+00:20:53.000 --> 00:21:00.000
+You can, you have to submit through email, right? You have to maybe find something
+
+00:21:00.000 --> 00:21:03.000
+Where you can host the data and
+
+00:21:03.000 --> 00:21:21.000
+Then in larger files, then you might send me a link that where I can download, you know, where I can download all your models and your results, your videos that certainly it's not a good idea to send us email attachments. So you send me a link
+
+00:21:21.000 --> 00:21:40.000
+And in that email, you can maybe explain a little bit what your strategy was, what model you used and how you did it. So we have a little bit of an idea upfront what you're trying to do or what you have done. But I think we will see this when looking at when we look at your code
+
+00:21:40.000 --> 00:21:46.000
+Yeah, but some background information in the email is good, but the presentation is not needed.
+
+00:21:46.000 --> 00:21:52.000
+Okay.
+
+00:21:52.000 --> 00:22:09.000
+But I would come back to each of you who submit something with my feedback in email, but there will be no presentation of all the submissions that happen. What I normally do is when this challenge is over
+
+00:22:09.000 --> 00:22:26.000
+I will present all of you in one of the lectures in January the winning approach. So the one that is that was working best. That doesn't mean that there are some other approaches not as good as the best approach, and still getting good results and some grades
+
+00:22:26.000 --> 00:22:32.000
+We'll be… will be rejected, so it will not normally be only one approach that works
+
+00:22:32.000 --> 00:22:39.000
+But I will present you usually the best approach
+
+00:22:39.000 --> 00:22:49.000
+All the directory of the Google Drive. So I didn't understand that question. All the directory of the Google Drive shared are relevant
+
+00:22:49.000 --> 00:23:00.000
+I think so. So when you click on this link, you will see subfolders and each subfolder is one recording. And if you click in one subfolder, you will find these three videos
+
+00:23:00.000 --> 00:23:09.000
+Plus some text files that you can ignore, but these three videos will be the important
+
+00:23:09.000 --> 00:23:17.000
+data that you can choose from in each of these folders
+
+00:23:17.000 --> 00:23:24.000
+Okay? So it's a real research challenge, I think, and it's a bit more
+
+00:23:24.000 --> 00:23:32.000
+you know, bit higher level than the assignments. Again, we try to always make all of you happy. I know with the assignments
+
+00:23:32.000 --> 00:23:45.000
+Some of you with more experience are not so happy because it's too easy if you make them too complicated, then others of you are not happy because they're too difficult, and that's our trade-off, to have assignments for all of you
+
+00:23:45.000 --> 00:24:00.000
+To be able to get a grade, a positive grade for the lab, but for those of you who like to have a little bit more challenge in in in these these things, this is an option
+
+00:24:00.000 --> 00:24:02.000
+Catherine
+
+00:24:02.000 --> 00:24:10.000
+Are there more than 10 videos? I actually have to open the link myself because I don't remember. There should be 10. Maybe there's more
+
+00:24:10.000 --> 00:24:15.000
+This is when you click on the link
+
+00:24:15.000 --> 00:24:18.000
+This is what you see, and
+
+00:24:18.000 --> 00:24:28.000
+Not counting, it should be 10, yeah, but that's what you see. This is all GoPro. This is recorded with the latest GoPro model, the
+
+00:24:28.000 --> 00:24:40.000
+Mission 1 Pro that can support the frame rate, and if you click in one folder, so each folder is one recording at a different vegetation background with different insects
+
+00:24:40.000 --> 00:24:57.000
+If you click on one, you see the three videos I was talking about. There's also the original RGB video from which these three are computed. If you look at this, I think most of you will not see any insect at all. But if you look at the signal processing part
+
+00:24:57.000 --> 00:25:12.000
+You will see the insect. Actually, these three videos are your option for producing training data. You don't even need to look at this because there is from a signal point of view, nothing that that you can use
+
+00:25:12.000 --> 00:25:28.000
+And you can also ignore these files. This is just a metric that we compute over the videos to indicate motion. So what is important for you are these three videos. And if you look at them, you will see what I have shown you before
+
+00:25:28.000 --> 00:25:33.000
+In the example. Yeah, so this is the multiplied version where you can see
+
+00:25:33.000 --> 00:25:42.000
+Some… some trails, some are easy to see, some are a bit more difficult, because they are behind vegetation and partially occluded.
+
+00:25:42.000 --> 00:25:45.000
+Yeah, we'll see how well
+
+00:25:45.000 --> 00:25:49.000
+your approach does the job
+
+00:25:49.000 --> 00:25:51.000
+Okay.
+
+00:25:51.000 --> 00:26:09.000
+Motion isn't 2D, yeah, so it's just a video and what you need to deliver is a 2D mask. Basically, a video with frames where every frame is a binary mask that has the 2D motion trails segmented.
+
+00:26:09.000 --> 00:26:16.000
+Yeah, if you have not enrolled in the lab, you will not get a grade
+
+00:26:16.000 --> 00:26:32.000
+in the lab. So I these 25 points will not give you any benefit. But you can, of course, participate and submit something if you're interested in this, but you will not get anything out of these 25
+
+00:26:32.000 --> 00:26:36.000
+points if you get them because this is only in addition to
+
+00:26:36.000 --> 00:26:41.000
+the lab points that you get. And if you don't get a grade in the lab.
+
+00:26:41.000 --> 00:26:51.000
+Yeah, this is not this doesn't apply to you, but you're happy. I'm, you know, I'm happy or you're welcome to to participate here
+
+00:26:51.000 --> 00:26:54.000
+Join.
+
+00:26:54.000 --> 00:27:00.000
+I don't know, I joined late, but where's the footage from? Like
+
+00:27:00.000 --> 00:27:03.000
+Did you record that, or… by chance
+
+00:27:03.000 --> 00:27:05.000
+Yeah, we
+
+00:27:05.000 --> 00:27:17.000
+We just recorded it here on the campus last week, so it's basically the remaining insects left that were flying around, just going to arbitrary bushes or forest, turn the camera on and record. That's it.
+
+00:27:17.000 --> 00:27:28.000
+So you would have the equipment to do that, like, in a other semester or something? Because now, or would there be a possibility
+
+00:27:28.000 --> 00:27:35.000
+Yes, of course, we actually have a project that uses the equipment to do this in the next couple of years
+
+00:27:35.000 --> 00:27:42.000
+But that will not help you for this research challenge, because for that challenge, you can only use the data that I provide.
+
+00:27:42.000 --> 00:27:43.000
+So you cannot use
+
+00:27:43.000 --> 00:27:45.000
+And I was just interested
+
+00:27:45.000 --> 00:27:58.000
+Now, if you're interested, just contact me and I give you some more information just to give you an idea what we are doing together with University of Freiburg, we are trying to
+
+00:27:58.000 --> 00:28:12.000
+To detect bark beetle swarms in the wild, to understand how their flight behavior is, if they go to traps, if they go inside the traps or not, so nobody knows, because nobody can
+
+00:28:12.000 --> 00:28:22.000
+detect these insects in the wild under laboratory conditions, yes, but not in the wild. And we can do it in the wild now. So one
+
+00:28:22.000 --> 00:28:25.000
+Research question for biologists is
+
+00:28:25.000 --> 00:28:27.000
+you know, bark beetles
+
+00:28:27.000 --> 00:28:36.000
+If they swarm in spring, so when the temperatures get hotter, they actually leave their
+
+00:28:36.000 --> 00:28:43.000
+trees in big swarms and infect other trees, and people want to understand that swarming behavior, but you need to see it.
+
+00:28:43.000 --> 00:29:00.000
+to to understand it and also to understand if bark beetles enter traps. So biologists have traps in the forest where they catch the bark beetles, and based on what they catch and count, they can estimate
+
+00:29:00.000 --> 00:29:14.000
+You know, how many are flying around, but they are very unsure if those bark beetles that approach the traps really go inside or just turn around and fly away. And that we can visualize now
+
+00:29:14.000 --> 00:29:22.000
+So this is the kind
+
+00:29:22.000 --> 00:29:23.000
+That's
+
+00:29:23.000 --> 00:29:24.000
+biology related research we are doing with this technology. So we have the equipment to do this. Yeah.
+
+00:29:24.000 --> 00:29:36.000
+That's very interesting. I did something similar with bees because I had a hive and as I'm interested in that, I always used to
+
+00:29:36.000 --> 00:29:48.000
+video them and record them to collected a lot of footage and did some stuff in the Botanic garden, but it's interesting to do that with 240.
+
+00:29:48.000 --> 00:29:49.000
+frames
+
+00:29:49.000 --> 00:30:03.000
+Yeah, send me a camera. We have actually B footage from Freiburg. They have a big research installation on the roof of the university building where they want to find out they have different beehives with different structures, and they want to find out
+
+00:30:03.000 --> 00:30:22.000
+Do the bees prefer particular structures like irregular holes or regular holes and these kind of things? And they have 10 cameras recording the bees over three years, 24 hours a day. So they have a lot of video data and we process this data now because they can also not see the bees in the
+
+00:30:22.000 --> 00:30:30.000
+In the video recordings, we process this now with our method to actually do this analysis. So we do bees also
+
+00:30:30.000 --> 00:30:33.000
+But please
+
+00:30:33.000 --> 00:30:34.000
+Yeah, Pete
+
+00:30:34.000 --> 00:30:35.000
+Yeah, you mentioned a bus time, Professor. I reckon. Yeah
+
+00:30:35.000 --> 00:30:45.000
+These are relatively simple, because that big right? And bark beetles are just like 5 millimeters. It's a bit more challenging
+
+00:30:45.000 --> 00:30:52.000
+The insects you see here, I don't know what that is. It's all sorts of things that were flying around, from small to large ones
+
+00:30:52.000 --> 00:31:01.000
+But just look at the videos and look at the RGB videos, and you will see what I mean. In the RGB, you will see nothing
+
+00:31:01.000 --> 00:31:07.000
+Because all the motion, even with 240 frames per second, is lost in motion blur
+
+00:31:07.000 --> 00:31:17.000
+You see, even when you zoom in and stop, you will see nothing. But in this data, you can see it. But still the one challenge is
+
+00:31:17.000 --> 00:31:19.000
+To remove the background
+
+00:31:19.000 --> 00:31:23.000
+Because in the temporal data
+
+00:31:23.000 --> 00:31:34.000
+If you have the time information, we can also understand things like velocity, acceleration, and so on, like more about the flight patterns and not only counting
+
+00:31:34.000 --> 00:31:36.000
+Or see where they go.
+
+00:31:36.000 --> 00:31:55.000
+That's why we need to have a robust method for understanding what's background motion. It has to work in the wild. When you have wind and other dynamic changes which are not flight patterns. But the flight patterns are very distinct. And if you think about data distribution
+
+00:31:55.000 --> 00:31:57.000
+That should be easy to
+
+00:31:57.000 --> 00:32:11.000
+distinguish and actually vision reasoning when we talk about vision reasoning, you will understand more what that is. Can do it very, very easy. So it gives you very good results, but it's just not very fast.
+
+00:32:11.000 --> 00:32:13.000
+Thank you.
+
+00:32:13.000 --> 00:32:26.000
+So there's more… if you have more questions about this general project, you can send me an email. Maybe I'll skip over these questions now to continue with the lecture
+
+00:32:26.000 --> 00:32:33.000
+We always look for students working on these projects. We have students working on this project
+
+00:32:33.000 --> 00:32:37.000
+So if you're more interested in the general
+
+00:32:37.000 --> 00:32:39.000
+My research just sent me an email
+
+00:32:39.000 --> 00:32:55.000
+And again, for, say, the next couple of days, for those of you, to give those of you also a chance to just see this in recording in the next couple of days, if you have questions about the data for this research challenge, also send me an email
+
+00:32:55.000 --> 00:33:00.000
+And I'll answer it, but I will not give you any hints
+
+00:33:00.000 --> 00:33:02.000
+Okay
+
+00:33:02.000 --> 00:33:04.000
+That is the research challenge
+
+00:33:04.000 --> 00:33:10.000
+And we're coming back to, I think, a very essential topic in computer vision
+
+00:33:10.000 --> 00:33:16.000
+at least in that part of computer vision that is mainly about scene understanding
+
+00:33:16.000 --> 00:33:19.000
+Where we try to understand
+
+00:33:19.000 --> 00:33:26.000
+how in computer vision approaches we can mimic what happens in our visual perception system.
+
+00:33:26.000 --> 00:33:38.000
+And we started to talk about this already. I gave you always like a comparison on what happens with us when we understand scenes. So we talked about
+
+00:33:38.000 --> 00:33:53.000
+you know, the eye as a fundamental sensor, which is similar, like a camera in computer vision, it has a similar components, like a lens that has a retina where, like the optical information is sensed
+
+00:33:53.000 --> 00:33:58.000
+With a certain resolution and so on. And then
+
+00:33:58.000 --> 00:34:08.000
+We always said, okay, that image that we get on our eyes is at some point processed by the visual cortex in our brain for scene understanding
+
+00:34:08.000 --> 00:34:21.000
+So this is what we want to mimic with computer vision, right? We want to build sophisticated neural networks that can do this. Basically, what our brain can do
+
+00:34:21.000 --> 00:34:28.000
+But on the way between the censoring part, basically what our eyes see
+
+00:34:28.000 --> 00:34:29.000
+And what
+
+00:34:29.000 --> 00:34:32.000
+Our brain uses for reasoning
+
+00:34:32.000 --> 00:34:48.000
+There is a couple of more steps that go on in human visual perception and human visual processing. And those steps in between are those steps we are talking about today in the machine learning context
+
+00:34:48.000 --> 00:34:56.000
+So in this image here, you can actually see what happens. This is the sensory part. Now I have to switch
+
+00:34:56.000 --> 00:35:03.000
+Back
+
+00:35:03.000 --> 00:35:18.000
+It's the sensory part, right? So basically sensing light with our eyes, and that is what we call visual working memory. That's that part in our brain where visual information is stored that is being used
+
+00:35:18.000 --> 00:35:30.000
+by our brain for reasoning. And it's not like everything our eye sees make it to the visual working memory. There are a couple of steps in between
+
+00:35:30.000 --> 00:35:36.000
+And one of these steps very early is
+
+00:35:36.000 --> 00:35:41.000
+from the images that is projected on the retina
+
+00:35:41.000 --> 00:35:58.000
+We extract only important information that is important for scene understanding. I told you already at the beginning when we talked about feature extraction, when we talked about convolution, when we talked about edge detection, for example, that not every pixel in an image is important
+
+00:35:58.000 --> 00:36:14.000
+for understanding the scenery. There are some pixels that are more important, maybe those pixels on edges, on corners, on silhouettes, then pixels in uniform colored regions. And that is why we can actually
+
+00:36:14.000 --> 00:36:27.000
+remove all of those pixels that are irrelevant for scene understanding and retain those pixels that are relevant, and exactly that also happens in human visual processing.
+
+00:36:27.000 --> 00:36:40.000
+So at the beginning, at the very early stage, from the image that's being projected on the retina, features are extracted, very simple features, very low level features that are things like edges
+
+00:36:40.000 --> 00:36:55.000
+Or some texture information. This is not only done for spatial information, but also for temporal information. So can also extract similar features for local motion and so on. So
+
+00:36:55.000 --> 00:37:06.000
+very fundamental and very simple features are extracted at the beginning, in the first stage
+
+00:37:06.000 --> 00:37:18.000
+And in the second stage is that these very simple features are combined to more sophisticated patterns. So out of edges, you maybe make contours
+
+00:37:18.000 --> 00:37:28.000
+And out of local texture information, you make regions that have same texture or similar color
+
+00:37:28.000 --> 00:37:34.000
+So you make out of very simple and low-level features
+
+00:37:34.000 --> 00:37:36.000
+Higher level features.
+
+00:37:36.000 --> 00:37:49.000
+And not all of these higher level features make it to the visual working memory, because we cannot interpret all of this quick enough. So what happens is that those
+
+00:37:49.000 --> 00:38:04.000
+perception patterns, those higher level features are make it to the visual working memory based on attention. So basically those features that we pay attention to, those are actually also
+
+00:38:04.000 --> 00:38:13.000
+be forwarded to the visual working memory, and that is what our brain then uses for reasoning. So obviously, there are a couple of
+
+00:38:13.000 --> 00:38:28.000
+passwords here, when I explain on this very high-level basis how you visual processing works, that you might be familiar with from machine learning, right? So features is something, attention is something
+
+00:38:28.000 --> 00:38:39.000
+higher… lower-level features, this is probably something that you know from your machine learning class. And this is actually what happens in visual and human visual perception.
+
+00:38:39.000 --> 00:38:46.000
+So when we revisit CNNs again and see what happens with these features
+
+00:38:46.000 --> 00:39:00.000
+then you hopefully understand a little bit the relationship between artificial neural networks and and you know biological neural networks, at least from a visual perception point of view
+
+00:39:00.000 --> 00:39:08.000
+This is a recap on CNNs. That's what we discussed last time. Basically, what normally goes in is an image.
+
+00:39:08.000 --> 00:39:17.000
+You carry out convolution values, pooling, downsampling in every layer. Your layers become smaller and smaller
+
+00:39:17.000 --> 00:39:22.000
+Until you end up with layers that are relatively small and have just
+
+00:39:22.000 --> 00:39:32.000
+And a decent number of parameters such that you can forward them into, say, a fully connected
+
+00:39:32.000 --> 00:39:36.000
+a fully connected neural network for tasks like classification.
+
+00:39:36.000 --> 00:39:49.000
+And for training such as CNN, if you have a classifier on the right hand side and your task is to do classification right, so what happens is
+
+00:39:49.000 --> 00:39:55.000
+When you train a CNN, it actually learns the coefficients of all of your
+
+00:39:55.000 --> 00:39:58.000
+convolution kernels in each layer
+
+00:39:58.000 --> 00:40:03.000
+To make sure that your loss function, which is based on
+
+00:40:03.000 --> 00:40:13.000
+ground truth classification results and your predicted classification results, that this is minimized. So this is basically how a CNN works.
+
+00:40:13.000 --> 00:40:25.000
+And we have seen a few examples. I think everybody can read this image now and what it actually means. These are the kind of model diagrams that you find in papers
+
+00:40:25.000 --> 00:40:33.000
+An image goes in, it has initially maybe 3 3 channels that would be your RGB channels
+
+00:40:33.000 --> 00:40:40.000
+It has a spatial resolution in this case of 32 by 32 pixels, and now you go through the
+
+00:40:40.000 --> 00:40:46.000
+layer, and that is combination of convolution and ReLU
+
+00:40:46.000 --> 00:41:01.000
+And actually in this step, you would use in this example five filter kernels. Each filter kernel is 5 by 5 by 3. So, of course, this dimension has to match this dimension, and
+
+00:41:01.000 --> 00:41:10.000
+The decision that your filter coils are 5 by 5, and you want 5 in this in this step. This is a design choice, right?
+
+00:41:10.000 --> 00:41:19.000
+So what you would get is, in the next step is 5, yeah, because you have 5 filters. You get 5 con flares
+
+00:41:19.000 --> 00:41:30.000
+with a little bit of reduced spatial resolution because of this padding problem that we talked about and so on. You keep on doing this for a certain number of steps
+
+00:41:30.000 --> 00:41:38.000
+And all of these parameters in between, how many filter kernels you need, how large they are, how many layers you want
+
+00:41:38.000 --> 00:41:48.000
+This is all a design decision that you have to do. But what happens is your network becomes or actually your layers become smaller and smaller and smaller
+
+00:41:48.000 --> 00:41:50.000
+And
+
+00:41:50.000 --> 00:41:57.000
+What your network learns when it's being trained is what are the optimal coefficients
+
+00:41:57.000 --> 00:42:04.000
+of all of these filter kernels to make sure that your loss function at the end is minimized
+
+00:42:04.000 --> 00:42:19.000
+So that depends, obviously, on the training data that goes in. But it also depends on the task that you use for training such a network. And if the task is classification, then it will learn
+
+00:42:19.000 --> 00:42:31.000
+To find out what are the most important filter kernels that extract those important features that are relevant to actually fulfill your classification task.
+
+00:42:31.000 --> 00:42:40.000
+So what is interesting now is to actually look at these conflers, to actually look at if I put an image in
+
+00:42:40.000 --> 00:42:44.000
+And I apply my filter kernels in each layer
+
+00:42:44.000 --> 00:42:54.000
+To see what the outcome is. Maybe we see some relationship to what happens in visual perception, in human visual perception.
+
+00:42:54.000 --> 00:43:00.000
+So I showed you this example last time that is very simple train CNN
+
+00:43:00.000 --> 00:43:12.000
+With the visualization of one or two con players in this case. This is the con player before ReLU. ReLU basically clips negative values or clips positive values
+
+00:43:12.000 --> 00:43:28.000
+takes out all the negative values. So you have only the positive values left after ReLU. This is the first conf layer, second layer with before and after ReLU. And that's the input image. And if you look at the outcome
+
+00:43:28.000 --> 00:43:38.000
+You see very different responses in this and in this. It becomes a bit weird here, where here you can still imagine, okay, this looks more like an edge detector
+
+00:43:38.000 --> 00:43:44.000
+If I apply an edge filter like you have learned it in previous classes.
+
+00:43:44.000 --> 00:43:47.000
+If I apply that to an image and maybe highlight
+
+00:43:47.000 --> 00:44:01.000
+vertical edges, right? You get positive and we get a positive and negative response depending on the direction of your filter kernel with respect to your edge. We get positive and negative values
+
+00:44:01.000 --> 00:44:13.000
+After taking out the negative values, it's only the positive values. But what that first conf layer looks like a little bit like it detect edges, right? And if you look at the
+
+00:44:13.000 --> 00:44:29.000
+Filter kernel weights that were learned, they should be very similar to those filter kernel weights that we came up with when we modeled something like these oble operator or some other edge detecting filter
+
+00:44:29.000 --> 00:44:42.000
+So this is the low level feature responses that we get, and the higher level feature response become a bit more and more weird. They are not so easy to interpret anymore, like the first layers
+
+00:44:42.000 --> 00:44:49.000
+Because that now depends more and more on the training data that goes in and the tasks that you want to fulfill.
+
+00:44:49.000 --> 00:45:00.000
+But this is similar to, and I show you more sophisticated examples in a minute, but this is similar to the way our human visual
+
+00:45:00.000 --> 00:45:12.000
+perception system works. Yeah, so we actually take the image that we see with our eyes that's projected on our retina, and we decompose it into
+
+00:45:12.000 --> 00:45:18.000
+layers of different abstraction grid, and the first low-level layers
+
+00:45:18.000 --> 00:45:27.000
+They… they… they… they result in or they give you responses, feedback responses that you can still understand
+
+00:45:27.000 --> 00:45:35.000
+Because this is about low-level features like edges and these kind of things. But the more higher level you go
+
+00:45:35.000 --> 00:45:50.000
+The more context information, I think that would be the right thing here with these feature responses and those features have, and they're not so easy to interpret anymore
+
+00:45:50.000 --> 00:46:05.000
+So before we go back to machine learning and look at some more sophisticated networks, we just try to do feature extraction on a model basis, like the old-fashioned computer vision approach, no machine learning, right?
+
+00:46:05.000 --> 00:46:06.000
+And then we
+
+00:46:06.000 --> 00:46:11.000
+I show you the difference to machine learning again
+
+00:46:11.000 --> 00:46:16.000
+So again, the role of image features in computer vision is to really remove those pixels
+
+00:46:16.000 --> 00:46:25.000
+that are irrelevant or not so important for scene understanding. So again, these pixels here in uniform region have all the same information content
+
+00:46:25.000 --> 00:46:40.000
+And I don't need to process all of this because they are not adding more information when it's about senior understanding. In contrast to this, edges are important, right? So those pixels that are located on edges
+
+00:46:40.000 --> 00:46:43.000
+On a low-level feature
+
+00:46:43.000 --> 00:46:50.000
+Basis would be important for you when you look at the image, the most important information to understand
+
+00:46:50.000 --> 00:46:55.000
+The scenery, maybe some other information as well, like color
+
+00:46:55.000 --> 00:46:57.000
+Or, like, texture, and so on.
+
+00:46:57.000 --> 00:47:00.000
+So this is the idea
+
+00:47:00.000 --> 00:47:10.000
+To be able to extract all sorts of important feature information from images, and a feature is not only one type.
+
+00:47:10.000 --> 00:47:15.000
+like edges, but it can be all sorts of types. Edges, points
+
+00:47:15.000 --> 00:47:24.000
+And horizontal vertical edges, diagonal edges, all sorts of things that you can come up with that really are
+
+00:47:24.000 --> 00:47:34.000
+is really carrying important information about the scenery that we can use for understanding. And we did talk about how to extract some features by modeling
+
+00:47:34.000 --> 00:47:42.000
+Handcrafting filter kernels. Right? So we talked about how to get horizontal and vertical edges, for example.
+
+00:47:42.000 --> 00:47:51.000
+using this filter kernel here. So we just look at gradient information in horizontal and vertical direction
+
+00:47:51.000 --> 00:47:55.000
+Using partial first order derivative.
+
+00:47:55.000 --> 00:48:10.000
+So what are these features important for in computer vision, not only for scene understanding, right? So of course they are relevant for scene understanding, but there are a couple of other applications where you need features for
+
+00:48:10.000 --> 00:48:13.000
+For example, when it's about image registration
+
+00:48:13.000 --> 00:48:25.000
+When you take multiple photos with your cell phone and try to stitch them into a panorama image, actually, that's what most of your phone apps do automatically already.
+
+00:48:25.000 --> 00:48:33.000
+But in terms of computing the image registration, when you move your camera arbitrarily, it's not perfectly moved in a uniform way.
+
+00:48:33.000 --> 00:48:48.000
+But you have a few shakes in your movement, you need to be able to understand, how do I have to transform these images in such a way that if I stitch them together, they are registered right there? They are not misaligned.
+
+00:48:48.000 --> 00:48:56.000
+So you want to get such registered images computed. And that means we need to be able to transform
+
+00:48:56.000 --> 00:49:08.000
+the images in 2D to make sure they match. So how does the transformation works? This is in computer vision called image registration, this process
+
+00:49:08.000 --> 00:49:17.000
+And the way image processing works is actually relatively simple from a mathematical point of view, if you have two images
+
+00:49:17.000 --> 00:49:22.000
+And you know a few pixels in those images that
+
+00:49:22.000 --> 00:49:35.000
+locally at different pixel coordinates. So basically this pixel here has different XY coordinates than that pixel here, but they actually project to the same point in your scenery, so they show the same thing.
+
+00:49:35.000 --> 00:49:42.000
+But they have different x and y coordinates in these two images because the recording was done from a slightly different perspective
+
+00:49:42.000 --> 00:49:52.000
+So if you know enough of these correlations, if you know enough of those points that really show the same thing in 3D,
+
+00:49:52.000 --> 00:50:00.000
+But maybe shows up in different coordinates in your image. If you know all of this, then you can actually solve
+
+00:50:00.000 --> 00:50:03.000
+A simple linear equation system
+
+00:50:03.000 --> 00:50:07.000
+to come up with the coefficient of a matrix
+
+00:50:07.000 --> 00:50:13.000
+That I can apply later on to all XY coordinates of all pixels in one image
+
+00:50:13.000 --> 00:50:14.000
+to map
+
+00:50:14.000 --> 00:50:23.000
+this image into the coordinate system of the other image. So this transformation of one image into another
+
+00:50:23.000 --> 00:50:27.000
+In the simplest way can be represented as a matrix.
+
+00:50:27.000 --> 00:50:32.000
+as a homography. It's basically a homography matrix we look at
+
+00:50:32.000 --> 00:50:36.000
+And this homography matrix has 3 by 3 coefficients
+
+00:50:36.000 --> 00:50:48.000
+And we need to find out nine numbers, right? And that homography matrix is constant for all points in one image. So once we have this transformation, we can simply apply it.
+
+00:50:48.000 --> 00:50:55.000
+to all pixels to basically find out where this pixel here appears in this image
+
+00:50:55.000 --> 00:51:05.000
+We just have to multiply the Xy coordinate. I just draw this again here. This is your homography matrix. and you multiply this basically with an X, Y
+
+00:51:05.000 --> 00:51:09.000
+coordinate, homogenized by one
+
+00:51:09.000 --> 00:51:18.000
+into the matrix, and you get your projected Xy coordinate on the other side, right?
+
+00:51:18.000 --> 00:51:23.000
+So we need these coefficients in the matrix
+
+00:51:23.000 --> 00:51:42.000
+To carry out this transformation and that these coefficients can be computed if you have enough corresponding points on these two sides of the equation system. So this is a linear, this matrix vector multiplication I'm showing you here is a simple linear equation system mathematically
+
+00:51:42.000 --> 00:51:45.000
+With 9 unknowns
+
+00:51:45.000 --> 00:51:53.000
+And actually only eight unknowns. But that's a detail. So basically, you know, we understand if I have
+
+00:51:53.000 --> 00:51:55.000
+sufficient equations
+
+00:51:55.000 --> 00:52:00.000
+In my equation system, I can actually solve
+
+00:52:00.000 --> 00:52:05.000
+for the unknown. So here we have, say, 9 unknowns, that means we need at least
+
+00:52:05.000 --> 00:52:12.000
+9 equations, and that means I actually need only 4
+
+00:52:12.000 --> 00:52:27.000
+point pairs that correspond, because each point pair has an X and Y component, and each of these components gives me one equation, right? So I need only 4 corresponding point pairs in these 2 images
+
+00:52:27.000 --> 00:52:35.000
+to compute, at least in theory, these 9, only 8 coefficients
+
+00:52:35.000 --> 00:52:37.000
+But since
+
+00:52:37.000 --> 00:52:46.000
+feature points that we get in images are not perfectly precisely measured. We have a little bit of measurement noise, right?
+
+00:52:46.000 --> 00:52:48.000
+That
+
+00:52:48.000 --> 00:52:51.000
+You know, that statement that I made, we need only 8
+
+00:52:51.000 --> 00:52:56.000
+equations to get these 8 unknowns computed
+
+00:52:56.000 --> 00:53:10.000
+is not practically correct because of noise, we need to over-constrain this equation system or the solution to this equation system to deal with noise and the measurement data. So we'd need more corresponding points
+
+00:53:10.000 --> 00:53:15.000
+To get reliable, to get a reliable estimate in these coefficients
+
+00:53:15.000 --> 00:53:26.000
+Okay, so this is just a little bit of side information how you would do image registration. It's actually very simple to compute, but it requires that we that we have these points
+
+00:53:26.000 --> 00:53:29.000
+Right, that we know in one image
+
+00:53:29.000 --> 00:53:38.000
+a particular point, let's say this one here. And we know that this point appears in the other image at exactly the same
+
+00:53:38.000 --> 00:53:51.000
+3D projected position, maybe with different XY coordinates, and we need to be able to understand that really this point equals or is corresponding to that point in the other image
+
+00:53:51.000 --> 00:54:03.000
+And in theory, it does not have to have the same resolution. If it has not the same resolution, you can still compute the right resolution in the same coordinate system.
+
+00:54:03.000 --> 00:54:19.000
+Yeah, so, in practice, it doesn't have to have the same resolution, but you can upscale to the same resolution to get coordinates in the same coordinate system. But of course, if you have lower resolution in one image, higher resolution in the other one, those features
+
+00:54:19.000 --> 00:54:25.000
+In the higher resolution image might be more precise than in the lower resolution image.
+
+00:54:25.000 --> 00:54:30.000
+So it has some drawbacks if they don't have the same resolution.
+
+00:54:30.000 --> 00:54:41.000
+So this is the main problem. We need to be able to first of all find reliable features. So we need to identify those pixels that are so strong
+
+00:54:41.000 --> 00:54:46.000
+that I can find them not only in one image, but also in another image.
+
+00:54:46.000 --> 00:54:57.000
+That's the first problem. And the second problem is I need to understand which pixel, which feature in one image corresponds to another feature in the other image.
+
+00:54:57.000 --> 00:55:04.000
+And if I have this, if I have enough of these reliable feature points that I can match
+
+00:55:04.000 --> 00:55:12.000
+I can solve for this equation system and I can get the coefficients that I need for doing the image transformation.
+
+00:55:12.000 --> 00:55:17.000
+Okay, this is how image registration works. But the question is
+
+00:55:17.000 --> 00:55:18.000
+How
+
+00:55:18.000 --> 00:55:33.000
+How do we get these feature points? And I will explain you in a minute classical way of how it's being done for many years using what's called a sift operator. So how sift actually works to extract these features and how to
+
+00:55:33.000 --> 00:55:37.000
+get feature descriptors
+
+00:55:37.000 --> 00:55:42.000
+That can be used for correlating the same feature in different images.
+
+00:55:42.000 --> 00:55:48.000
+So before we go there, we first of all can think about
+
+00:55:48.000 --> 00:55:56.000
+What is the best way from a model-based approach, not learning approach, no neural networks here. So what's the best approach
+
+00:55:56.000 --> 00:55:58.000
+to extract
+
+00:55:58.000 --> 00:56:03.000
+Important features from an image. So what kind of filter kernel should we use?
+
+00:56:03.000 --> 00:56:12.000
+Right, so we learned about some that extract edges. But what else can we use to extract those important features from images?
+
+00:56:12.000 --> 00:56:19.000
+And what has happened during those times before machine learning, so when people are still
+
+00:56:19.000 --> 00:56:35.000
+modeling these feature extractors manually is they looked at what happens in human visual perception. So from human visual perception research, we understand what kind of feature responses our visual perception system
+
+00:56:35.000 --> 00:56:39.000
+Users for low-level feature extraction.
+
+00:56:39.000 --> 00:56:46.000
+And those feature extractors, you can see we are sensitive to edges of different alignments.
+
+00:56:46.000 --> 00:57:02.000
+And we are sensitive to different point features. So that information can be translated into filter kernel weights. So we can build filter kernels that are sensitive to similar features as our visual perception system
+
+00:57:02.000 --> 00:57:06.000
+are sensitive to. And people thought at that time
+
+00:57:06.000 --> 00:57:21.000
+That would be a good set of filter, no, that would be a good filter bank, a set of filter, a set of feature kernels to extract important features from scene understanding. Simply doing it in the same way as our
+
+00:57:21.000 --> 00:57:23.000
+brain does it, right?
+
+00:57:23.000 --> 00:57:45.000
+at least from a low-level point of view. So, of course, this is only the low-level feature extraction part, ignoring the entire higher-level feature extraction part that I explained to you before. So there are no contours here, right? No common texture information or areas with common texture, and so on. So these higher level things are completely ignored
+
+00:57:45.000 --> 00:57:59.000
+So this happens in model-based approaches, in learning-based approaches very different because in learning-based approaches, we actually learn these kernels based on the training data and based on the task that we try
+
+00:57:59.000 --> 00:58:03.000
+to solve my classification. So they're not handcrafted anymore.
+
+00:58:03.000 --> 00:58:15.000
+But we will see later when we look at the conflers of common deep neural networks that are pre-trained, that actually the low level filters are very similar to this
+
+00:58:15.000 --> 00:58:28.000
+But if you look at the higher level filter responses, they become very much dependent on your training data and your task that you try to fulfill
+
+00:58:28.000 --> 00:58:32.000
+So what you know about convolution
+
+00:58:32.000 --> 00:58:36.000
+modeling these kernels so far is
+
+00:58:36.000 --> 00:58:44.000
+We looked at a couple of them. This is what we have looked at before. We looked at Gaussian kernels. Remember, they remove high frequencies
+
+00:58:44.000 --> 00:58:58.000
+details, right? We looked at Laplacian. They basically are high-pass filters, they basically remove the… or they preserve high small details
+
+00:58:58.000 --> 00:59:12.000
+And we looked at the Gaussian derivatives. Basically, these are the edge detector filters that we have learned. And there are many, many more filter kernels that you can look up for extracting different types of features.
+
+00:59:12.000 --> 00:59:20.000
+We learned a shift invariant, convolution is shift invariant does not matter where you apply these kernels in the image.
+
+00:59:20.000 --> 00:59:29.000
+They will always extract those features for which they are built, no matter where the features are located in the image
+
+00:59:29.000 --> 00:59:36.000
+So, convolution and applying these filter kernels for feature extraction is shift invariant
+
+00:59:36.000 --> 00:59:48.000
+And for dealing with scale to become scale invariant, we learned about image parameters, right? So we can compute Gaussian or Laplacian parameters. We talked about this and what the difference is
+
+00:59:48.000 --> 00:59:57.000
+replace the environment, you can think of being a Gaussian pyramid, which is basically looking at an image at different scales.
+
+00:59:57.000 --> 01:00:07.000
+and apply a Laplacian filter to each of the layers to extract those features that you would get from a Laplacian filter kernel.
+
+01:00:07.000 --> 01:00:26.000
+So you get this feature response now at different scales, and the scale has been done using image parameters in model-based approaches. You can think of now that you have many of these image pyramids, one for each filter kernel that extracts different types of features
+
+01:00:26.000 --> 01:00:37.000
+And the different layers in the image pyramids represent the different scales. So we get different features at different scales. We become shift and scale invariant.
+
+01:00:37.000 --> 01:00:44.000
+So this idea is used for classical model-based approaches like classical SIFT
+
+01:00:44.000 --> 01:01:01.000
+feature extractors. So SIFT stands for scale invariant Feature Transform. It's actually not only shift invariant because it uses convolution, but also scale invariant or robust against different scales because you want to be able
+
+01:01:01.000 --> 01:01:16.000
+To detect features independently on how high your image resolution is, right? Image resolution can be low or high, and you should still be able to detect an important feature if it shows the same
+
+01:01:16.000 --> 01:01:18.000
+Scenery
+
+01:01:18.000 --> 01:01:36.000
+So the way SIFT works is it simply uses all of these techniques that we discussed in this course all together to build something that, first of all detects those pixels that are robust features. So those pixels that you can find in many images robustly
+
+01:01:36.000 --> 01:01:39.000
+Even if the perspective changes
+
+01:01:39.000 --> 01:01:56.000
+And it can also correlate those features by having a descriptor. You can think of an identifier number per feature that I can find in one image and also in another image, and that actually allows me to correlate
+
+01:01:56.000 --> 01:02:05.000
+Those features that are the same, based on a unique identifier, if you if you wish they are called feature descriptors
+
+01:02:05.000 --> 01:02:14.000
+So the first step that happens is it takes your image and computes a Gaussian and a Laplacian bar pyramid from it.
+
+01:02:14.000 --> 01:02:30.000
+So Gaussian parameter and the Laplacian pyramid, which is called difference of Gaussian. And I hope you understand why that is the same. We talked about this. I can subtract 2 Gaussians, Gaussian filtered images with Gauss
+
+01:02:30.000 --> 01:02:45.000
+The different segments and the result is actually the Laplacean result. I can also take the Laplacian operator and apply it immediately to the image, so it's the same outcome, and that's why here, at least in the original paper, they called it difference of Gaussians
+
+01:02:45.000 --> 01:03:02.000
+And not Laplacian, because this is how it was computed. They compute a Gaussian pyramid and then subtract the individual layers, the corresponding layers, to get the Laplacian layers, just like we did it when we talked about Laplacian parameters
+
+01:03:02.000 --> 01:03:16.000
+So this happens first and you might see one difference compared to what we did. So what we did, this is our Laplacian pyramid by taking those corresponding layers and subtract them. That gives me this
+
+01:03:16.000 --> 01:03:20.000
+Subjecting these two gives me this and so on
+
+01:03:20.000 --> 01:03:28.000
+So what the difference is between this, sorry, this pyramid here and this pyramid is that our layers
+
+01:03:28.000 --> 01:03:30.000
+are
+
+01:03:30.000 --> 01:03:40.000
+a difference of a scaling factor of 2. So we take one Gaussian layer here, and the next Gaussian layer is downscaled by a factor of 2.
+
+01:03:40.000 --> 01:03:48.000
+And that we can do if the Gaussian kernel that we apply for smoothening these images has a certain sigma
+
+01:03:48.000 --> 01:04:06.000
+And if that sigma is large enough, we remove by blurring so many features from the image that we can downsample by a factor of two without losing more information, right? If I have already blurred all the details, I can downsample easily by a certain factor like vector 2 here
+
+01:04:06.000 --> 01:04:08.000
+And I will not lose information
+
+01:04:08.000 --> 01:04:14.000
+But if my sigma is not so large, then I blur only a little bit
+
+01:04:14.000 --> 01:04:20.000
+And downsampling by a factor of 2 would, because of the downsampling, reduce
+
+01:04:20.000 --> 01:04:25.000
+even more information than the Gaussian filter kernel would have removed.
+
+01:04:25.000 --> 01:04:27.000
+And that we don't want
+
+01:04:27.000 --> 01:04:42.000
+So to be a bit more precise than what I explained to you before, what they do here is they apply a Gaussian filter kernel with a sigma that does not blur too much, removes only a little bit of the high frequencies
+
+01:04:42.000 --> 01:04:55.000
+And because they are not removing so many details, they cannot downscale immediately. So they have to apply the Gaussian filter kernel again and again and again, in this case, four times
+
+01:04:55.000 --> 01:04:57.000
+five times
+
+01:04:57.000 --> 01:05:09.000
+Before they have removed so many details by Gaussian filtering that they can downsample without losing more details. So they actually end up with
+
+01:05:09.000 --> 01:05:17.000
+those layers that have the same spatial resolution 5 style 5 times in a row
+
+01:05:17.000 --> 01:05:22.000
+And then they reduce the scaling factor by two
+
+01:05:22.000 --> 01:05:34.000
+And then get another five layers in a row without scaling, simply to be more precise, yeah? So they use basically Gaussian filter kernel that from layer to layer does not remove
+
+01:05:34.000 --> 01:05:36.000
+A lot of details
+
+01:05:36.000 --> 01:05:43.000
+And that's why the pyramids look a little bit different, but the rest is the same
+
+01:05:43.000 --> 01:05:54.000
+So you get in principle in a place environment and that gives you all the scales in an image. And in the next step, what CIF does is
+
+01:05:54.000 --> 01:05:57.000
+It tries to identify those
+
+01:05:57.000 --> 01:05:59.000
+a point in the pyramid
+
+01:05:59.000 --> 01:06:03.000
+that are very distinct, and distinct means
+
+01:06:03.000 --> 01:06:15.000
+Those points should have a local extrema in a 3 by 3 by 3 neighborhood. So you're looking actually at a 3x3 spatial and also three layers
+
+01:06:15.000 --> 01:06:17.000
+Three neighboring layers
+
+01:06:17.000 --> 01:06:32.000
+And you basically look at these nine entries to find out if this point in the center is a local extrema. Does it have compared to the neighborhood, an extremely high or low value
+
+01:06:32.000 --> 01:06:43.000
+And if that is the case, then you identify such a point as a good feature point in the image. And of course, you do this for all points in the pyramid.
+
+01:06:43.000 --> 01:06:53.000
+So once you did that, you end up with all of these points, all of these dots are feature points that are supposed to be robust
+
+01:06:53.000 --> 01:06:58.000
+An easily detectable in other images.
+
+01:06:58.000 --> 01:07:17.000
+Based on this condition that I explained to you before. But you also see, you know, some of these feature points are certainly on contours, on edges. So this is certainly something that's important, but many of them are also in uniform regions. And I told you already before, this is usually useless information
+
+01:07:17.000 --> 01:07:23.000
+It doesn't add more information for scene understanding, so we should not have features here
+
+01:07:23.000 --> 01:07:29.000
+That is because of noise. Yeah, because in camera noise, you also end up with
+
+01:07:29.000 --> 01:07:45.000
+gradient information because of sensor noise, for example, and that is what, of course, also causes local extrema, basically extreme values in the local neighborhood, although these value changes are not very high, they are still local extrema, right?
+
+01:07:45.000 --> 01:07:54.000
+And what happens here in the third step is you simply filter out those points that are in uniform regions in low contrast regions. And what is left is
+
+01:07:54.000 --> 01:08:10.000
+What you see here, right? So this is really those points that are automatically identified as robust, robust feature points, and they're really located at basically at gradient transitions
+
+01:08:10.000 --> 01:08:19.000
+So this is step number one, identifying robust points that you can hopefully find back in other images as well
+
+01:08:19.000 --> 01:08:28.000
+The second problem is to determine a descriptor, this identifier per point such that I understand
+
+01:08:28.000 --> 01:08:44.000
+Which point in one image is the same in the other image? So I need some sort of descriptor that allows me to do this. And the way these descriptors are computed are also done with the classical image processing tools that we talked about.
+
+01:08:44.000 --> 01:08:50.000
+So what is being done to compute the descriptor in principle is
+
+01:08:50.000 --> 01:08:55.000
+If this is the pixel that belongs to one of these feature points
+
+01:08:55.000 --> 01:09:10.000
+And you look at a certain neighborhood of pixels and you compute the gradient direction of all of these neighborhood pixels and the gradient direction you compute using the Zoble operator. Right? We talked about Zoble operator
+
+01:09:10.000 --> 01:09:21.000
+And we talked about how to get the orientation of the gradient per pixel. And that's what is being done here. You apply Sobel operator
+
+01:09:21.000 --> 01:09:30.000
+And get for every single pixel, the direction of the main gradient. And these are indicated by these small errors here
+
+01:09:30.000 --> 01:09:32.000
+And what you now can do is
+
+01:09:32.000 --> 01:09:38.000
+For all of these neighboring pixels for which you now have all the gradient directions
+
+01:09:38.000 --> 01:09:41.000
+You just compute a histogram
+
+01:09:41.000 --> 01:09:46.000
+The x-axis is the direction right from 0 to 2 pi
+
+01:09:46.000 --> 01:10:02.000
+It's basically encoding direction. You have a discrete number of bins. You're not doing this for every degree, but maybe only for 8 bins or so to basically cluster your your your direction options a bit more coarsely
+
+01:10:02.000 --> 01:10:08.000
+And then you count how many of these pixels fall into one direction bin
+
+01:10:08.000 --> 01:10:15.000
+And then you actually find out, okay, there's one direction that seems to be dominant. Most of the pixels have actually that direction.
+
+01:10:15.000 --> 01:10:20.000
+or fall in the spin. So that's the main direction
+
+01:10:20.000 --> 01:10:29.000
+And these main directions you see here, right? So for every feature point, you get one error being shown here. That's the main direction
+
+01:10:29.000 --> 01:10:33.000
+In which your main neighbourhood gradient is going
+
+01:10:33.000 --> 01:10:49.000
+So, based on these directions, I can even find out which feature points are the same, even if your images don't have the same alignment, right? Because based on these directions, I can compute the rotation
+
+01:10:49.000 --> 01:10:55.000
+to find out what the alignment offset is.
+
+01:10:55.000 --> 01:11:09.000
+But to get a feature descriptor, actually a bit more than that single direction is stored. So we do the same trick again. Let's say this is my position of the feature point, and that's a certain neighborhood
+
+01:11:09.000 --> 01:11:16.000
+And let's say I split this neighborhood into two by two quadrants, so four quadrants
+
+01:11:16.000 --> 01:11:18.000
+is 4
+
+01:11:18.000 --> 01:11:26.000
+And each quadrant I split into a certain number of pixel resolution, in this case, four by four pixels
+
+01:11:26.000 --> 01:11:28.000
+So again, I get
+
+01:11:28.000 --> 01:11:32.000
+Neighborhood of 8 by 8 pixels
+
+01:11:32.000 --> 01:11:37.000
+being split into four by four, two by two quadrants
+
+01:11:37.000 --> 01:11:50.000
+So for each quadrant, I can compute my gradient histogram again bit differently visualized here. So this basically says in this direction I have so many entries
+
+01:11:50.000 --> 01:11:59.000
+This direction, I have bit less of entries, and in this direction, I have very few entries only with my histogram, my direction histogram again.
+
+01:11:59.000 --> 01:12:06.000
+And these direction histograms have a limited number of bins, in this example, 8 so 8 bins
+
+01:12:06.000 --> 01:12:15.000
+And I get a histogram for each of these four quadrants, and that means I get a total of 4 times 8 numbers.
+
+01:12:15.000 --> 01:12:20.000
+And these 4 times 8 numbers altogether is a feature descriptor.
+
+01:12:20.000 --> 01:12:35.000
+And that's relatively unique, although it's a bit noisy for each feature point that I compute in each image. But in general, it has a pretty good statistics. And if you try to find the nearest neighbor
+
+01:12:35.000 --> 01:12:50.000
+For one feature descriptor, and you know you find the nearest neighbor, then the nearest neighbor with the most similar feature descriptor in another image, although it has a little bit of noise, you will find a pretty exact match. And that's how
+
+01:12:50.000 --> 01:12:58.000
+Features have been matched in the past by computing these descriptors, and these descriptors, of course, are all
+
+01:12:58.000 --> 01:12:59.000
+manually
+
+01:12:59.000 --> 01:13:15.000
+tuned and defined, right? So if that is a 4 by 4 or 2 by 2 and 8 bins, and you know 4 by 4 pixels in the neighborhood here, this is all decisions that you have to make. Actually, in practice, it's not done like this. It's
+
+01:13:15.000 --> 01:13:30.000
+more than the resolution I'm showing you here in original sift, it was actually 16 times 8, 8 bins, but actually not two by two, but four by four windows and four by four histograms that are computed. So
+
+01:13:30.000 --> 01:13:34.000
+more complex feature descriptors
+
+01:13:34.000 --> 01:13:37.000
+But still, there has to be a there's a lot of
+
+01:13:37.000 --> 01:13:52.000
+hand crafting going on here, right? So the type of features, the fact that you sobel operators and gradients. You know the way the feature descriptors are encoded, and so on
+
+01:13:52.000 --> 01:13:56.000
+So with these handcrafted features
+
+01:13:56.000 --> 01:14:05.000
+You can also carry out justification. So it's not only used for image registration, but we can use them for classification.
+
+01:14:05.000 --> 01:14:11.000
+So in the simplest case, if you come up with a super trivial classifier that
+
+01:14:11.000 --> 01:14:24.000
+understands that this is a cat in the image without machine learning. What you could do is first step is you extract low-level features from the image. You can use sift features for doing this.
+
+01:14:24.000 --> 01:14:32.000
+And once you have these low-level features, you try to cluster them, you try to find out in your feature space
+
+01:14:32.000 --> 01:14:34.000
+Where are
+
+01:14:34.000 --> 01:14:50.000
+Based on multiple images that you have in your training data, where are clusters formed? You know, those features that belong to images of cats might be in your feature space located at a completely different place than those
+
+01:14:50.000 --> 01:14:57.000
+Entries in your feature space that belong to dog images. So you need to cluster
+
+01:14:57.000 --> 01:15:09.000
+You can also do pooling. You basically can remove, or you can, for each cluster, extract the strongest entries, right? So you would do some max pooling based on your clustering results
+
+01:15:09.000 --> 01:15:23.000
+And at the end of the day, once you have a good clustering, you have to do classification and classification needs to be able to separate those clusters using regression, for example, right? We talked about regression last time
+
+01:15:23.000 --> 01:15:33.000
+in 2D space, I would do linear regression, and what I need to find out is the parameters of a line that separates one cluster from another.
+
+01:15:33.000 --> 01:15:42.000
+But of course, in a hyper dimensional space, because my feature space here is much larger than only 2D
+
+01:15:42.000 --> 01:15:47.000
+I need a more sophisticated regression approach
+
+01:15:47.000 --> 01:15:54.000
+But it still would work with regression in principle for classification.
+
+01:15:54.000 --> 01:16:09.000
+So with the things that you have learned now in handcrafted feature extraction and simple regression kind of approaches, you can carry out classification
+
+01:16:09.000 --> 01:16:19.000
+But it will not be very efficient. It will not be very robust, right? Because your features are already not robust. They're handcrafted.
+
+01:16:19.000 --> 01:16:28.000
+And they might work good for some cases, but for, I guess, most of the cases they will fail, in particular, when you have
+
+01:16:28.000 --> 01:16:44.000
+A lot of images that are very different and have actually very different distribution. Those clusters that you have here will not be easy to be separated. There will not be very distinct, in particular, when you
+
+01:16:44.000 --> 01:16:47.000
+Many classes, not only two of them
+
+01:16:47.000 --> 01:17:02.000
+So you need something more sophisticated than this, yeah, and that is the reason why I explained to you this. Nobody does this anymore today, but you need the fundamental understanding of what these features really mean. And now I explain you how it's done today
+
+01:17:02.000 --> 01:17:09.000
+And hopefully you get an understanding why it's better and why it's linked to human visual perception.
+
+01:17:09.000 --> 01:17:14.000
+This is not… this has nothing to do with human visual perception here, right?
+
+01:17:14.000 --> 01:17:21.000
+So this is what I explained to you using handcrafted stuff.
+
+01:17:21.000 --> 01:17:24.000
+basically two things
+
+01:17:24.000 --> 01:17:27.000
+Feature extraction
+
+01:17:27.000 --> 01:17:31.000
+handcrafted, right? Everything is manually defined
+
+01:17:31.000 --> 01:17:43.000
+And of course, this linear regression thing we can train. So we have to run an optimization. Obviously, we have to minimize the loss function, but that is very, very simple.
+
+01:17:43.000 --> 01:17:58.000
+So what we do today is this instead. So where the classifier is not only matter of training, but also the feature extractors. They are no longer handcrafted. And that is why these feature extractors can adapt
+
+01:17:58.000 --> 01:18:06.000
+Perfectly to your training data and to whatever you do here. Yeah, so if your task is classification
+
+01:18:06.000 --> 01:18:12.000
+They will adapt not only to your training data, but also to be good for classification
+
+01:18:12.000 --> 01:18:22.000
+If you do segmentation, it's a different story, right? So this is a different task, has nothing to do with classification necessarily. We'll talk about this later
+
+01:18:22.000 --> 01:18:28.000
+So this is what deep learning does, right? We have, let's say, our CNN again
+
+01:18:28.000 --> 01:18:31.000
+For training, we input images
+
+01:18:31.000 --> 01:18:40.000
+We send it through the layers and we end up with a loss at the end when we compare the outcome
+
+01:18:40.000 --> 01:18:47.000
+with our ground truth. So for classification, the ground truth would be a ground truth class
+
+01:18:47.000 --> 01:18:52.000
+And we have a predicted class, and if these things don't match, we have an error.
+
+01:18:52.000 --> 01:18:58.000
+And we want to minimize that error over all trials and overall classes.
+
+01:18:58.000 --> 01:19:06.000
+And what the goal is in training is to find those optimal kernel weights of all of your
+
+01:19:06.000 --> 01:19:10.000
+kernels in each config layer that make this happen.
+
+01:19:10.000 --> 01:19:16.000
+And these parameters are no longer manually tuned
+
+01:19:16.000 --> 01:19:17.000
+Right? They are trained
+
+01:19:17.000 --> 01:19:27.000
+And of course, these weights that you come up with after optimization, after minimizing your loss function
+
+01:19:27.000 --> 01:19:30.000
+strongly depend on your training data
+
+01:19:30.000 --> 01:19:36.000
+So you cannot classify a clownfish if you have never seen a clownfish in your training data
+
+01:19:36.000 --> 01:19:39.000
+Your weights will not be able to do this
+
+01:19:39.000 --> 01:19:48.000
+And it will heavily also depend on your task. If your loss function computes the loss of a classification task
+
+01:19:48.000 --> 01:19:57.000
+You cannot use the same network for doing segmentation. Yeah, because it's simply a different task that you have optimized.
+
+01:19:57.000 --> 01:20:11.000
+So if the task is classification and we maybe have not only a single class we want to detect, not only clownfish, but also some other chameleon and bear and whatever you want to find
+
+01:20:11.000 --> 01:20:27.000
+You carry out this for each class and you have to optimize a total loss, not the loss of single classes anymore, but you want to minimize a loss function that considers the overall loss that you make over all classes, because you want to train
+
+01:20:27.000 --> 01:20:35.000
+your kernels in such a way that they can distinguish between all of these classes. So this is in principle
+
+01:20:35.000 --> 01:20:51.000
+The main idea, and there's nothing more behind it, except the question, how big do you want to make this? How many layers? How many kernels per layer? So these design decisions is
+
+01:20:51.000 --> 01:21:08.000
+What mainly makes the difference today in these deep neural network approaches. So the networks that we're using today are really, really deep. And of course, you have to come up with some ways of being able to train these and do inference and things like that.
+
+01:21:08.000 --> 01:21:23.000
+But I think there was one key to success in the whole machine learning area. So you know that computer vision is that field in science where machine learning
+
+01:21:23.000 --> 01:21:26.000
+Proved to work
+
+01:21:26.000 --> 01:21:28.000
+maybe 10 years ago
+
+01:21:28.000 --> 01:21:30.000
+More than 10 years ago, obviously.
+
+01:21:30.000 --> 01:21:35.000
+Before you came up with all the other applications that you have now
+
+01:21:35.000 --> 01:21:46.000
+And that came with basically this paper here with the AlexNet network. It's a CNN
+
+01:21:46.000 --> 01:21:49.000
+that carries out classification
+
+01:21:49.000 --> 01:21:58.000
+In the same way I explained you now. So that's the first approach where people are no longer using model-based
+
+01:21:58.000 --> 01:22:03.000
+But using a full end-to-end learning approach
+
+01:22:03.000 --> 01:22:12.000
+Where you learn the task, which is classification at the end, but you also learn how to extract the features that it needs in between
+
+01:22:12.000 --> 01:22:20.000
+And the Elixnet network is a CNN that's trivial compared to the networks that we have today.
+
+01:22:20.000 --> 01:22:31.000
+So you can read these diagrams now, right? You have an input image, RGB, obviously, that resolution in this example. Then you have your first conf layer
+
+01:22:31.000 --> 01:22:38.000
+which obviously needs 96 kernels of a size of 11 by 11 in that first layer
+
+01:22:38.000 --> 01:22:56.000
+Next layer is 256 kernels with 5x5. Then you have 384 kernels with 3x3 and so on until you end up with a very compressed corn flare that goes into fully connected network for classification
+
+01:22:56.000 --> 01:23:01.000
+So end-to-end, you learn how to minimize your classification loss
+
+01:23:01.000 --> 01:23:05.000
+By finding out what the best weights are
+
+01:23:05.000 --> 01:23:15.000
+And what makes this so special is if you compare the performance of this approach to these model-based approaches that we had before
+
+01:23:15.000 --> 01:23:26.000
+What you see on the y-axis here is what we call the top five error rate for neural network architectures for image classification. Top 5 error rate means
+
+01:23:26.000 --> 01:23:31.000
+If you try to do classification with a neural network or with some model-based approach.
+
+01:23:31.000 --> 01:23:35.000
+And you have the approach predict the top
+
+01:23:35.000 --> 01:23:49.000
+most likely candidates that it can see. And if your ground truth is one of these top 5, you make everything right. If it's not one of these 5, it's wrong. It's an error. So this is what we call top 5
+
+01:23:49.000 --> 01:23:51.000
+error rate
+
+01:23:51.000 --> 01:23:54.000
+And here you see the top 5 error rate
+
+01:23:54.000 --> 01:24:04.000
+And the first 2 entries here is the top 5 error rate of the best model based
+
+01:24:04.000 --> 01:24:08.000
+classification approaches that existed at that time
+
+01:24:08.000 --> 01:24:15.000
+This is the top five error rate of humans. Yeah, so basically your top five error rate
+
+01:24:15.000 --> 01:24:19.000
+For classification, it's between 5 and 10
+
+01:24:19.000 --> 01:24:36.000
+And with AlexNet, you see this extreme drop in top five error rate from over 25% to slightly over 15%. And that proved that an end-to-end training, learning the kernel weights
+
+01:24:36.000 --> 01:24:48.000
+And not only how to do classification, but only to learn what feature features must be extracted to do this successfully, that that was a highly important
+
+01:24:48.000 --> 01:24:51.000
+approach obviously is still being done today.
+
+01:24:51.000 --> 01:24:56.000
+I show you how this curve continues later on
+
+01:24:56.000 --> 01:25:02.000
+But before that, I think if you know a little bit about CNNs
+
+01:25:02.000 --> 01:25:10.000
+And if you know how to train them, you can even use a pre-trained network. It is sometimes interesting to look at
+
+01:25:10.000 --> 01:25:14.000
+You know, what these kernels that you learn in each layer actually do.
+
+01:25:14.000 --> 01:25:18.000
+So let's say you have a pre-trained CNN
+
+01:25:18.000 --> 01:25:21.000
+You input an image
+
+01:25:21.000 --> 01:25:34.000
+It goes into your first convolution layer. And now you look at, you know, what is the outcome of the conf layers? So what do these filter kernels actually do with the image?
+
+01:25:34.000 --> 01:25:37.000
+So the first conf layers that you get
+
+01:25:37.000 --> 01:25:44.000
+You know, there might be, I don't know, 60, 96 kernels, so you get actually 96 different responses
+
+01:25:44.000 --> 01:25:53.000
+You can look at all of these 96 different images, and you will actually see what kind of features these learned kernels extract.
+
+01:25:53.000 --> 01:26:09.000
+And you should see a similarity to those features that our human visual perception extracts. These are low-level features that these learned kernels now extract, like edges, horizontal, vertical, diagonal edges. So these very low level kind of things
+
+01:26:09.000 --> 01:26:23.000
+If you look at the next conf layers in the middle, you see that these kernels extract more sophisticated features. So they extract maybe something like contours or areas with similar texture
+
+01:26:23.000 --> 01:26:32.000
+And so on. So those features that the different config layers extract become more and more sophisticated. And now you can actually see some
+
+01:26:32.000 --> 01:26:39.000
+overlapping shape of things, that's basically, you know, the network tries to
+
+01:26:39.000 --> 01:26:51.000
+To classification, obviously, here, and it tries to reduce dimensionalities by combining important feature patterns that it sees in different training images to
+
+01:26:51.000 --> 01:26:56.000
+to one thing, and that's why you see these patterns here that
+
+01:26:56.000 --> 01:27:03.000
+That appear very often in a similar way in multiple images and multiple image regions
+
+01:27:03.000 --> 01:27:09.000
+What this form of whole data set was this
+
+01:27:09.000 --> 01:27:21.000
+From our old data set. Now, this is only an example. I show you some more higher resolution images later on. But this is only an example. I think that's not
+
+01:27:21.000 --> 01:27:29.000
+All the image resolution you are seeing here, and it's also not all kernels that are trained in a particular
+
+01:27:29.000 --> 01:27:32.000
+in a particular network
+
+01:27:32.000 --> 01:27:52.000
+I'm not sure if that was your question. Was this from a whole data set? So actually, this is what you see here is from a single image. That's the input image, right? And you pass this input image to your CNN. That means at every layer, you have to do convolution, maybe 96 times if you have 96 kernels
+
+01:27:52.000 --> 01:28:08.000
+And these are the results after convolution with your 96 kernel. So these are your conflairs, right? If you go back to Alexnext, you have 96 conflairs. And if you pass one image in, that is actually this image here of this car
+
+01:28:08.000 --> 01:28:19.000
+And you do your first convolution for the first layer, you get 96 images. And if you visualize these 96 images, they would look like this.
+
+01:28:19.000 --> 01:28:31.000
+And if you go to the next layer and visualize the 256 images, they would look like this, but it's a bit too much, I guess, for a slide. That's why there's only a subset of
+
+01:28:31.000 --> 01:28:41.000
+of these images and also resolutions being shown. But I think the principle is clear because what you're seeing here is very similar to what happens in human visual perception
+
+01:28:41.000 --> 01:28:49.000
+We start with low-level feature extraction, and then the further we go in the perception chain
+
+01:28:49.000 --> 01:28:53.000
+the more context
+
+01:28:53.000 --> 01:28:56.000
+Rich features are extracted.
+
+01:28:56.000 --> 01:29:06.000
+Before we end up with having all of these features to do something with it, like reasoning or classification, classification, of course, is much simpler than reasoning.
+
+01:29:06.000 --> 01:29:20.000
+Yeah, again, the message here is this is what we do. That is what happens in between our eyes and our brain. Actually, that part of the brain that does reasoning
+
+01:29:20.000 --> 01:29:36.000
+Yeah, yes, I think this is from ResNet. Oh, no, sorry, this is from AlexNet 96 kernels in Conflayer 1, right? So this is what it learned in Conflayer 1 and you see all of these similar responses that give you
+
+01:29:36.000 --> 01:29:47.000
+low-level features like all sorts of edges and so on at different frequencies and so on. And interesting is this is spatial domain. This is just pixels in space
+
+01:29:47.000 --> 01:30:03.000
+This is the same information in frequency domain, right? We talked about how to do the transformation using Fourier transformation, for example, and you know that we are looking at pixels here, but we are looking at the spectral responses here, not at pixels anymore, not at intensities of pixels
+
+01:30:03.000 --> 01:30:08.000
+But at the magnitudes of frequencies, and you can actually see
+
+01:30:08.000 --> 01:30:24.000
+that these feature detectors are sensitive to different frequencies and different directions of images. So this is what, obviously, while training such a simple Cnn in the lowest level layers
+
+01:30:24.000 --> 01:30:27.000
+understand to be most important
+
+01:30:27.000 --> 01:30:32.000
+to perform things like classification. And of course, the further you go
+
+01:30:32.000 --> 01:30:38.000
+The more sophisticated these features get and they're becoming less and less
+
+01:30:38.000 --> 01:30:41.000
+Easy to interpret, but here you can still see
+
+01:30:41.000 --> 01:30:46.000
+similarities to these simple feature
+
+01:30:46.000 --> 01:30:51.000
+detectors of feature kernels that go for edges and so on
+
+01:30:51.000 --> 01:30:57.000
+So this is AlexNet, simple, five convolution layers
+
+01:30:57.000 --> 01:31:05.000
+And here are a few networks afterwards. VGG net or ResNet is something that you might know
+
+01:31:05.000 --> 01:31:10.000
+What happened over time is simply that
+
+01:31:10.000 --> 01:31:26.000
+You know, the number of layers become… your networks become deeper and we get some additional ideas like attention, attention layers that are included, which is also part of human visual perception, as I explained to you before. But that mainly
+
+01:31:26.000 --> 01:31:39.000
+in the past years. And of course, I will show you what happens after 2026 by showing you this curve, right? This is basically our five, our top five error rate again
+
+01:31:39.000 --> 01:31:54.000
+after ResNet times, say, 2515, 2016. This is where these kind of architectures with more than 100 conf layers performed like here already below
+
+01:31:54.000 --> 01:31:58.000
+Or better than humans, right? So we are below
+
+01:31:58.000 --> 01:32:07.000
+human performance, top five error rate below 5% already. But this is where we are today, simply because these
+
+01:32:07.000 --> 01:32:11.000
+networks mainly become deeper and deeper
+
+01:32:11.000 --> 01:32:17.000
+So we can extract those features better and better.
+
+01:32:17.000 --> 01:32:32.000
+Okay, so this is basically it for feature extraction. And last thing I wanted to share with you in one minute is just to give you an idea about that features are not only used for scene understanding like classification
+
+01:32:32.000 --> 01:32:47.000
+Or vision reasoning, but can be also used for other things, not only image registration. So from our own research, we do this, yeah, we do a lot of signal processing, machine learning to make things visible under difficult conditions, like occlusion, so we can make
+
+01:32:47.000 --> 01:32:59.000
+These people visible from early images where you cannot see them in normal photographs from drones or from helicopters. So this is simple signal processing
+
+01:32:59.000 --> 01:33:10.000
+But we can use this kind of signal data for image fusion. So let's say you are search and rescue or firefighter
+
+01:33:10.000 --> 01:33:14.000
+personnel, and you get this kind of
+
+01:33:14.000 --> 01:33:29.000
+This kind of data, where you either see the normal aerial images with occlusion, but you have an idea because you can see trees and so on, where you are, where you are looking at, at what you're looking at, at what area you're looking at
+
+01:33:29.000 --> 01:33:47.000
+Or you can get these other images where the occlusion has completely been removed, and you see things on the ground, but you don't see any… you have no spatial orientation anymore, because you're no longer seeing the trees and some ground structure anymore.
+
+01:33:47.000 --> 01:33:56.000
+So what we can use image features for, and in this case, VGGE features were used, is to fuse the most important
+
+01:33:56.000 --> 01:34:04.000
+image features from multiple image domains. So we have, for example, here, RGB images with all details
+
+01:34:04.000 --> 01:34:11.000
+like trees, you see all spatial information, but you have occlusion, and you see nothing on the ground, or very little.
+
+01:34:11.000 --> 01:34:26.000
+Then you have thermal images. So first is RGB with color. Second is temperature. And we can actually see what's on the ground, but we have no trees anymore. And then maybe we have also color information on the ground
+
+01:34:26.000 --> 01:34:29.000
+Without occlusion, without trees.
+
+01:34:29.000 --> 01:34:37.000
+And we can now have basically the features from big neural network
+
+01:34:37.000 --> 01:34:46.000
+And try to learn what image features in all of these domains are most important and should be fused in a single image
+
+01:34:46.000 --> 01:34:48.000
+Such that we
+
+01:34:48.000 --> 01:34:57.000
+The most relevant information. That means we want to preserve spatial details for orientation, but we still want to see on the ground
+
+01:34:57.000 --> 01:35:12.000
+And instead of simple alpha blending of the images, which would suppress in all channels important information, we have a neural network that decides what is the most important information where you pay most attention to
+
+01:35:12.000 --> 01:35:15.000
+What is the most salient information
+
+01:35:15.000 --> 01:35:30.000
+And that is called image fusion. So you have multiple images in different domains, maybe RGB, maybe thermal, maybe with occlusion, without occlusion. And the question is, how do I combine these images? Alpha blending is an option, simple averaging, yeah
+
+01:35:30.000 --> 01:35:43.000
+But of course, you will lose in each domain important information. Using a neural network that learns how to combine the most important features is much more efficient
+
+01:35:43.000 --> 01:35:56.000
+But for that, you need to have the features, right? So that is what we extract with these neural networks. So this is an example from wildfire, where we use drones to detect fires below the vegetation
+
+01:35:56.000 --> 01:36:10.000
+Without seeing flames, yeah, it's basically ground and surface fires that we get in occlusion removed thermal images, but we still have the RGB images where you have spatial information
+
+01:36:10.000 --> 01:36:21.000
+So combining them using a neural network gives firefighters an idea where the hotspots are, but also relative to the tree structure and some other
+
+01:36:21.000 --> 01:36:28.000
+environment features where they are located visually. So, by using image fusion techniques, and that's where
+
+01:36:28.000 --> 01:36:31.000
+Image features are used for too
+
+01:36:31.000 --> 01:36:33.000
+That's it for today.
+
+01:36:33.000 --> 01:36:36.000
+Any questions on
+
+01:36:36.000 --> 01:36:42.000
+On features. Obviously, you understand it's very important, it's very fundamental to everything we do in the next
+
+01:36:42.000 --> 01:36:46.000
+Couple of lectures
+
+01:36:46.000 --> 01:36:49.000
+I have a question
+
+01:36:49.000 --> 01:37:07.000
+It's about our perception and basically neurons. You were showing the features and I believe you stated that that's how our eyes perceive it, because we see like shapes and
+
+01:37:07.000 --> 01:37:08.000
+No.
+
+01:37:08.000 --> 01:37:17.000
+lines and circles and all those kind of features. And are… is that how our perception perceives it at first and then filters it so we see that information or
+
+01:37:17.000 --> 01:37:22.000
+No.
+
+01:37:22.000 --> 01:37:23.000
+Okay.
+
+01:37:23.000 --> 01:37:34.000
+I hope to make it clear that this is not how we perceive it at first. What we perceive at first is basically the images that are projected on our retina, right? So we have photoreceptors on our retina that are sensitive to red, green, and blue colors, and to brightness
+
+01:37:34.000 --> 01:37:43.000
+That is similar to an image that a camera records on a sensor. But what happens in our part of our brain after
+
+01:37:43.000 --> 01:37:50.000
+that information goes through the optical nerve here, from the eye to the brain
+
+01:37:50.000 --> 01:38:06.000
+Our brain processes this image and extracts features, low-level features, higher level features, and these higher level features go into a visual working memory. And that's what our brain uses. That information here is what our brain uses to do
+
+01:38:06.000 --> 01:38:15.000
+More sophisticated things like reasoning or the classification. But it's definitely not what ends up on our retina.
+
+01:38:15.000 --> 01:38:16.000
+Okay.
+
+01:38:16.000 --> 01:38:21.000
+And this year is what we discussed today, how neural networks do it
+
+01:38:21.000 --> 01:38:24.000
+Okay, I see, I see. Thank you.
+
+01:38:24.000 --> 01:38:26.000
+You're welcome.
+
+01:38:26.000 --> 01:38:30.000
+Any more questions?
+
+01:38:30.000 --> 01:38:38.000
+If that's not the case, this is what we are continuing on next time. So next week we talk about segmentation, right? So how
+
+01:38:38.000 --> 01:38:53.000
+How's seen understanding on a low level still can be done by identifying regions in the image that belong to similar objects. We have a class on segmentation and on classification, so object detection will be on classification, but we talk about segmentation first
+
+01:38:53.000 --> 01:38:59.000
+And that's how we continue based on these low-level things, we go
+
+01:38:59.000 --> 01:39:14.000
+further and make it a bit more sophisticated until you end up with those models that most of you use today when you do image processing with deep learning, but you have to understand the fundamentals if you want to understand how these things work
+
+01:39:14.000 --> 01:39:20.000
+Okay, then, thank you very much, and looking forward to see you next week. Bye-bye.
+
+01:39:20.000 --> 01:39:29.000
+Thank you, I'm fine.
+

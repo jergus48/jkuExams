@@ -16,7 +16,7 @@ export default function Companion({id,page,onPage}) {
   const query = search.trim();
   useEffect(()=>{
     const controller = new AbortController();
-    const local = window.cs329zSpeech?.[id];
+    const local = window.cvSpeech?.[id] ?? window.cs329zSpeech?.[id];
     if (local) { setData(local); return; }
     fetch("./transcripts/"+id+".json",{signal:controller.signal})
       .then(response => {

@@ -175,40 +175,52 @@
       "pages": 158
     },
     {
-      "name": "Lec2_Capturing_Digital_Images (1)",
+      "name": "02 · Capturing Digital Images",
       "course": 3,
       "path": "computer vision/slides/Lec2_Capturing_Digital_Images (1).pdf",
-      "pages": 44
+      "pages": 44,
+      "lecture": 2,
+      "transcript": "cv02"
     },
     {
-      "name": "Lec3_Digital_Image_Processing (1)",
+      "name": "03 · Digital Image Processing",
       "course": 3,
       "path": "computer vision/slides/Lec3_Digital_Image_Processing (1).pdf",
-      "pages": 50
+      "pages": 50,
+      "lecture": 3,
+      "transcript": "cv03"
     },
     {
-      "name": "Lec4_Machine_Learning",
+      "name": "04 · Machine Learning",
       "course": 3,
       "path": "computer vision/slides/Lec4_Machine_Learning.pdf",
-      "pages": 52
+      "pages": 52,
+      "lecture": 4,
+      "transcript": "cv04"
     },
     {
-      "name": "Lec5_Feature_Extraction",
+      "name": "05 · Feature Extraction",
       "course": 3,
       "path": "computer vision/slides/Lec5_Feature_Extraction.pdf",
-      "pages": 37
+      "pages": 37,
+      "lecture": 5,
+      "transcript": "cv05"
     },
     {
-      "name": "Lec6_Segmentation",
+      "name": "06 · Segmentation",
       "course": 3,
       "path": "computer vision/slides/Lec6_Segmentation.pdf",
-      "pages": 34
+      "pages": 34,
+      "lecture": 6,
+      "transcript": "cv06"
     },
     {
-      "name": "Lec7_Optical_Flow",
+      "name": "07 · Optical Flow",
       "course": 3,
       "path": "computer vision/slides/Lec7_Optical_Flow.pdf",
-      "pages": 56
+      "pages": 56,
+      "lecture": 7,
+      "transcript": "cv07"
     },
     {
       "name": "slides",
@@ -353,6 +365,37 @@
       "course": 4,
       "path": "Math/quiz2/sol_8 (2).pdf",
       "pages": 6
+    },
+    {
+      "name": "01 · Introduction and Course Overview",
+      "course": 3,
+      "path": "computer vision/slides/Lec1_Introduction_and_Overview.pdf",
+      "pages": 57,
+      "lecture": 1
+    },
+    {
+      "name": "08 · Object Detection",
+      "course": 3,
+      "path": "computer vision/slides/Lec8_Object_Detection.pdf",
+      "pages": 47,
+      "lecture": 8,
+      "transcript": "cv08"
+    },
+    {
+      "name": "09 · Multi-View Geometry",
+      "course": 3,
+      "path": "computer vision/slides/Lec9_Multi-View_Geometry.pdf",
+      "pages": 45,
+      "lecture": 9,
+      "transcript": "cv09"
+    },
+    {
+      "name": "10 · 3D Vision",
+      "course": 3,
+      "path": "computer vision/slides/Lec10_3D_Vision.pdf",
+      "pages": 50,
+      "lecture": 10,
+      "transcript": "cv10"
     }
   ],
   "figures": {

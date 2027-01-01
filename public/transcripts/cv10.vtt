@@ -1,0 +1,1700 @@
+WEBVTT
+
+00:00:07.000 --> 00:00:19.000
+So welcome back to Computer Vision. Topic today is 3D vision and maybe you can quickly let me know if you can see and hear me.
+
+00:00:19.000 --> 00:00:22.000
+Can anyone hear me and see me?
+
+00:00:22.000 --> 00:00:25.000
+Okay, thank you.
+
+00:00:25.000 --> 00:00:41.000
+So topic today again is 3D vision and last time that is two weeks ago before the holiday, we talked about body view geometry, which is the fundamental basis for 3D reconstruction. And today, last time it was more model based. So we learned about
+
+00:00:41.000 --> 00:00:52.000
+geometry and more the mathematical principles of 3D reconstruction. Today, we mainly look at learning-based approaches for 3D reconstruction.
+
+00:00:52.000 --> 00:00:58.000
+At that time last week, we talked about you need multiple views for reconstruction, at least two
+
+00:00:58.000 --> 00:01:10.000
+We looked at structure from motion and we have seen a limit on how many views or how many points you need to see at least from how many views to solve this problem.
+
+00:01:10.000 --> 00:01:26.000
+And if you remember right, that was at least two views. Yeah, you need to see at least two views and four points to get 3D reconstruction mathematically done. The more views, of course, and the more points, the better
+
+00:01:26.000 --> 00:01:35.000
+the better constrained or over-constrained gets your equation system that you have to actually solve
+
+00:01:35.000 --> 00:01:51.000
+And we have seen very extreme cases where entire city parts are reconstructed, so many points of surfaces captured by many images, basically images of tourist photos that were uploaded to databases like flickers, which we can use
+
+00:01:51.000 --> 00:01:55.000
+To reconstruct the geometry.
+
+00:01:55.000 --> 00:02:11.000
+So this is all the math part, and today we talk again about 3D vision and how to do this using machine learning without mathematical principles. So everything that you learned last time is somehow implicitly learned
+
+00:02:11.000 --> 00:02:24.000
+So we have talked about classification so far. We have talked about semantic segmentation, object detection, instant segmentation, and everything that we talked about so far was in 2D.
+
+00:02:24.000 --> 00:02:30.000
+Right, so we, you know how to do classification, how to do segmentation, and so on in 2D
+
+00:02:30.000 --> 00:02:46.000
+But in 2D, of course, there's still a certain ambiguity in terms of scene understanding. So if you think about these kind of images, or this kind of representation of a 3D environment where you have more sophisticated
+
+00:02:46.000 --> 00:02:56.000
+materials presence like transparent object things are not so easy anymore in terms of understanding. So if you think about
+
+00:02:56.000 --> 00:02:59.000
+Are you able to understand, for example.
+
+00:02:59.000 --> 00:03:15.000
+how far these glasses are apart. You need to use a little bit of context knowledge. So maybe use at the bottom and get some reference and see maybe because the bottoms of the glasses have a certain order and there is some occlusion here
+
+00:03:15.000 --> 00:03:26.000
+That gives you a hint about debt. But if you ignore the lower part for a moment and only look at the upper part, things become a bit more difficult, right?
+
+00:03:26.000 --> 00:03:30.000
+So here you again from context and from
+
+00:03:30.000 --> 00:03:43.000
+the knowledge of scene understanding that you have, you see some effects that give you a hint of refraction, for example, and that may be tells you what object is behind another object.
+
+00:03:43.000 --> 00:03:59.000
+So this is all based on say context and your basically the knowledge that you have learned and seen understanding. And the question is, of course, how can we do this with deep learning
+
+00:03:59.000 --> 00:04:15.000
+On a… basically on a learning basis, even if we are dealing with very sophisticated sceneries such as this. So transparency with a classical model-based approach like we have learned last time, most often fail
+
+00:04:15.000 --> 00:04:21.000
+Because you remember that the most important step
+
+00:04:21.000 --> 00:04:36.000
+In depth reconstruction from Multiview is feature matching. So we have to find features that belong to the same visible scene point in multiple views. And once we have this, things are relatively simple
+
+00:04:36.000 --> 00:04:46.000
+But in case of transparency, finding robust features and matching them in other views is really, really hard because the features are simply not
+
+00:04:46.000 --> 00:05:01.000
+unique. They are very often very little. They have very often very little uniqueness. So you need a little bit in machine learning, you need to use a little bit of what we applied in scene understanding here
+
+00:05:01.000 --> 00:05:06.000
+That goes beyond simple feature matching
+
+00:05:06.000 --> 00:05:14.000
+Okay, so last time, again, we talked about this idea using multiple views, at least two
+
+00:05:14.000 --> 00:05:32.000
+And to reconstruct depth, and that is in computer vision called step from stereo or depth from multi view. So if you have 2 cameras, it's called depth from stereo, and if you have multiple recordings called depth from multi view
+
+00:05:32.000 --> 00:05:43.000
+multi-views, and it follows the principle that we discussed last time. So basically the idea is you need to find corresponding features
+
+00:05:43.000 --> 00:05:55.000
+multiple image planes that look at the scenery from different perspectives. And once you have this, you can reply relatively simple geometry, geometric constraints to
+
+00:05:55.000 --> 00:06:01.000
+understand where that point is, or how far is away from your cameras.
+
+00:06:01.000 --> 00:06:04.000
+So this idea is, in computer vision
+
+00:06:04.000 --> 00:06:11.000
+No matter if you use model-based or learning-based approaches, it's not the only way of getting depth.
+
+00:06:11.000 --> 00:06:15.000
+In principle
+
+00:06:15.000 --> 00:06:32.000
+reconstructing depth from some information in computer vision is called depth from X, where X is a placeholder for the kind of information that we have for that reconstruction. So depth from stereo, where X is replaced by stereo
+
+00:06:32.000 --> 00:06:43.000
+a multi-view, obviously the hint for reconstructing debt and the scene environment comes from multi-view perspective. That's the main hint.
+
+00:06:43.000 --> 00:06:48.000
+Right? But we couldn't we can also reconstruct that from
+
+00:06:48.000 --> 00:07:01.000
+The same perspective, so you capture multiple images from the same perspective, you're not changing the camera pose, but what you do change is the pose of your light sources. So let's say you have controlled lighting
+
+00:07:01.000 --> 00:07:13.000
+And you can turn on a light source at a particular position once at a time, so you can change the position of the light source and record multiple images. Perspective doesn't change
+
+00:07:13.000 --> 00:07:29.000
+But what changes is the shading on the surfaces. And from that shading information, we can also reconstruct that these approaches are called depth from shading, where the X here in the placeholder is replaced by shading
+
+00:07:29.000 --> 00:07:36.000
+Another possibility is, again, take images, multiple images from the same perspective
+
+00:07:36.000 --> 00:07:51.000
+Don't change shading, but change the focal length of your camera. So if you can shift your focal plane, you capture an image where the focal plane is here, then you capture another one where the focal plane is here, and so on. So you change focus
+
+00:07:51.000 --> 00:07:58.000
+The appearance of the scene in these images change, because, let's say, if your focal plane is here
+
+00:07:58.000 --> 00:08:04.000
+Then what you would see sharply in this image is those surface portions
+
+00:08:04.000 --> 00:08:14.000
+that are located in depth on your focal plane. Everything else will be blurred. Anything that's behind or in front, that focal plane will be unsharp
+
+00:08:14.000 --> 00:08:29.000
+So for this focal plane, maybe these points are in focus, and for this focal plane, maybe this point, and this point is in focus, and so on. And if you have a possibility to robustly, you get an image stack, obviously
+
+00:08:29.000 --> 00:08:39.000
+So if you basically look at the same XY coordinate and look at all the different pixels along your focus stack set coordinate
+
+00:08:39.000 --> 00:08:53.000
+If you are able to reliably understand that this point is much more in focus at that Xy coordinate than anything else along along depth
+
+00:08:53.000 --> 00:09:01.000
+Then you are able to reconstruct also your scene geometry, but with the hint of defocus information
+
+00:09:01.000 --> 00:09:09.000
+And in this case, these approaches are called depth from defocus or depth from focus. So depending on what kind of information you have
+
+00:09:09.000 --> 00:09:12.000
+You can do depth reconstruction
+
+00:09:12.000 --> 00:09:15.000
+But it does not necessarily have to be
+
+00:09:15.000 --> 00:09:32.000
+from stereo or from multiple different perspective images. It can be same perspective, and you change something else, like shading the lighting, or the focus of your optics. And there are all sorts of other depth from X where X is replaced by some other
+
+00:09:32.000 --> 00:09:35.000
+changes, reconstruction techniques.
+
+00:09:35.000 --> 00:09:49.000
+But what, so far, most of them have in common is that you have to record multiple images for that reconstruction, right? Either multiple views or same perspectives under different lighting or different focus.
+
+00:09:49.000 --> 00:09:51.000
+And the question is
+
+00:09:51.000 --> 00:09:59.000
+Can we do that pre-construction with a single shot, like with a single image? No changes at all, right?
+
+00:09:59.000 --> 00:10:07.000
+And that is a bit difficult when you think from it from a mathematical point of view, only considering those models
+
+00:10:07.000 --> 00:10:12.000
+That we talked about last time
+
+00:10:12.000 --> 00:10:25.000
+And not considering, say, the knowledge that someone like you has learned about scene interpretation and that a deep learning approach can also learn, right? So if you just go for
+
+00:10:25.000 --> 00:10:33.000
+pure mathematics, basically solving equations systems. That's what all of these techniques do at the end of the day
+
+00:10:33.000 --> 00:10:38.000
+There's no training data, there's nothing that you can actually learn
+
+00:10:38.000 --> 00:10:53.000
+Then you will fail, then you will actually understand that reconstructing that from a single image is really an ill-posed problem. And the reason is, if you look at an image and understand that an image is just a matrix of
+
+00:10:53.000 --> 00:10:56.000
+RGB pixels, for example
+
+00:10:56.000 --> 00:11:00.000
+The colors of the RGB values per pixel
+
+00:11:00.000 --> 00:11:16.000
+are influenced by different things in your scenery, and they intermix. So one thing is the shape that you're interested in. So the appearance of pixels of a certain surface in your image depends on the
+
+00:11:16.000 --> 00:11:19.000
+shape of the object.
+
+00:11:19.000 --> 00:11:31.000
+But they also depend on the reflectance, like the color of your surface, and they also depend on the shading, like the lighting conditions in your environment.
+
+00:11:31.000 --> 00:11:41.000
+And all of these three channels intermix and basically give you at the end those pixels and the colors at each pixel that you see in the image
+
+00:11:41.000 --> 00:11:47.000
+And you're simply not able, mathematically, at least not in a robust way, to tell
+
+00:11:47.000 --> 00:12:03.000
+If a particular pixel color or change in pixel color can be related to either this, this, or this simply because they intermix. So you're looking at an ill-posed problem if you're trying to solve this mathematically
+
+00:12:03.000 --> 00:12:15.000
+But again, from a machine learning point of view, we can try to train the model that uses a little bit of context knowledge that it has learned, just like you
+
+00:12:15.000 --> 00:12:21.000
+I have learned this because you know that this part of the surface
+
+00:12:21.000 --> 00:12:24.000
+should be closer to the camera
+
+00:12:24.000 --> 00:12:29.000
+Then this part, right? Because you know it's a nose and that sticks out
+
+00:12:29.000 --> 00:12:36.000
+And if you… if you are able to learn this this context knowledge
+
+00:12:36.000 --> 00:12:43.000
+Then you can also apply it for depth reconstruction, but that is, of course, not the case with any of these models.
+
+00:12:43.000 --> 00:12:57.000
+Okay, so before we look at these deep learning approaches, we need to first talk about how depth is represented in general. So what kind of data structures can we use to represent depth
+
+00:12:57.000 --> 00:13:05.000
+For images as clear as a 2D matrix, right? It's a 2D tensor with some scalar values at
+
+00:13:05.000 --> 00:13:08.000
+pixel at every coefficient
+
+00:13:08.000 --> 00:13:14.000
+And one way of representing depth is also to represent debt in that same format.
+
+00:13:14.000 --> 00:13:22.000
+A 2D tensor, where at every pixel you have no color information, but distance information, depth
+
+00:13:22.000 --> 00:13:29.000
+depth information, basically the distance of that scene point away from your camera.
+
+00:13:29.000 --> 00:13:42.000
+So everything that you see here, because my slides are only 2D, you have to add one dimension, right? So this is a visual representation of a depth map, which is supposed to be a two-dimensional matrix
+
+00:13:42.000 --> 00:13:55.000
+that stores value, scalar values, at every single pixel. And in case of depth maps, that's not color, but it's actually distance information. So this is one way of representing depth
+
+00:13:55.000 --> 00:14:03.000
+Another way is to use voxel grids that would be three-dimensional tensors, or three-dimensional matrices
+
+00:14:03.000 --> 00:14:05.000
+So you have to actually
+
+00:14:05.000 --> 00:14:18.000
+do this here if you want to represent this properly. And in this case, you have at every single voxel, at every single point in this 3D grid some information about
+
+00:14:18.000 --> 00:14:32.000
+Is it located on a surface in your scenery or not? Or you have some information about what is the opacity, what's the color of a surface point at a particular XYZ position inside this grid
+
+00:14:32.000 --> 00:14:40.000
+And if you have, say, void points like air, you have a high transparency and you understand, okay, that is not a scene point
+
+00:14:40.000 --> 00:14:54.000
+The problem with voxel grids is just like with depth maps and 2D tensors, they have a fixed resolution, right? So you have for a voxel grid, if you want to represent 3D scenery and a voxel grid
+
+00:14:54.000 --> 00:15:10.000
+We have to decide how high resolution you want to make this grid. Two cores would not recover or not resemble small surface details, so you would need to use higher resolutions to resemble them and
+
+00:15:10.000 --> 00:15:21.000
+represent them, but higher resolution means larger matrices that you have to process, simply because you have a basically a uniform
+
+00:15:21.000 --> 00:15:23.000
+kind
+
+00:15:23.000 --> 00:15:41.000
+Geometry, grid resolution. So your surface points that you are looking at cannot be at arbitrary positions, but they have to be at individual discrete positions and where these positions are depend on the resolution of these voxel grids
+
+00:15:41.000 --> 00:15:50.000
+And that is different to the third representation of debt that you can think of, and that would be point clouds.
+
+00:15:50.000 --> 00:16:05.000
+Point clouds is just a set of 3D points, 3D portents. So you basically try to have a list of points with 3D coordinates that belong to your surface. And because these 3D coordinates
+
+00:16:05.000 --> 00:16:08.000
+are not per se
+
+00:16:08.000 --> 00:16:24.000
+have to fit in a fixed resolution discrete coordinate system, of course, at some point, your floating point resolution has a limit, but that is, of course, much higher resolve than a fixed resolution voxel grid resolution. So in this case, these points can
+
+00:16:24.000 --> 00:16:40.000
+More or less arbitrary positions, so you are not having the limits of voxel grids where you have to fix the discrete resolution of your surface representation, your scene representation with the voxel grid representation
+
+00:16:40.000 --> 00:16:55.000
+So here you have the freedom to describe everything 3D point in a 3D environment by an arbitrary X, Y, set and not a discrete XY set coordinate.
+
+00:16:55.000 --> 00:17:10.000
+So this is one other possibility having point cloud representations and these points do not really represent surfaces. So every point is located on a surface, but actually you don't know
+
+00:17:10.000 --> 00:17:15.000
+What happens in between, yeah, because you have no information about
+
+00:17:15.000 --> 00:17:17.000
+Those
+
+00:17:17.000 --> 00:17:29.000
+Those gaps between the points, if your surface is discontinued here, or if it's continuing, if it's continuing, is it linear, or is it changing shape? You don't know that
+
+00:17:29.000 --> 00:17:33.000
+And to overcome this
+
+00:17:33.000 --> 00:17:49.000
+And what you could do is you can take your point clouds and triangulate those points and triangulation means you're trying to compute meaningful connections between your points that could be linear connections
+
+00:17:49.000 --> 00:17:58.000
+like lines in 2D or triangles in 3D, like planar connections
+
+00:17:58.000 --> 00:18:13.000
+And you're assuming that basically your surface continues in between these gaps in a linear way. So that means in this case, you're assuming that other surface points in between your sampled
+
+00:18:13.000 --> 00:18:15.000
+3D points
+
+00:18:15.000 --> 00:18:20.000
+are located on a line, yeah? And in 3D, it would be located on a plane
+
+00:18:20.000 --> 00:18:27.000
+So computing these triangularizations in 3D most often
+
+00:18:27.000 --> 00:18:35.000
+What you get is a triangle mesh, so basically you're connecting your points with triangles, and that triangle mesh represents your surface.
+
+00:18:35.000 --> 00:18:46.000
+So triangles would be linear, piecewise linear approximations of those gaps in between and lines would also be
+
+00:18:46.000 --> 00:18:52.000
+piecewise linear, but you don't have to approximate in a linear way using
+
+00:18:52.000 --> 00:19:03.000
+Basically spline representations, for example, you can have also some nonlinear representation in between sample points.
+
+00:19:03.000 --> 00:19:17.000
+But that would be another possibility to represent 3D surfaces. And the last example would be to represent 3D surfaces using implicit functions. So you're trying to reconstruct
+
+00:19:17.000 --> 00:19:23.000
+The parameters of functions to represent a surface
+
+00:19:23.000 --> 00:19:33.000
+So, think about, for example, a line in 2D and you have a function that basically tells you if a point along the x-axis
+
+00:19:33.000 --> 00:19:38.000
+Or, say, a point along with XY coordinates is located on the line or not
+
+00:19:38.000 --> 00:19:54.000
+So let's say if you have an XY coordinate and the result of this function is zero, that means it's located on the line. If you get some larger than 0 value, then it's somewhere on that side of the line. And if it's a lower than 0 value, then it's
+
+00:19:54.000 --> 00:20:08.000
+On the other side of the line, and how large the value is also tells you about how far am I away from that line. So this function would be an implicit representation of
+
+00:20:08.000 --> 00:20:13.000
+A line in this example, if you extend this to 3D of a surface
+
+00:20:13.000 --> 00:20:29.000
+And what we can try to do is we can try to represent surfaces using those parameters that you need inside such an implicit function to represent a particular surface
+
+00:20:29.000 --> 00:20:33.000
+And that would be called implicit surface representation.
+
+00:20:33.000 --> 00:20:44.000
+So for all of these surface representations, we have different deep learning models that learn how to produce this from images.
+
+00:20:44.000 --> 00:20:49.000
+I will very quickly show you how this works
+
+00:20:49.000 --> 00:20:53.000
+How you get depth map from a single image
+
+00:20:53.000 --> 00:21:13.000
+You can think about it by yourself, and I guess you have already the principal tools, you know already the principal tools, and that means you know the principal architectures, what kind of model you can use to make this happen. You maybe have to think about what's the training data, what's the loss function, but I guess everybody has an idea
+
+00:21:13.000 --> 00:21:22.000
+When you have a little bit of a background now in machine learning, what kind of architecture is suitable for this? Maybe not transformers, right?
+
+00:21:22.000 --> 00:21:32.000
+And we will talk more in detail about this because this is state of the art at the moment, and I give you only very
+
+00:21:32.000 --> 00:21:49.000
+few ideas on how to do this with deep learning models. I will show you what people have done in the past at the very beginning, when actually people tried to learn these kind of representations with
+
+00:21:49.000 --> 00:22:07.000
+particular model types. Today, you have all sorts of more sophisticated architectures, but in principle, these old approaches still exist, of course, with refined models and deeper models that are more sophisticated today. But in principle, the same
+
+00:22:07.000 --> 00:22:10.000
+Yeah, basic architectures are still used
+
+00:22:10.000 --> 00:22:15.000
+So that's the plan, right? We start with depth maps and the question
+
+00:22:15.000 --> 00:22:32.000
+How do we get depth maps? So classically, without machine learning, we need some sort of at least stereo camera systems. If you buy them today, like from Microsoft, I don't even know if they sell connect, but there are other companies that sell similar things for game consoles
+
+00:22:32.000 --> 00:22:35.000
+was sold similar things
+
+00:22:35.000 --> 00:22:48.000
+You will have basically compact cameras that have multiple cameras embedded. So there are two cameras here. There's usually some infrared projector
+
+00:22:48.000 --> 00:22:57.000
+that projects a random dot pattern into the environment to make sure there are really features, even if you have a uniform surface
+
+00:22:57.000 --> 00:23:12.000
+So it projects infrared points on it. So it has features and these cameras actually look at infrared so they see actually these infrared projected points for depth reconstruction. So what happens here
+
+00:23:12.000 --> 00:23:19.000
+Internally is everything that we discussed before, like last week, so there's some feature matching going on
+
+00:23:19.000 --> 00:23:32.000
+These patterns that are projected are random patterns usually to make sure that you have no similar features that you can be confused with when doing the matching
+
+00:23:32.000 --> 00:23:38.000
+So feature matching is done, and then the triangularization is done to get depth values
+
+00:23:38.000 --> 00:23:46.000
+That's usually what you get, yeah? So this is color-coded, and the color code represents distance
+
+00:23:46.000 --> 00:23:55.000
+From this camera system here, yeah, you get blue as close and red is further away. Yeah
+
+00:23:55.000 --> 00:24:01.000
+So this is what you would get classically by using
+
+00:24:01.000 --> 00:24:03.000
+at least two cameras
+
+00:24:03.000 --> 00:24:07.000
+And by doing what we discussed last time
+
+00:24:07.000 --> 00:24:14.000
+Of course, this is done in real time, right? So everything that we discussed before, and you know with the epipolar
+
+00:24:14.000 --> 00:24:30.000
+constraints, we speed up the pattern or the feature search, the feature matching search quite a lot, and that is why for limited resolutions, let's say 512 square resolutions
+
+00:24:30.000 --> 00:24:35.000
+You can easily get this done in real time
+
+00:24:35.000 --> 00:24:37.000
+Read time means maybe
+
+00:24:37.000 --> 00:24:41.000
+50, 100 frames per second or so
+
+00:24:41.000 --> 00:24:53.000
+So what you do is you deal with tensors that have certain height and width. That's the image resolution and three color channels, RGB, for example.
+
+00:24:53.000 --> 00:25:05.000
+That would be your images. On that side, and what you want to get, if you think about the deep learning approach now that does it instead of using such a stereo camera system
+
+00:25:05.000 --> 00:25:18.000
+What you want to get is the step maps. That's a tensor in H times W height and width resolution, and what it stores is one single scalar, and that's the depth
+
+00:25:18.000 --> 00:25:22.000
+Okay, so the question is, is it possible
+
+00:25:22.000 --> 00:25:40.000
+To learn how to get from such a tensor, such a tensor. So input is an RGB image, output is the corresponding depth map single shot right without any additional information. And obviously, that only works if you are able to understand the scene
+
+00:25:40.000 --> 00:25:53.000
+The scenery, right? You're able to understand. This is something like a chair and it has a certain size maybe. And this is a bookshelf, and it has a different proportional size. And
+
+00:25:53.000 --> 00:26:04.000
+You know, these kind of things implicitly, of course, not explicitly, is what you would learn when you train a certain architecture to go from here to here.
+
+00:26:04.000 --> 00:26:15.000
+So what kind of architecture? I think that should be clear to everyone. If what we are dealing is with tensors of a certain spatial resolution
+
+00:26:15.000 --> 00:26:25.000
+And the output is another tensor of similar resolution. So I guess we are looking at auto encoders again. Something like units or so
+
+00:26:25.000 --> 00:26:42.000
+That… that would be a suitable architecture for doing this. I'm not saying it's not possible with transformers today. Everything we talk about here on a CNN level can be done with transformers today, but this would be, I guess, the easy
+
+00:26:42.000 --> 00:26:47.000
+way to understand how to get depth maps predicted from single images.
+
+00:26:47.000 --> 00:26:51.000
+So input is your
+
+00:26:51.000 --> 00:26:55.000
+RGB tensor output is your depth tensor
+
+00:26:55.000 --> 00:27:01.000
+And all you need to do is you need a lot of training data, right? You need a lot
+
+00:27:01.000 --> 00:27:02.000
+correlating
+
+00:27:02.000 --> 00:27:04.000
+tensors
+
+00:27:04.000 --> 00:27:14.000
+You can get this from simulation, for example, when you have something like Blender, you can render these images, you can also render these images. So if you produce a lot of
+
+00:27:14.000 --> 00:27:21.000
+Realistic training data that represents certain
+
+00:27:21.000 --> 00:27:26.000
+distribution of what you actually see in real world
+
+00:27:26.000 --> 00:27:39.000
+Then you can actually generalize this, and then input new images and estimate hopefully realistic depth maps from it.
+
+00:27:39.000 --> 00:27:49.000
+So the architecture in this case would be an autoencoder, and the loss function we are looking at is, for example, something like a simple L2 norm, right? So you take
+
+00:27:49.000 --> 00:27:56.000
+logarithmically scaled the depth, the predicted depth maps and subtract
+
+00:27:56.000 --> 00:28:07.000
+ground truth step map, which you have from simulation data, right? And that L2 norm is your loss function in this case. Yeah, you need a lot of training data
+
+00:28:07.000 --> 00:28:12.000
+Keep on doing this, and if you make sure that the distribution of your data
+
+00:28:12.000 --> 00:28:14.000
+is
+
+00:28:14.000 --> 00:28:16.000
+representative
+
+00:28:16.000 --> 00:28:33.000
+Then you can actually also reconstruct depth maps of new images that fall in the same distribution, right? So if you, for example, only have training data that shows flowers in a grass meadow, you might not be able to reconstruct
+
+00:28:33.000 --> 00:28:38.000
+These kind of scenes, because they are falling in a different distribution
+
+00:28:38.000 --> 00:28:47.000
+But if your training data is representative for what you want to reconstruct, that principle should work.
+
+00:28:47.000 --> 00:28:51.000
+Any idea why this does not work?
+
+00:28:51.000 --> 00:28:56.000
+As I explain it now. So it's one fundamental problem
+
+00:28:56.000 --> 00:29:02.000
+In this kind of approach
+
+00:29:02.000 --> 00:29:11.000
+If you have an idea, you can unmute yourself or post it into the chat.
+
+00:29:11.000 --> 00:29:21.000
+The problem that we have to deal with here is an ambigu, adept ambiguity or scale depth ambiguity problem. And that is if
+
+00:29:21.000 --> 00:29:23.000
+Say you have
+
+00:29:23.000 --> 00:29:26.000
+an object that is small
+
+00:29:26.000 --> 00:29:27.000
+And close
+
+00:29:27.000 --> 00:29:32.000
+Versus the same object in large and further away
+
+00:29:32.000 --> 00:29:38.000
+It projects to the same image footprint, and then we have a problem in terms of
+
+00:29:38.000 --> 00:29:46.000
+Understanding what is the right scale versus the right depth, right? And that is something that
+
+00:29:46.000 --> 00:29:53.000
+That deep learning models have. And sometimes we humans also have
+
+00:29:53.000 --> 00:30:11.000
+If it's not clear, I mean, maybe with cats it's clear because they have similar size, and you are able to understand what is a baby cat, what's an adult cat. But if you think at more… at other objects that really exist at multiple scales, and where it makes sense
+
+00:30:11.000 --> 00:30:16.000
+To see them at multiple scales, then maybe we have that similar
+
+00:30:16.000 --> 00:30:19.000
+Adept ambiguity problem
+
+00:30:19.000 --> 00:30:35.000
+Actually, we humans can resolve it because we have… we can deal with more than one depQ, so we do have two eyes, right, for stereo. We actually can perceive depth with a single eye using focus cues
+
+00:30:35.000 --> 00:30:50.000
+And all sorts of other context-based queues that because of our knowledge tells us what should be the right distances of objects and some more we have you can make use of motion
+
+00:30:50.000 --> 00:30:53.000
+who understand depth and so on. Yeah
+
+00:30:53.000 --> 00:30:57.000
+So, but the question is, how do we
+
+00:30:57.000 --> 00:31:00.000
+How do we make a deep learning model
+
+00:31:00.000 --> 00:31:07.000
+Aware of these scale depth ambiguities and how can we resolve them
+
+00:31:07.000 --> 00:31:13.000
+And the simplest way of dealing with this is to simply change the loss function a little bit
+
+00:31:13.000 --> 00:31:16.000
+We add a constraint
+
+00:31:16.000 --> 00:31:31.000
+to the loss function, which represents the average scale difference, or the scale-dependent average difference between these two depth maps, the predicted and the ground truth depth map. Basically, per pixel, you
+
+00:31:31.000 --> 00:31:39.000
+the mistake and sum up everything that gives you one number, and that's the global scale
+
+00:31:39.000 --> 00:31:48.000
+mistake that you make, and that contains a little bit of information about the global scene scale.
+
+00:31:48.000 --> 00:31:58.000
+And with that constraint, we can overcome the scale invariant error because we have a little bit of an understanding in the loss function
+
+00:31:58.000 --> 00:32:04.000
+What's the global scale of the scenery that we are looking at? So we can distinguish between
+
+00:32:04.000 --> 00:32:15.000
+Small objects and sceneries of a small scale versus larger objects in a global globally larger scale scenery.
+
+00:32:15.000 --> 00:32:23.000
+So this is how it's done by basically changing the loss function or by adding this constraint
+
+00:32:23.000 --> 00:32:27.000
+this bias into a loss… into the loss function.
+
+00:32:27.000 --> 00:32:40.000
+Okay, so if you can reconstruct debt, basically estimating depth maps from images using autoencoders, you can do this also for other
+
+00:32:40.000 --> 00:32:49.000
+data that has a similar format. So anything that you can encode into 2D matrices into 2D images, if you wish
+
+00:32:49.000 --> 00:33:01.000
+For example, you can try to reconstruct surface normals in addition to the depth values from images, from single images. So input is again the tensor of an RGB image
+
+00:33:01.000 --> 00:33:18.000
+And what you want to get out is a tensor, this time not a scalar tensor, but also a tensor with 3 channels per pixel. And these 3 channels represent the three coefficients of a vector, of a unit vector
+
+00:33:18.000 --> 00:33:30.000
+And these unit vectors, the normal vectors, are basically those vectors that describe surface orientation. These are vectors that have a unit length, so length of
+
+00:33:30.000 --> 00:33:46.000
+And they are perpendicular, they are sitting perpendicular on your reconstructed surface. So having these normal vectors, for example, in computer graphics, they are very important because they tell us something about surface orientation, and we can use these normal vectors for
+
+00:33:46.000 --> 00:33:50.000
+synthetic lighting for computing synthetic lighting, for example
+
+00:33:50.000 --> 00:33:54.000
+So with the same principle as with your depth maps
+
+00:33:54.000 --> 00:34:09.000
+We can also reconstruct what we call surface normal maps. It's simply a matrix, a 2D matrix, an image where each pixel does not store RGB vectors, but actually those vectors of the normal
+
+00:34:09.000 --> 00:34:12.000
+Those coefficients of the normal vectors
+
+00:34:12.000 --> 00:34:22.000
+Same principle, right? So we have to have a lot of training data of RGB images and ground truth normal vector maps
+
+00:34:22.000 --> 00:34:29.000
+And basically then train an autoencoder to learn how to reconstruct this.
+
+00:34:29.000 --> 00:34:45.000
+That the loss function is, of course, different because before with the depth maps, we can simply compute the distance difference between the predicted and the ground truth depth map. And if that is larger than zero
+
+00:34:45.000 --> 00:34:54.000
+We make some mistake, obviously. With vectors, we can't do this, yeah, because there's no distance between direction vectors.
+
+00:34:54.000 --> 00:35:11.000
+So what we do, what we can do is to find out if two vectors are similar or not. We can consider the angle between them. Right? So the angle between them, or better the cosine of the angle between them is a scalar value
+
+00:35:11.000 --> 00:35:15.000
+And that can be considered in a loss function.
+
+00:35:15.000 --> 00:35:29.000
+And you get that cosine of the angle between two vectors if you use the vector product between two vectors. So vector X and vector Y, if you have two of them, one is ground truth, one is predicted
+
+00:35:29.000 --> 00:35:30.000
+If you
+
+00:35:30.000 --> 00:35:44.000
+compute the vector product. If you remember from your school math courses, that gives you basically the cosine of the angle between these two vectors. And that is a number between 0 and
+
+00:35:44.000 --> 00:35:54.000
+Or minus 1 and plus 1, 0 and 1, I guess. If you are considering only the range between 0 and 90 degrees.
+
+00:35:54.000 --> 00:36:03.000
+And that number basically represents a loss. You want something that is very small
+
+00:36:03.000 --> 00:36:09.000
+in Engle, and that means the cosine of the angle must be
+
+00:36:09.000 --> 00:36:15.000
+large, if I'm not mistaken, yeah? So this is Cosan, I guess, zero angle gives you
+
+00:36:15.000 --> 00:36:19.000
+a coset of 90 degrees is 1, yeah, so you want
+
+00:36:19.000 --> 00:36:23.000
+This vector product to be large
+
+00:36:23.000 --> 00:36:31.000
+To make sure you make… you make no mistake, or very little mistake in the vector estimation.
+
+00:36:31.000 --> 00:36:38.000
+Now, this is the same principle, right? So simply still using autoencoders and we basically learn how to
+
+00:36:38.000 --> 00:36:54.000
+estimate one tensor, one 2D tensor from another 2D tensor. In depth maps, you have one channel in surface normal maps, you have three channels per pixel and a loss function changes a little bit.
+
+00:36:54.000 --> 00:36:56.000
+Okay, so
+
+00:36:56.000 --> 00:37:12.000
+This I discussed, right, we very quickly look only at this and then spend a little bit more time on implicit surface because this is so either you would do this today or this, these things are a bit exotic
+
+00:37:12.000 --> 00:37:14.000
+I would say
+
+00:37:14.000 --> 00:37:22.000
+But I still show you how this works. So voxel grid representation, I already mentioned the scene representation
+
+00:37:22.000 --> 00:37:27.000
+is in form of a discrete
+
+00:37:27.000 --> 00:37:39.000
+a 3D grid of voxels, 3D points, so where each point has a fixed coordinate, and you can only decide, is it enabled or disabled? Is it part of the surface or not
+
+00:37:39.000 --> 00:37:43.000
+And maybe a voxel can also have a certain
+
+00:37:43.000 --> 00:37:53.000
+property like color and transparency. But in principle, if you think about just the binary decision to find out where's the surface of
+
+00:37:53.000 --> 00:37:56.000
+of your environment that you want to reconstruct
+
+00:37:56.000 --> 00:38:06.000
+And you get this from images, so this is the image that you get, and this is the 3D voxel representation that you want to compute from it.
+
+00:38:06.000 --> 00:38:17.000
+Then your voxel would be binary, basically saying what is on the surface, basically voxel being one is on the surface voxel being 0 is not on the surface.
+
+00:38:17.000 --> 00:38:24.000
+So again, you need some network here that learns
+
+00:38:24.000 --> 00:38:33.000
+how to produce these voxel grids from usually multiple or at least single images
+
+00:38:33.000 --> 00:38:35.000
+Excuse me?
+
+00:38:35.000 --> 00:38:38.000
+So this is the main principle
+
+00:38:38.000 --> 00:38:54.000
+And we talked about the problems, the pros and cons, at least the cons of voxel grid representations. They need a high spatial resolution. That means your voxel grid needs to have a high spatial resolution to capture fine structures
+
+00:38:54.000 --> 00:39:07.000
+And on the other hand, if you have high resolution voxel representations, big matrices, things are very difficult. Things become slow, and also
+
+00:39:07.000 --> 00:39:21.000
+You can produce a lot of failures. You need a lot of training data to end up with a good generalization.
+
+00:39:21.000 --> 00:39:23.000
+And the scaling
+
+00:39:23.000 --> 00:39:33.000
+Yeah, if you… basically, these things is the same thing. If you want to scale the resolution, that's not trivial, because things become even slower and more difficult to train.
+
+00:39:33.000 --> 00:39:44.000
+That's the disadvantages of voxel grids, the advantages is very simple, right? Your data structure is as simple as your 2D tensors
+
+00:39:44.000 --> 00:39:51.000
+This is just 3D. So if you think about CNNs
+
+00:39:51.000 --> 00:39:58.000
+For example, that I used in 2D CNNs that are used for images
+
+00:39:58.000 --> 00:40:10.000
+Like, your autoencoders, you can easily think about 3D CNNs for doing this. Yeah, so things are relatively simple because the data structure is relatively simple.
+
+00:40:10.000 --> 00:40:15.000
+So question here in the chat, robotics also cars work with LIDAR
+
+00:40:15.000 --> 00:40:23.000
+Yes, radar point clouds. What other reason do I have to stick with images
+
+00:40:23.000 --> 00:40:25.000
+Only
+
+00:40:25.000 --> 00:40:33.000
+Other than budget, you mean why cameras and not LIDARs, all the LiDAR all the time
+
+00:40:33.000 --> 00:40:48.000
+Many reasons. So first of all, LiDAR scanners do not give you voxel grids. That is not your question, I know, but they give you point clouds, so that would be the right representations. But why not LIDAR? Because LIDAR has poor resolution
+
+00:40:48.000 --> 00:40:59.000
+LIDAR, classic LIDAR is based on mechanical laser light deflection, infrared laser that's being deflected by a mirror that flips
+
+00:40:59.000 --> 00:41:12.000
+And there is a limit on how quick you can do this, and with that limit in speed of the deflection speed, you have limited resolution of LiDAR. So point clouds of Lidar is really, really poor in resolution.
+
+00:41:12.000 --> 00:41:27.000
+And that is not the case with images. If you get depth reconstruction from images, the depth reconstruction, if you ignore the voxel grids for now, is usually scaling with the resolution of the image sensor, of the image sensor
+
+00:41:27.000 --> 00:41:43.000
+So with, like, 50 or 100 megapixel cameras today, we get a really high resolution reconstructed. And the other problem is you're not getting any reflectance information with lidar, right? So if you're interested in color, no way, right? You only get
+
+00:41:43.000 --> 00:41:54.000
+At least with classical LIDA, there's some exotic glider sensors that also measure for different spectral laser reflectance and reconstruct color
+
+00:41:54.000 --> 00:42:02.000
+But for classic laser, you don't get any color information, you only get depth. So there's a lot of disadvantages of LIDAR
+
+00:42:02.000 --> 00:42:15.000
+compared to color. What the advantage is in terms of depth reconstruction. If you only need a very poor resolution, and that might be okay for autonomous cars for rough navigation
+
+00:42:15.000 --> 00:42:22.000
+They are much quicker. They might be much quicker than processing high-resolution image data.
+
+00:42:22.000 --> 00:42:37.000
+But autonomous cars or robots today usually use a combination of LiDAR and cameras, so I guess modern systems are not only using LIDAR today, not even autonomous cars, because you need the high resolution
+
+00:42:37.000 --> 00:42:42.000
+You need the reflectance measurements for classification.
+
+00:42:42.000 --> 00:42:58.000
+road signs detecting if it's a person or not. That, I think, is really difficult with the poor resolution of Lidar. So that's the reason. Robots today do not only use LIDAR. Every robot has maybe LIDAR, but definitely camera systems
+
+00:42:58.000 --> 00:43:13.000
+And all sorts of camera systems in all different reflectance and all different spectral channels. So they measure. So if you, for example, look at robot dogs, like the spot that we have at JKU here
+
+00:43:13.000 --> 00:43:18.000
+That has a LiDAR sensor on top for some rough navigation
+
+00:43:18.000 --> 00:43:35.000
+But it is surrounded by probably 20 different cameras of all sorts, like stereo cameras for real-time low resolution depth estimation higher than LIDAR, of course, not as fast and high resolution omnidirectional cameras
+
+00:43:35.000 --> 00:43:40.000
+It's always a combination. It's in robotics, I think budget is not
+
+00:43:40.000 --> 00:43:51.000
+Not the problem here. It's more like you have to combine multiple sensors, because there's no single sensor that is perfect in all
+
+00:43:51.000 --> 00:43:53.000
+In all senses
+
+00:43:53.000 --> 00:43:56.000
+Hope that answers your question.
+
+00:43:56.000 --> 00:43:58.000
+Okay, leaving voxel grids
+
+00:43:58.000 --> 00:44:09.000
+or actually looking at how voxel grids can be trained, as I mentioned already, voxel grids is just a 3D matrix and the architectures are simply
+
+00:44:09.000 --> 00:44:24.000
+Very similar to what you would use for doing or for dealing with the 2D matrices, like when you use 2D CNNs for your autoencoders and learning how to get depth maps from images
+
+00:44:24.000 --> 00:44:38.000
+You would use 3D CNNs now here to learn how to get basically voxel representations reconstructed from images. You still use 2D CNNs upfront for feature extraction
+
+00:44:38.000 --> 00:44:53.000
+That is what you often do. You have just simple like ResNet or some other pre-trained architectures for extracting those important features from your images, but then you pass these features, these conf layers, into a 3D CNN
+
+00:44:53.000 --> 00:44:59.000
+To learn how to reconstruct really those
+
+00:44:59.000 --> 00:45:14.000
+coefficients in 3D tensors and not in 2D tensors anymore. So the simple answer here, if you don't look at the particular architecture, it's just the same thing as when you go from 2D to 2D tensors
+
+00:45:14.000 --> 00:45:22.000
+But now you go from 2D to 3D, and for that you go, you're usually using a 3D CNN and not a 2D CNN.
+
+00:45:22.000 --> 00:45:28.000
+That is the advantage, yeah, because the representation is also simple.
+
+00:45:28.000 --> 00:45:44.000
+Looking at point clouds, you can't do this anymore, right? Because there is no tensor anymore. At least no classical matrix that you can deal with. So point clouds again
+
+00:45:44.000 --> 00:46:00.000
+arbitrary XYZ positions, they are not falling into a fixed resolution grid. If you ignore the floating point resolution that you have, they can arbitrary positions. So it's more flexible
+
+00:46:00.000 --> 00:46:10.000
+You can better represent small surface details with less points and with less requirements on the resolution
+
+00:46:10.000 --> 00:46:13.000
+Where these points can be placed
+
+00:46:13.000 --> 00:46:22.000
+So there's a big advantage. That's why often point clouds are used rather than voxel grids
+
+00:46:22.000 --> 00:46:33.000
+But they're still not representing a surface, an explicit surface because you don't know about the surface shape
+
+00:46:33.000 --> 00:46:42.000
+in between the points, right? So you need to make guesses by interpolation, either linear or non-linear, and that's what triangulation does.
+
+00:46:42.000 --> 00:46:51.000
+Right? So without going into the details, but what they're all for point clouds, there are all sorts of deep learning based approaches
+
+00:46:51.000 --> 00:47:04.000
+In all sort of sort of model directions, but one possibility is to train also see 2D CNNs, one for feature extraction again. So there's nothing special. But then you
+
+00:47:04.000 --> 00:47:11.000
+2DN here and fully connected network here. So two branches
+
+00:47:11.000 --> 00:47:19.000
+The 2D CNN tries to estimate that depth map for every single point
+
+00:47:19.000 --> 00:47:35.000
+So we try, since we have the XY coordinates already in the image and we get the depth, we have a 3D coordinate. So we get XYZ coordinates, and that is predicted for every single pixel in the image. That means you get as many
+
+00:47:35.000 --> 00:47:39.000
+Points reconstructed as you have
+
+00:47:39.000 --> 00:47:43.000
+pixels in your image using a 3D CNN
+
+00:47:43.000 --> 00:47:59.000
+This is supposed to be the blue points here, and if you look at the blue points, they miss some portions of the image simply because you might have occlusion or you might have regions that
+
+00:47:59.000 --> 00:48:15.000
+In shadow, when there's not enough reflectance information, and maybe if you now look at other views, other images, or other illuminations that that problem resolves, and that is what you use the other branch for
+
+00:48:15.000 --> 00:48:28.000
+In this case, you are not trying to learn how to reconstruct 3D coordinates for every single pixel that is available in your image. So for every pixel that can see the scenery properly
+
+00:48:28.000 --> 00:48:35.000
+But for any 3D point in space, right? So you pick one coordinate in 3D space
+
+00:48:35.000 --> 00:48:50.000
+And find out, is this part of the surface or not? These 2 things are a bit different right? Because this is limited to those light rays that make it into your camera properly and maps to pixels without being occluded
+
+00:48:50.000 --> 00:49:06.000
+And without being badly illuminated, for example. And this does not have that constraint. So this actually is able to reconstruct some other points that you can't do with this. These two approaches, these two branches are complementary
+
+00:49:06.000 --> 00:49:24.000
+So some points are missed in one, but reconstructed in the other branch. And if you merge at the end, these two point clouds, you end up with a proper surface representation. So here you have a bit more complicated architecture, a bit mixed. Some are 2D CNNs, some are fully connected
+
+00:49:24.000 --> 00:49:26.000
+Networks
+
+00:49:26.000 --> 00:49:38.000
+that are trained to give you an as dense as possible reconstruction of point clouds
+
+00:49:38.000 --> 00:49:53.000
+So, next example would be to learn meshes. Again, measures is something like this, representing the surfaces using, for example, measures of triangles. So these are points
+
+00:49:53.000 --> 00:49:55.000
+Like, with your point cloud
+
+00:49:55.000 --> 00:50:03.000
+But these points are now connected by some sort of topology, right? So you basically have to decide which points
+
+00:50:03.000 --> 00:50:05.000
+Our neighboring
+
+00:50:05.000 --> 00:50:21.000
+on your surface. And if you are able to do this, if you are able to solve this meshing problem and get a mesh, you have already reconstructed the surface for this. So if you come up with another meshing resolution, you might connect other points, and that might give you
+
+00:50:21.000 --> 00:50:23.000
+A wrong surface
+
+00:50:23.000 --> 00:50:35.000
+So if you do the meshing right, you actually end up with a representation of your surface itself. There are lots of advantages. All the green stuff is advantages for mesh representations
+
+00:50:35.000 --> 00:50:41.000
+They are standard in computer graphics. So once you get something like this, you can render it in a game
+
+00:50:41.000 --> 00:50:48.000
+So this is what computer graphics is based on your graphics cards, your GPU processes, these triangle meshes
+
+00:50:48.000 --> 00:50:50.000
+very efficiently
+
+00:50:50.000 --> 00:51:01.000
+To explicitly represent 3D shapes that can be adapted, so I can upsample, downsample those meshes. I can make them locally coarser if I don't need
+
+00:51:01.000 --> 00:51:07.000
+Details can make them locally finer if I need details, and the more
+
+00:51:07.000 --> 00:51:17.000
+triangles, the slower, but the highest the quality. But I can adapt that level of detail with my with with these measures
+
+00:51:17.000 --> 00:51:32.000
+So there's lots of advantages. And the question is, how do in principle the ideas in machine learning who learn these measures? So one key idea here is to do something like this.
+
+00:51:32.000 --> 00:51:34.000
+Again, you have an input image
+
+00:51:34.000 --> 00:51:41.000
+And what you want is to learn a mesh representation that matches this input image
+
+00:51:41.000 --> 00:51:57.000
+from training data and the kind of architectures that you're using here is no longer CNNs, no matter if it's 2D or 3D CNNs, but usually you would use a very different architecture like graph convolutional
+
+00:51:57.000 --> 00:52:05.000
+networks. This is a very different deep learning architecture from CNNs.
+
+00:52:05.000 --> 00:52:09.000
+Simply because the meshes can be represented as graphs
+
+00:52:09.000 --> 00:52:25.000
+So you can start with, say, a basis mesh at the beginning that does not have anything to do with the shape of the surface you want to reconstruct. And what you're trying to do is to iterate if you want to learn how to iteratively
+
+00:52:25.000 --> 00:52:42.000
+modify this mesh until it, step by step, resembles as good as possible the surface of the object that is shown in the image. And that is, again, using tongue. This is done by iterative refinement
+
+00:52:42.000 --> 00:52:44.000
+convolutional
+
+00:52:44.000 --> 00:52:47.000
+neural networks
+
+00:52:47.000 --> 00:52:51.000
+As an example, right?
+
+00:52:51.000 --> 00:52:52.000
+Okay.
+
+00:52:52.000 --> 00:53:02.000
+So this is just giving you a little bit of an idea for these representations in between. I spent a bit more time now on implicit surface because I think this
+
+00:53:02.000 --> 00:53:07.000
+What is probably state of the art
+
+00:53:07.000 --> 00:53:12.000
+Compared to maybe the depth map reconstruction that is also very
+
+00:53:12.000 --> 00:53:15.000
+Also present a lot
+
+00:53:15.000 --> 00:53:16.000
+But
+
+00:53:16.000 --> 00:53:34.000
+Many approaches are based on implicit surface representations. And, for example, if you know NeRF, your radiance fields, for example, that is an example that is based on implicit surface reconstruction. So if you have heard about NeRF or similar
+
+00:53:34.000 --> 00:53:37.000
+Similar ideas.
+
+00:53:37.000 --> 00:53:39.000
+Then you will now learn
+
+00:53:39.000 --> 00:53:42.000
+At least in principle, how this works
+
+00:53:42.000 --> 00:53:45.000
+So let's assume
+
+00:53:45.000 --> 00:54:00.000
+So again, an implicit surface representation is a function, right? A function that represents your surface and that can tell you if a point in 3D space is located on the surface
+
+00:54:00.000 --> 00:54:16.000
+But it can also tell you if it's not located on the surface, how far is it away from the surface and on which side of the surface is it located. So if you're able to have such a function, or to learn such a function, or to be more precise.
+
+00:54:16.000 --> 00:54:27.000
+You learn the parameters of these functions. Then you have a certainly valid representation of your scene environment
+
+00:54:27.000 --> 00:54:36.000
+And the idea of neural radiance fields and other approaches is if you have multiple views now
+
+00:54:36.000 --> 00:54:40.000
+From our particular surface
+
+00:54:40.000 --> 00:54:44.000
+You want to learn this implicit function
+
+00:54:44.000 --> 00:54:46.000
+That represents this
+
+00:54:46.000 --> 00:54:54.000
+Such that I, for example, can produce novel views. I use computer graphics to produce an image of that surface
+
+00:54:54.000 --> 00:55:04.000
+from a totally new perspective. But for doing this, I need to be able to have some sort of representation of the surface
+
+00:55:04.000 --> 00:55:17.000
+And of course, this surface can be represented with anything that we discussed before, except the depth maps. We can use voxel. Voxels, we can use points, we can use meshes
+
+00:55:17.000 --> 00:55:31.000
+But I'm telling you now how we can represent surfaces for doing this implicitly because that has the big advantage that we can now represent all sorts of complex
+
+00:55:31.000 --> 00:55:35.000
+light transport in sceneries
+
+00:55:35.000 --> 00:55:40.000
+So think about transparent material and refraction
+
+00:55:40.000 --> 00:55:43.000
+This is something that is very difficult
+
+00:55:43.000 --> 00:55:48.000
+To reconstruct and represent with points or with meshes
+
+00:55:48.000 --> 00:55:59.000
+in voxels where voxels easier because in a voxel I can have something like transparency, which is actually done here in this example as well.
+
+00:55:59.000 --> 00:56:14.000
+But as soon as things are more sophisticated, if you end up having few dependent effects, for example, when I look at the scenery from this angle versus from this angle, the same surface appears differently, because it reflects light.
+
+00:56:14.000 --> 00:56:22.000
+If you look at the mirror, for example, at the mirror surface, what you will see from here and from here will be totally different.
+
+00:56:22.000 --> 00:56:29.000
+But if you look at the glass of your windows, they will reflect light differently from different
+
+00:56:29.000 --> 00:56:44.000
+As seen from different perspectives. So this is what we understand as few dependent effects, and these few dependent effects you cannot represent with any of the surface representations that I explained to you before.
+
+00:56:44.000 --> 00:56:59.000
+So you cannot represent them and you cannot reconstruct them. That will be all fixed at some point. But with these implicit, because you learn a function that tells me how much light is reflected with respect from the same
+
+00:56:59.000 --> 00:57:15.000
+viewport from the same surface point with respect to different directions. So if I can learn this function and represent my scenery with such a function, I can reconstruct this as well. And that's the big advantage of things like neural radiance fields
+
+00:57:15.000 --> 00:57:19.000
+So to understand this idea, we have to see
+
+00:57:19.000 --> 00:57:25.000
+How this is done. So, for example, how I can produce an image
+
+00:57:25.000 --> 00:57:27.000
+From a 3D representation
+
+00:57:27.000 --> 00:57:39.000
+So basically how a normal camera produce optically an image from a 3D representation. That's very simple. We talked about pinhole cameras already, so you know how the projection is done
+
+00:57:39.000 --> 00:57:55.000
+And what, you know, intrinsic parameters you need to know and extrinsic parameters. So let's say I have some scenery here. I have light sources, so light is being reflected from the object and goes eventually through your pinhole on your sensor.
+
+00:57:55.000 --> 00:58:10.000
+And that is what we can compute. And there might be other scene elements that cause a bit more or less complicated light transport. There might be, okay, there's some occluder in the way. That means this light transport that was
+
+00:58:10.000 --> 00:58:28.000
+making it through the camera before is now blocked because of an occluder, or it might be, you know, refracted or scattered, depending on, you know, what can happen in your scenery, depending on how complex the light transport is. So here we have a transparent object
+
+00:58:28.000 --> 00:58:45.000
+That means, okay, maybe that light ray is weakened a little bit because this object is not fully transparent, transmits only a little bit of light. And of course, there are some refraction going on that is wavelength dependent. So there can be all sort
+
+00:58:45.000 --> 00:59:00.000
+difficult things that can happen with light in your environment before something goes into your camera. And the question is, can we record this and can we represent this somehow and can we reconstruct this somehow
+
+00:59:00.000 --> 00:59:06.000
+And up to a limit with simple implicit functions, you can
+
+00:59:06.000 --> 00:59:13.000
+And that is also done with machine learning. Basically, these representations are learned.
+
+00:59:13.000 --> 00:59:20.000
+Okay, so let's say from a rendering point of view, when we produce
+
+00:59:20.000 --> 00:59:33.000
+When we produce, when we want to produce an image of a synthetic scene, so what you would do in computer graphics using what we call volume rendering, and that is when we have a voxel representation of our scenery
+
+00:59:33.000 --> 00:59:38.000
+We can start at some 3D point in space
+
+00:59:38.000 --> 00:59:44.000
+and define its properties, right? We can define its reflectance
+
+00:59:44.000 --> 00:59:59.000
+basically saying how much light does this point emit actively because it's a light source or reflect passively because it's just the surface into the camera, right? So this emits this point, for example, emits or reflects to be more precise
+
+00:59:59.000 --> 01:00:01.000
+reflects red light
+
+01:00:01.000 --> 01:00:11.000
+in all directions, equally, because it's a more diffuse surface. Let's assume that, right? And some of that reflected red light makes it through your pinhole into the camera.
+
+01:00:11.000 --> 01:00:21.000
+And this object is completely opaque, right? It would not allow light coming from other surfaces being transmitted.
+
+01:00:21.000 --> 01:00:23.000
+So we can define
+
+01:00:23.000 --> 01:00:26.000
+This particular surface point
+
+01:00:26.000 --> 01:00:34.000
+With 2 parameters. So, of course, 1st of all, this point has an XYZ coordinate in space.
+
+01:00:34.000 --> 01:00:39.000
+And for this XYZ coordinate, we can specify these two things
+
+01:00:39.000 --> 01:00:44.000
+How much light is being emitted or reflected in a particular direction.
+
+01:00:44.000 --> 01:00:49.000
+And how opaque or how transparent is this point?
+
+01:00:49.000 --> 01:00:59.000
+And if you can make these, if you have these properties for every point, for every x, y, z point in space in a discrete resolution, we have
+
+01:00:59.000 --> 01:01:06.000
+Actually an implicit surface representation because we are having parameters
+
+01:01:06.000 --> 01:01:12.000
+at individual XYZ points and a function
+
+01:01:12.000 --> 01:01:24.000
+Which in this case is a lookup table or represented as a lookup table that allows me with these parameters to reconstruct at least simple light transport
+
+01:01:24.000 --> 01:01:36.000
+So this is another example. This is a point in empty space, right? And that would have other parameters like this point on the car surface. It would be not emitting or reflecting any light
+
+01:01:36.000 --> 01:01:43.000
+And it would be totally transparent. That means light that comes from somewhere else will go through this point
+
+01:01:43.000 --> 01:01:45.000
+So these are two examples
+
+01:01:45.000 --> 01:01:59.000
+For two different scene points at two different locations where these two parameters, the transparency and the, you know, the amount of light being
+
+01:01:59.000 --> 01:02:01.000
+emitted
+
+01:02:01.000 --> 01:02:07.000
+reflected into particular direction would be different.
+
+01:02:07.000 --> 01:02:10.000
+Okay, so when we now
+
+01:02:10.000 --> 01:02:17.000
+Look at a whole scenery here with many points, not only with one or two
+
+01:02:17.000 --> 01:02:19.000
+And want to find out
+
+01:02:19.000 --> 01:02:22.000
+What is the color of the pixel
+
+01:02:22.000 --> 01:02:24.000
+In my camera
+
+01:02:24.000 --> 01:02:27.000
+along this ray that goes through the pinhole
+
+01:02:27.000 --> 01:02:42.000
+On that radar might be lots of points, right? And they might have all sorts of these different parameters. So some are transparent, some are opaque, some would give you a certain amount of light in this direction of this ray, and others would give you
+
+01:02:42.000 --> 01:02:54.000
+light in that direction, because they reflect light only in some other direction. So let's assume we know these two properties of every single point along that ray.
+
+01:02:54.000 --> 01:03:01.000
+Transparency, which is called density here, and its color. The color
+
+01:03:01.000 --> 01:03:04.000
+That a particular point
+
+01:03:04.000 --> 01:03:19.000
+reflects in a particular direction, in the direction that we are looking at here is the direction towards the pinhole, right? The density or transparency has no direction, because we assume that every single point is equal transparent
+
+01:03:19.000 --> 01:03:26.000
+from every direction. So there's no view dependency here in transparency
+
+01:03:26.000 --> 01:03:36.000
+So, if you notice, for every single point, we can compute the color of a pixel along array R
+
+01:03:36.000 --> 01:03:43.000
+From all of these points along the ray, by integrating all of these points along this ray
+
+01:03:43.000 --> 01:03:50.000
+from some position that's near, that's usually here at the pinhole. This is where TN is, the position
+
+01:03:50.000 --> 01:04:01.000
+The closest position to the camera to some far distance position that is Tf that you can define. Yeah, so we integrate basically the properties
+
+01:04:01.000 --> 01:04:10.000
+of all points along the array between some minimum and maximum integral bounds
+
+01:04:10.000 --> 01:04:26.000
+And that allows us, this equation is what we understand under the volume rendering equation in principle. This allows us to compute what is actually the color of that pixel. And that color of the pixel depends on all of these points in between
+
+01:04:26.000 --> 01:04:34.000
+How transparent they are, how much light they let through, how much light they emit or reflect by themselves.
+
+01:04:34.000 --> 01:04:46.000
+And just basically these factors that you can see here. T. So here you see the near point and the far point that I mentioned already, and one point in between that we want to consider
+
+01:04:46.000 --> 01:04:58.000
+And what we need to know about this point, what is its transmittance? That means from this point onwards, how much light that goes through this point
+
+01:04:58.000 --> 01:05:08.000
+That leaves this point either by the point by itself emits light or reflects light or by that amount that comes from
+
+01:05:08.000 --> 01:05:19.000
+behind, and that point is a little bit transparent, and it leaves a bit light, too. So how much light from here on, from this point onwards, makes it to the camera
+
+01:05:19.000 --> 01:05:31.000
+And that depends, of course, on what happens on that way, right? If there's an occluder on that way, the transmittance, that's actually the amount that goes from this point into the camera would be zero.
+
+01:05:31.000 --> 01:05:42.000
+But if there's nothing in between, transmittance is 100% as one, right? And you can have arbitrary transmittance if you have points in between that are semi-transparent.
+
+01:05:42.000 --> 01:05:52.000
+So this part here is transmittance, and that helps me for every single point on that ray, how much goes into the camera from here on.
+
+01:05:52.000 --> 01:05:56.000
+The second is the opacity of this point. So how much
+
+01:05:56.000 --> 01:05:59.000
+Does this point
+
+01:05:59.000 --> 01:06:07.000
+transmit by itself, coming from behind, so light that is coming from behind, how much does… does go through
+
+01:06:07.000 --> 01:06:10.000
+And the last part is how much
+
+01:06:10.000 --> 01:06:24.000
+Does this point by itself reflect omit? That's the color, right? And I'm only interested in the amount of light that it emits or reflects in that direction
+
+01:06:24.000 --> 01:06:35.000
+towards the pinhole. I don't care about how much light it transmits or reflects in this direction. That's why this part has
+
+01:06:35.000 --> 01:06:39.000
+Basically is dependent on
+
+01:06:39.000 --> 01:06:52.000
+on the direction, sorry, that's the direction here, right? It has a direction parameter because we are only interested in a particular direction, and that's towards the pinhole.
+
+01:06:52.000 --> 01:07:07.000
+So if I know this for one point, and let's assume there is no other point in the way, I can compute what the color of that pixel is. That is very simple. But if there are some other points in addition, then I have to integrate, right? I have to
+
+01:07:07.000 --> 01:07:11.000
+Sum up the contribution of all of them
+
+01:07:11.000 --> 01:07:15.000
+And again, if there are points in between
+
+01:07:15.000 --> 01:07:27.000
+that to compute this transmittance part, I have to actually consider the points in between right to see I need to integrate basically their opacity
+
+01:07:27.000 --> 01:07:32.000
+and find out how much clear way
+
+01:07:32.000 --> 01:07:35.000
+We have from that point here to the pinhole
+
+01:07:35.000 --> 01:07:50.000
+And it can be zero, for example, if there's an occluder that is completely apart, then T would be zero. And that means, okay, nothing makes it to your camera from this point, but it can also be one because there's
+
+01:07:50.000 --> 01:08:00.000
+Everything is free or you have some occluders in or some points in between that are semi-transparent, then it would be a fraction.
+
+01:08:00.000 --> 01:08:16.000
+So this… this equation here is what we understand as volume rendering equation. And it basically considers it tries to compute what's the color of a pixel by looking along a ray that belongs to the pixel, which goes through your pinhole. There's only one ray
+
+01:08:16.000 --> 01:08:18.000
+for one pixel
+
+01:08:18.000 --> 01:08:26.000
+And then accumulates the amount of light that it collects along this ray
+
+01:08:26.000 --> 01:08:30.000
+Okay, and that is what actually nerves learn.
+
+01:08:30.000 --> 01:08:35.000
+question in the chat. Isn't every obstacle be another point
+
+01:08:35.000 --> 01:08:41.000
+Therefore, the transmittance is just always once? No
+
+01:08:41.000 --> 01:08:44.000
+It could be an OPAC point, right?
+
+01:08:44.000 --> 01:08:47.000
+And then the transmittance of that point is 0.
+
+01:08:47.000 --> 01:08:58.000
+Because the transmittance from here to here would be zero because the opacity here is 1. And that means light is blocked. It will not make it to the camera
+
+01:08:58.000 --> 01:09:10.000
+And that means this part is 0. And then the whole thing is zero. And that means from this point, this is also 0, right? There is no light coming from this point into this pixel.
+
+01:09:10.000 --> 01:09:12.000
+That's what transmittance adds
+
+01:09:12.000 --> 01:09:17.000
+So the points can have different opacities, that is this here, opacity
+
+01:09:17.000 --> 01:09:23.000
+And transmittance is actually the integrated opacity from the point of interest we are looking at
+
+01:09:23.000 --> 01:09:32.000
+to the pinhole. That's the difference, yeah? Opacity is the transparency of every single point, but
+
+01:09:32.000 --> 01:09:35.000
+the
+
+01:09:35.000 --> 01:09:46.000
+Basically the transmittance. Now I got a transmittance is the integral of opacity between the point and the pin
+
+01:09:46.000 --> 01:09:51.000
+So what we want to learn now with NERFs, with neural radiant fields
+
+01:09:51.000 --> 01:09:55.000
+is basically
+
+01:09:55.000 --> 01:09:57.000
+The question
+
+01:09:57.000 --> 01:10:12.000
+You know, can we train a neural network with as input, we have the positions of points. So I know the XYZ coordinates of every point everywhere in a 3D volume. So this is only for one ray as an example. But you take every
+
+01:10:12.000 --> 01:10:19.000
+3D point in a volumetric grid, so you get an XYZ coordinate for a point
+
+01:10:19.000 --> 01:10:30.000
+And you know a particular direction because this point goes through the pinhole in another direction than this point. So once you select a point in your 3D grid
+
+01:10:30.000 --> 01:10:38.000
+The direction is fixed, as long as we assume that the spinhole is really small, because then you have only one direction
+
+01:10:38.000 --> 01:10:49.000
+From your point into the camera. So, with each point, this direction would be fixed if we consider only one camera recording here
+
+01:10:49.000 --> 01:10:56.000
+So that's the input. Basically, we provide a position of a 3D point
+
+01:10:56.000 --> 01:11:02.000
+And we provide a direction, say this direction into this camera
+
+01:11:02.000 --> 01:11:17.000
+And what we want to learn for this as an input, we want to find out what is the opacity of this point, which is independent of direction, but also what is the color that is reflected or omitted by this point
+
+01:11:17.000 --> 01:11:22.000
+In this particular direction. So this is actually not independent of direction
+
+01:11:22.000 --> 01:11:25.000
+So input is the position and direction
+
+01:11:25.000 --> 01:11:34.000
+The position depends on the 3D point in space and the direction obviously on the pose of the camera, where the camera is located, right?
+
+01:11:34.000 --> 01:11:41.000
+And what we want to learn from this as an input, what is every point's color
+
+01:11:41.000 --> 01:11:46.000
+of light that goes into this direction and transparency opacity
+
+01:11:46.000 --> 01:11:50.000
+And that is what NeRF learns using a neural network.
+
+01:11:50.000 --> 01:11:53.000
+Notice the image from the Nerve paper
+
+01:11:53.000 --> 01:11:58.000
+So you're doing this not with only one
+
+01:11:58.000 --> 01:12:09.000
+camera pose. You have, as I explained to you at the beginning, you have multiple images of your scenery. Each image represents for the same 3D point in space
+
+01:12:09.000 --> 01:12:13.000
+a different direction. So if you take this point here in space
+
+01:12:13.000 --> 01:12:27.000
+Going into this pinhole of this camera and going into this pinhole, and this camera would be two different directions, right? But the opacity of this point would be assumed to be constant
+
+01:12:27.000 --> 01:12:32.000
+So input again is the XYZ coordinate of a point
+
+01:12:32.000 --> 01:12:44.000
+And the direction in 3D, there's not only one direction, like in 2D that I showed you before, but two, right? You have basically spherical coordinates that describe the directions here
+
+01:12:44.000 --> 01:12:46.000
+two directions
+
+01:12:46.000 --> 01:12:51.000
+So, and what you want is a network that learns from this as an input
+
+01:12:51.000 --> 01:12:55.000
+What is RGB? The color
+
+01:12:55.000 --> 01:12:57.000
+and the opacity
+
+01:12:57.000 --> 01:12:59.000
+Okay?
+
+01:12:59.000 --> 01:13:00.000
+And
+
+01:13:00.000 --> 01:13:14.000
+That what you learn here, the training data that you're using is actually all the input images that you have recorded. So let's assume you record 100 images from different perspectives
+
+01:13:14.000 --> 01:13:30.000
+The neural network is trained based on these images to learn an implicit representation of your scenery. And again, remember, implicit representation is a function for which you learn the parameters, and the parameters that you're learning is actually
+
+01:13:30.000 --> 01:13:32.000
+Exactly
+
+01:13:32.000 --> 01:13:42.000
+To understand for a given position and direction what is color and basically opacity.
+
+01:13:42.000 --> 01:14:00.000
+The loss function is relatively simple. Let's assume you have lots of training data, right? So you have actually the training data here is the input images that you get. It's not like a training database like in classical deep learning where you have a training database, split the training database in
+
+01:14:00.000 --> 01:14:15.000
+subsets train, and then you use a pre-trained network for doing something else. Actually, NeRF is trained, or the training data for NeRF is the images that you have recorded for scenery
+
+01:14:15.000 --> 01:14:33.000
+That goes in for learning. So then you train the network to learn the implicit representation, and then you can, with that network, only reconstruct novel view images for this scenery. So you cannot use actually this trained network to reconstruct images from
+
+01:14:33.000 --> 01:14:41.000
+quite different scenery, of course. If you want to do this for new scenery, you have to record new images and retrain
+
+01:14:41.000 --> 01:14:57.000
+But the loss function is relatively simple. What you need to do is let's assume you have an assumption about a point like the RGB and opacity for a given direction and position
+
+01:14:57.000 --> 01:15:11.000
+Then you can simply project this back. You can use this volume rendering equation that I explained to you before and verify if your estimate is good or not, right? Because if the estimate of your point
+
+01:15:11.000 --> 01:15:17.000
+And in particular of all points on the way of the ray are good and are correct
+
+01:15:17.000 --> 01:15:28.000
+Then you should end up with, you know, the color that you compute here from this volume rendering equation to be identical to the color that you have recorded in the image
+
+01:15:28.000 --> 01:15:40.000
+And that applies to every image because a scene point, of course, is visible in not only one image, but in many images, if it's not occluded at least, right?
+
+01:15:40.000 --> 01:15:52.000
+So this is the loss function. You predict, you estimate with a trained neural network. You estimate these parameters for every single point
+
+01:15:52.000 --> 01:15:55.000
+In your voxel grid, it's discrete, of course.
+
+01:15:55.000 --> 01:16:03.000
+And then you sort of back-project these estimates using the volume rendering equation into each image
+
+01:16:03.000 --> 01:16:06.000
+and compare how well your back projection is.
+
+01:16:06.000 --> 01:16:16.000
+And you're minimizing that loss right? You just try to minimize this this this this loss value for all all pixels
+
+01:16:16.000 --> 01:16:19.000
+In all images
+
+01:16:19.000 --> 01:16:34.000
+And once you have done this, you have learned an implicit surface representation that allows you to apply the same volume rendering equation from a different and novel camera view, right? It's just different directions that you never had before
+
+01:16:34.000 --> 01:16:37.000
+For a position and 3D
+
+01:16:37.000 --> 01:16:52.000
+And that gives you, if you apply volume rendering again for these new parameters, would give you also a correct image of your scenery, but with the nice little feature that it will actually also reconstruct correctly
+
+01:16:52.000 --> 01:17:07.000
+Most of the few dependent effects like specular reflections and refractions in glass and so on, that you cannot do with any other surface representation. So here's an example, right? This is noble views created from
+
+01:17:07.000 --> 01:17:10.000
+learned of representation
+
+01:17:10.000 --> 01:17:26.000
+Of course, you're limited in changing novel views only in the range in which you also recorded your sample images. If you sample your scenery in a 2D grid, for example, you can only get no views inside the grid. But if you have recordings
+
+01:17:26.000 --> 01:17:35.000
+of, camera fuse that's around your environment, then you can also get a surround view reconstruction of novel views.
+
+01:17:35.000 --> 01:17:47.000
+So this is an example for Neural Regions fields as an example for implicit surface representation, very fundamental. Today you have all sorts of more modern
+
+01:17:47.000 --> 01:18:03.000
+ideas that are based on this idea, which are a bit more efficient in terms of training, a bit having a bit higher quality, and so on. Yeah, you can get from your radiance fields after you have this implicit surface representation, of course, also depth information
+
+01:18:03.000 --> 01:18:15.000
+So on the right side, you actually see the reconstructed depth maps for all the views that you either have or synthetically reproduce
+
+01:18:15.000 --> 01:18:22.000
+So this is just a little bit of a list for tools. There are certainly more, I guess. Oh, is that anything?
+
+01:18:22.000 --> 01:18:25.000
+Twice.
+
+01:18:25.000 --> 01:18:31.000
+for tools that you can… deep learning-based tools that you can download and play around with it, that
+
+01:18:31.000 --> 01:18:45.000
+that reconstruct your surface from input images. In most cases, you get point cloud reconstructions. I think some give you also other formats
+
+01:18:45.000 --> 01:18:50.000
+But I think it's worth looking at this. I think strongest
+
+01:18:50.000 --> 01:18:55.000
+at the moment is this kind of model that anything three
+
+01:18:55.000 --> 01:19:03.000
+And the others that you see here, VGGT and also instance NGP, it's a bit outdated, but the depth anything
+
+01:19:03.000 --> 01:19:19.000
+models in the highest version, not sure, falls out already. They perform quite well. And what they actually do is something similar to what I explained to you for structure for motion and call map last time
+
+01:19:19.000 --> 01:19:34.000
+Do I explained your call map as structure from motion architecture that on a modal basis gives you a reconstructed point cloud back. So scene reconstruction plus the camera poses. So you get both structure and motion
+
+01:19:34.000 --> 01:19:53.000
+And you get the same thing from these things, but this is learning-based, right? These are deep learning models. There is no pattern matching, feature matching, and so involved. But they give you the same kind of thing. They give you point cloud and some do triangulation, texture mapping and so on
+
+01:19:53.000 --> 01:19:59.000
+So it's worth looking at them, but you need some good GPUs for running them
+
+01:19:59.000 --> 01:20:09.000
+Okay, problem with all of this is always occlusion, right? So as soon as you have partial occlusion, things screw up very, very quickly
+
+01:20:09.000 --> 01:20:25.000
+We see this in our research all the time because we deal with occlusion. That's why we can mostly never ever use these kind of models that try to do any depth reconstruction in any form of scene representations because of
+
+01:20:25.000 --> 01:20:31.000
+Because of occlusion. So the random noise and occlusion screws up whatever
+
+01:20:31.000 --> 01:20:43.000
+your deep learning models have learned, or it screws up feature matching as well. And that's why we use completely different strategies for scene representations in our research
+
+01:20:43.000 --> 01:20:45.000
+Which go beyond
+
+01:20:45.000 --> 01:20:49.000
+Classical depth reconstruction
+
+01:20:49.000 --> 01:20:52.000
+And that representation.
+
+01:20:52.000 --> 01:21:07.000
+So this is it for today, 3D vision, and I'll remind you if you're interested tomorrow is I show you lots of images and views of tigers and elephants and snakes and spiders and everything that you can find in rainforest
+
+01:21:07.000 --> 01:21:20.000
+We basically talk in one hour a little bit about an expedition from early this year into the Indonesian rainforest where our, you know, technology is used drone technology and the computer vision technology is used for
+
+01:21:20.000 --> 01:21:31.000
+seeing and finding wild Sumatran rhinos through occlusion. So if you're interested and if you're around in JKU, because this is not online
+
+01:21:31.000 --> 01:21:40.000
+For legal reasons. It's basically you have to be in person. 2. If you want to come, that is tomorrow at 2 o'clock, one hour.
+
+01:21:40.000 --> 01:21:42.000
+Okay, any questions?
+
+01:21:42.000 --> 01:21:55.000
+for 3D vision today, I guess you will also run through the corresponding assignment. So we do a little bit 3D vision with you in Assignment 4, I think
+
+01:21:55.000 --> 01:21:58.000
+Any questions?
+
+01:21:58.000 --> 01:22:02.000
+Okay, then next week we'll talk about
+
+01:22:02.000 --> 01:22:17.000
+Basically, that is after the Christmas holidays. We'll talk about trends in computer vision. So we look a little bit more into vision reasoning, and I will show you that everything that you learned in this course, for which we learned individual models, you can now do
+
+01:22:17.000 --> 01:22:28.000
+This all in vision reasoning, so there's actually no reason to learn these individual models anymore, except for the performance. So these individual models are faster
+
+01:22:28.000 --> 01:22:30.000
+and cheaper because for reasoning
+
+01:22:30.000 --> 01:22:42.000
+For foundation models, you have to pay a lot for tokens and if you have local models, that's not so expensive. But if you ignore the performance and cost factor, which certainly will
+
+01:22:42.000 --> 01:22:58.000
+be gone in some time. These foundation models and using vision reasoning is certainly the way into which computer vision would go. So there's no probably no reason to learn much about Cnn's and transformers and these
+
+01:22:58.000 --> 01:23:04.000
+small tweaky architectures because there will be something more general in future.
+
+01:23:04.000 --> 01:23:25.000
+And the direction goes into these foundation models in computer vision, into vision reasoning models. And you will see next time everything we talked about here, and may that be classification, segmentation, 3D reconstruction, even more sophisticated scene understanding, understanding context, you can do in vision reasoning
+
+01:23:25.000 --> 01:23:41.000
+Okay, then, if you have no more question, I thank you and wish you happy holidays. Merry Christmas, have a good getting into the new year, and I'll see you then in January, I think, with the last session in this lecture
+
+01:23:41.000 --> 01:23:53.000
+Thank you very much. Bye-bye.
+

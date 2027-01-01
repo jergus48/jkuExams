@@ -1,0 +1,450 @@
+{
+  "1": [
+    {
+      "start": 7.0,
+      "stamp": "0:07 – 0:57",
+      "text": "Okay, welcome back to Computer Vision. I hope you can see and hear me. Anyone? Okay, thank you very much. So topic today is optical flow or better motion. So we looked at how to process images, still images. We have seen how to do that in spatial domain in writing domain, in frequency domain, but basically the main signal that you find in images is what is stored at single pixels. Today we'll look at motion. So we look at dynamic information and how that is being encoded in images. And what is this the basic the basic signal that we can process, no matter if you use machine learning",
+      "visible": false
+    }
+  ],
+  "2": [
+    {
+      "start": 57.0,
+      "stamp": "0:57 – 1:55",
+      "text": "model-based approaches, and that is optical flow. So we'll dig a little bit into optical flow today and in general topic is motion Okay, so this is what we discussed last week. We talked about segmentation. You learned about different types of segmentation. We looked at different segmentation approaches from model-based approaches to machine learning-based approaches, and obviously things like autoencoder models are are good for these kind of tasks. There are, of course, other models like transformers when we talk about vision transformers Later on, we will also see other modal approaches, but in principles, if you understand CNNs and autoencoders, it's relatively easy to solve such segmentation problems with\n\nsay, units And",
+      "visible": false
+    }
+  ],
+  "3": [
+    {
+      "start": 115.0,
+      "stamp": "1:55 – 2:19",
+      "text": "This is where we are on the course again today on optical flow motion, and then we'll look at object detection next week, I think So this is just an announcement that is not related to computer vision or this class. If you want to participate in research, this is actually user study that a colleague in our institute does on",
+      "visible": false
+    }
+  ],
+  "4": [
+    {
+      "start": 139.0,
+      "stamp": "2:19 – 3:32",
+      "text": "game-playing behavior, user behavior for people who like to play games. So this is in the context of games and games user research. So if you if you are interested in this and want to support research, this only takes you a few minutes to go through a questionnaire, and that would help basically a PhD student a lot. So, question is to finally exam on Woodle or pen or paper. It will always be pen or paper, never, ever on Moodle again.\n\nin our institute because we had some bad experience with basically Moodle Moodle exam, so it will be in present, so you can do it from home. It will be pen and paper. It will be in cards, rigans, and lints at the same time. So you have to go to one of these places. Okay, but you find all of this information in the Student Handbook. Okay? And also on the website, on the poodle page Okay, so again, this is for you if you're interested in participating or supporting research and if you can spare a few minutes, it would help a PhD student.",
+      "visible": false
+    }
+  ],
+  "5": [
+    {
+      "start": 212.0,
+      "stamp": "3:32 – 3:56",
+      "text": "Yeah, this is, I always try to give you a few research examples that relate to the topics that we are discussing in this class. And again, since this class is about motion Here's a bit research on through foliage detection and tracking of motion. That is basically people",
+      "visible": false
+    }
+  ],
+  "6": [
+    {
+      "start": 236.0,
+      "stamp": "3:56 – 5:24",
+      "text": "You know, we use a lot of drones. We actually built our own drone platforms. This is actually a drone platform that carries a 10 meter wide carbon fiber arm with 10 cameras attached to it. You can think of that captures an image as you would get it from a 10 meter wide lens, but it captures only one dimension of the optical signal in this case. And it gives you when flying over vegetation like forest It gives you an extremely shallow depth of field, because this is what you would get when you capture an image with a normal camera. It has an extremely large lens. So the larger the lens, the smaller is the range in which you can focus. We talked about this already at the beginning\n\nAnd this simulates basically 10 meter lens, of course, computationally. And with that, we can, for example, detect and also track motion, basically everything that moves below foliage, so through the occlusion, while classical computer vision approaches, even machine learning approaches fail because of the random clutter of occluders. Another question Bamira will be, will there be any coding questions in the final exam? So the final exam in the lecture will only cover what we talk about in the lecture. So there's on my side, no coding",
+      "visible": false
+    }
+  ],
+  "7": [
+    {
+      "start": 324.0,
+      "stamp": "5:24 – 7:14",
+      "text": "Required. I will basically only ask questions about what you see here in these lectures. No material from the labs, but of course you understand that the labs and the lecture are sort of aligned, and the labs you're supposed to learn these things that we are discussing here in the lecture hands-on But I will not ask any questions that are related to any code or anything that is related to programming in the lecture.\n\nOkay, so coming back to the lecture, this is about motion again, and the question is, can we detect and track moving things even under difficult conditions such as occlusion? Yes, we can, but it requires, again, a very special combination of signal processing plus machine learning, and as always in our research, machine learning alone, no matter how sophisticated you make it, will fail in these kind of conditions, and so does the standard signal processing approaches, but you have to couple both to make this work.\n\nSo this is just an example. Of course, instead of having a single drone that carries 10 cameras, we can have also 10 individual drones that carry one camera each in a swarm So here you see and fully autonomously operating swarm that captures images to vegetation in an optimal way, optimal means that it makes more sense to capture images through gaps in the forest than to fully occluded regions, and this is what this warm actually understands while flying",
+      "visible": false
+    }
+  ],
+  "8": [
+    {
+      "start": 434.0,
+      "stamp": "7:14 – 9:17",
+      "text": "So it does not do any 3D reconstruction of the forest to get that. That would not be possible in real time But it actually carries out a special way of processing signals to understand where to navigate and capture images, and all of these images that are captured by all of these drones at the same time, and over time of a sequence of time are combined to one optical signal that removes occlusion, and in that signal, we can detect, then, people that are located below the canopy.\n\nSo you can think of while the first approach that uses a very big camera array That this corresponds to a static or to the optical signal of a static fixed lens, which is very big and only one-dimensional This here actually corresponds to a dynamic lens because we can change the way the lens signal is sampled dynamically depending on the conditions that this worm will see. So it's a bit related to robotics. It has to do with autonomous drone swarms that use AI for navigation, but it's also related a lot to dynamic optics and signal processing for making these things work.\n\nThis I showed you already, very similar, is also related to motion. So here we apply a behavior that you can find In hunting birds like kestrel that hover over ground, stabilizing the head motion to integrate over time motion signals of prey on the ground to actually detect it and then attack it So this is something we can apply to drones As well, so we use hovering roams that don't move the camera while",
+      "visible": false
+    }
+  ],
+  "9": [
+    {
+      "start": 557.0,
+      "stamp": "9:17 – 11:06",
+      "text": "gathering the images for integration. So from these images, we detect motion signals And then once motion signals are detected, the camera actually moves to center and zoom in through the motion that is detected to actually verify optically what it was. So this has also to do with motion So here you can see that signal of people in this case, which you cannot see in the top left image, which is the standard thermal image. Unfortunately, Zoom is not fast enough here to show you this. So we get the signal, this motion signal reconstructed that you can't get in a normal video And then once reconstructed, we actually focus from a high altitude to those places where that motion happened, and then we can actually verify where what that motion was that could be people\n\nvehicles or animals. And so where the machine learning part is being used here, first of all, at the very beginning, because we need to distinguish between motion caused by abnormal things in forest like people For vehicles or animals, and that motion that is normally enforced, which is basically moving vegetation in wind. So this is what an anomaly, a machine learning-based anomaly detector actually A self supervised learning approach actually does to distinguish between these different motion patterns. And of course, later on we do simple things like classification, right? So once we have this verification images, we can simply use a classifier to understand what it is, right?",
+      "visible": false
+    }
+  ],
+  "10": [
+    {
+      "start": 666.0,
+      "stamp": "11:06 – 13:00",
+      "text": "So this is related to motion. And I guess you know because of your research challenge. This is basically a video of a bush. And that is what we can get from a single processing point of view When looking at this bush with a camera, so we can actually reconstruct the flight trails of insects, including motion, speed. So basically we get time information and motion strength information And that is what is possible with the signal processing part. There's no machine learning here, but still we need machine learning to understand what is motion caused by the plants and what is motion caused by By the insects. And that was your research challenge, right? To understand\n\nyou know, can we segment? Can we apply segmentation and machine learning based segmentation that identifies these motion trails while it does not segment the background motion. In this case, even the background motion is very weak We gave you a couple of examples where the background motion is much more sophisticated. And that is what you can gain or probably what the best solution is that you can get. That's our solution. I will explain you how it works after research challenge is over, but this is just to give you an idea of what kind of quality we look for. This is it, right? And that actually applies to all sorts of videos that we make available.\n\nthe left, right? So the left view is the segmentation result and the middle, the center video is just the signal that we get, and the right video is the original RGB.",
+      "visible": false
+    }
+  ],
+  "11": [
+    {
+      "start": 780.0,
+      "stamp": "13:00 – 14:46",
+      "text": "So in addition to just segmenting those insect trails from the time information, we can get lots of more data. We can, for example, get the velocity vector that maybe you can see this white spot at the beginning is actually a vector visualization that shows makes a prediction whether does the insect fly to next, what's its speed So it's basically predicting velocity And we can even do the same for the background planned motion to get some idea about maybe wind speed and so on, wind direction.\n\nSo this is all related to motion, and this is just giving you a little bit of an idea on what we are doing in terms of research. So we are always interested in finding things that are not easy to find under difficult conditions. And these are examples for motion So, getting back to your questions We have that contact, and can the videos get sent immediately to the model and process in real time Our approach does not do real time But that is because the videos that we record are 240 frames per second recording. So they're high speed, right? They're not 30 frames per second recordings that you would record with your phone, but they have 200 frames per second\n\nSo there's actually a lot of images that you need to process per second. So the factor that we get So we can process at the moment at the full HD resolution about 5 frames per second",
+      "visible": false
+    }
+  ],
+  "12": [
+    {
+      "start": 886.0,
+      "stamp": "14:46 – 16:52",
+      "text": "This is what our method does. It's not real time, but the reason for not being real time is simply because the high video speed. We have no 30 frames but 140 frames per second. And also your videos that we gave you for your research challenge have 200 frames per second, so I guess you will not be able to do it in real time, but you should also not You know, you should also… it should also not take half an hour for one frame or so. So again, our speed is on a normal PC at that resolution and at that frame rate about 5 frames per second Okay, so to continue the question, what we gave you is the RGB videos and already the signal videos. So you have actually three videos. One is the value channel of this signal data that\n\nThat motion signal that we get, the one is the time channel, and one is a multiplied version of the time and the signal. And one part of your research challenge is to decide what kind of input signal to your To your model is best Right? It's not only about coming up what is a good segmentation approach But also to maybe think about what's the best input signal, yeah, because for me still, good machine learning approach in computer vision is always a combination of a strong input signal and good model at the end. And then, of course, you can think about The general approach is it's supervised or is it supervised If it's supervised, you have to think about training data and so on. So I can tell you our approaches have supervised no training required.\n\nIt's actually, yeah. No training required, self-supervisor will tell you how it works when you are done. Okay",
+      "visible": false
+    }
+  ],
+  "13": [
+    {
+      "start": 1012.0,
+      "stamp": "16:52 – 17:09",
+      "text": "So this is it for the research part. And now we jump into the theory part of motion And the perception of motion, so what we are trying to look at today is How do again humans perceive motion and what is the",
+      "visible": false
+    }
+  ],
+  "14": [
+    {
+      "start": 1029.0,
+      "stamp": "17:09 – 18:28",
+      "text": "the queue that we can take from motion perception in terms of scene understanding, and how can machine learning do the same thing, or computer vision do the same thing, and what kind of cues can we use here? I think to make clear why motion is important as a cue for senior understanding, we see in this example, so when you look at this image, I guess you will see just noise, right? So it's bunch of pixels. There is no structure really detectable. But if I show you this, it's still noise. But what I'm doing here is actually I just add motion, right? And I think everybody can now see a shape and that is a square And the reason why you see this shape, and again, there is no shape, it's just a noisy patch that moves, a square noisy patch that moves, but it's still noise. The reason why you see this patch is, basically, the motion cues that our brain now\n\nHouse for Team Understanding. So this is, of course, something that we can make use of in computer vision and in particular in machine learning, but you need to understand A bit how we can represent motion",
+      "visible": false
+    }
+  ],
+  "15": [
+    {
+      "start": 1108.0,
+      "stamp": "18:28 – 18:44",
+      "text": "So here's another example. Does anybody see anything here? And what I don't know your question, like, your view game That you have to extent",
+      "visible": false
+    }
+  ],
+  "16": [
+    {
+      "start": 1124.0,
+      "stamp": "18:44 – 19:00",
+      "text": "So that I can understand it. Does anybody see anything in this image? Yeah, so maybe some of you See this fox here or wolf. I don't even know what it is that animal, right? But it's pretty pretty well camouflaged",
+      "visible": false
+    }
+  ],
+  "17": [
+    {
+      "start": 1140.0,
+      "stamp": "19:00 – 19:23",
+      "text": "And if you go into the animal world Then decamouflaging is, of course, a big topic, right? So you want to make sure that predators can see camouflaged prey For hunting. And basically two strategies to break camouflage",
+      "visible": false
+    }
+  ],
+  "18": [
+    {
+      "start": 1163.0,
+      "stamp": "19:23 – 19:51",
+      "text": "And both have to do with motion So one strategy is as soon as the prey moves, you will see it. It breaks camouflage. But the other strategy is the predator can move, right? And that also adds motion And that motion queue can also break camouflage. So it's both related to motion And",
+      "visible": false
+    }
+  ],
+  "19": [
+    {
+      "start": 1191.0,
+      "stamp": "19:51 – 20:16",
+      "text": "It's just the difference is where the motion happens. So again, our research on decarouflaging based on motion. So I don't know if you see anything here. I might have shown you this example already If you take this image and upload it into Gemini code or whatever",
+      "visible": false
+    }
+  ],
+  "20": [
+    {
+      "start": 1216.0,
+      "stamp": "20:16 – 21:39",
+      "text": "tool you use and apply vision reasoning. Vision reasoning means we talk about vision reasoning later on and how it works, but if you basically upload this image and ask for what do you see in this image Then what you get is Pretty clearly a hint on okay, there's a person, right? So you can even ask for the bounding box where the person is using vision reasoning. So it's very advanced. It's not simple classification, but it's very advanced. It's basically using LLMs on images Coupled with text responses and prompts. So in advanced vision reasoning and Gemini is pretty good with this It will, in this single image, see a camouflaged soldier, right? And it will tell you where. But it's actually difficult to see more things than that.\n\nSo here's another example. Now we add same scenery. We add motion. This is a drone flying by and recording a video can ignore the tank that is not part of the story. So we can actually add now all of these images to vision reasoning and ask, do you see anything in this video right? And again, it will detect this person because it's pretty good in this. Actually, the response.",
+      "visible": false
+    }
+  ],
+  "21": [
+    {
+      "start": 1299.0,
+      "stamp": "21:39 – 22:06",
+      "text": "that we get from Gemini if you just input these video frames and ask what do you see As a prompt is what you see here is a person wearing military or camouflage cloth is standing near the trees on the far right. Next prompt can be, okay, give me the coordinates of the bounding box and you will see exactly where that person is. So that's relatively easy and obviously can be done",
+      "visible": false
+    }
+  ],
+  "22": [
+    {
+      "start": 1326.0,
+      "stamp": "22:06 – 22:48",
+      "text": "Based on a sequence of images. So obviously here vision reasoning does not use only a single image, but it uses the sequence of images, maybe not every frame, but every other frame or every fifth frame or so to also correlate the information that it reasons in each frame What we can do with better signal processing, we can take all of these videos, video frames, so exactly the same images And reshape them into a focal stack, so we can actually change computationally focused back to So front, front to back, right? So, and that's the images you get. You always get an image",
+      "visible": false
+    }
+  ],
+  "23": [
+    {
+      "start": 1368.0,
+      "stamp": "22:48 – 23:27",
+      "text": "Where only a certain depth layer is in focus. The rest is heavily blurred. And if we did now add to vision reasoning and ask what do you see Well, it will find this camouflaged person that you also find in the normal video, but it will also find the other camouflage person Right, so this is just another example where, obviously, this has to do with motion in a single image that does not work all the time, at least not when you have a bad perspective. But if you have a series of images, actually the temporal information can be used",
+      "visible": false
+    }
+  ],
+  "24": [
+    {
+      "start": 1407.0,
+      "stamp": "23:27 – 24:41",
+      "text": "And making the signal processing more advanced with exactly the same signal, right? It's the same images in both cases. We can gain a lot more. We can actually gain… we can get machine learning approach like vision reasoning to… to get much more out of the data for scene understanding. So this is probably hopefully the main lesson that you learn in this course when you are actually using machine learning. It's not about the models, it's not about the training data. It's also about the type of signal that you put in And On that side, you should also spend some time and not only, you know, pick the next best model and produce some training data and go\n\nSo this is basically a drone that produces the motion information, but we can also use ground robots for doing so. It is a bit better suited in dense vegetation and what the kind of motion that we apply to ground robots here is something that also comes from animal behavior. So some animals, like insects, don't have stereo vision, they have no two eyes",
+      "visible": false
+    }
+  ],
+  "25": [
+    {
+      "start": 1481.0,
+      "stamp": "24:41 – 25:48",
+      "text": "Like us, that can based on different perspectives, estimate that so they cannot do basically debt based on stereo vision, but they have facet eyes, and they need to get depth information from motion parallax And if the prey doesn't move, actually that predator has to move. So the insect has to move left and right to produce motion parallax. Closer objects move quicker, and the motion parallax than further away objects, and that is how you can predict basically distance, and we just apply this to ground robots, right? So they peer. That's how this kind of motion, that insect motion is called in biology, peering So we rotate a robot like this and record lots, hundreds of images while it's rotating. And while it's rotating, it can actually see through vegetation. So this is what you normally see in a single image. There's not so much\n\nOcclusion going on here, but it's enough that not in a single image a vision reasoning approach can understand what is behind the plants",
+      "visible": false
+    }
+  ],
+  "26": [
+    {
+      "start": 1548.0,
+      "stamp": "25:48 – 26:36",
+      "text": "But if we combine all of these images and remove the occlusion, even if the image looks a lot fuzzy and blurry, that is simply because the sensors are not perfectly precise. Even in that case, vision Reasoning can now understand what is actually behind the occluder, so it can actually understand that this is a wind tunnel, and we're looking at wind turbines in a wind… in a wind tunnel lab. So this is just to give you an idea where Motion information is being used in research and how it can enable things that you cannot get from single images. But I think the key here is",
+      "visible": false
+    }
+  ],
+  "27": [
+    {
+      "start": 1596.0,
+      "stamp": "26:36 – 27:27",
+      "text": "Always the signal processor, not only having the motion information, but also the question, how do you combine or how do you present motion information to a neural network? Okay, so this is about perception of motion again. I showed you this random pattern before, and I show you how Neural networks can make use of motion information, in particular vision reasoning approaches can make use of motion information for scene understanding. Here is human perception, again, for scene understanding. What do you see So, I don't know how much your last comment is that a person, is that related to this light",
+      "visible": false
+    }
+  ],
+  "28": [
+    {
+      "start": 1647.0,
+      "stamp": "27:27 – 28:56",
+      "text": "I don't know, I see a bunch of points, but if I animate these points, then actually you see it's actually these points represent the basically key points of a body skeleton. So this is what we can get from our own reasoning When getting motion information, and not only spatial information So now the question is, how do we make this happen? How do we provide this motion information normally to, say, a neural network?\n\nAnd I think one of the key signal components here is what we call optical flow. So optical flow has nothing to do with machine learning. It is well known since many years. It was used in computer vision long before any machine learning Popped up because it's a very fundamental way of representing motion in image data. So if you think about a normal image to be a matrix where every single pixel contains a value, or maybe even 3 values if you have RGB Then mathematically, this matrix is what we call a scalar field, right? So images are scalar fields, even if they store maybe multiple scalars in red, green, and blue per channel",
+      "visible": false
+    }
+  ],
+  "29": [
+    {
+      "start": 1736.0,
+      "stamp": "28:56 – 31:49",
+      "text": "Optical flow would be a vector field. So it's basically a 2D matrix of the same resolution as your image or your video data that you use for computing optical flow But each pixel, if we are looking for a dense optical flow field, would store a vector. And that vector is basically the velocity vector of where a particular pixel in frame T moves When you look at this again at frame T plus 1. So you basically change the time between two frames and you want to find out where does a particular pixel move from time t to time t plus 1.\n\nAnd that is a 2D vector, and that can have arbitrary direction, arbitrary length. So it's actually representing the velocity of that particular pixel So this is why these optical flow information is usually represented in form of a vector field, right? So here you see an example for a sparse vector field where not every pixel has such a flow vector But only in pixels in a certain sampling resolution. So this is what we call a sparse optical flow field And I'll show you methods that compute sparse optical flow in a minute On the right, you see a vector field representing a dense optical flow field. Dense means you have a flow vector for every single pixel, and now it becomes clear you have a little bit of a problem from a visualization point of view\n\nBecause we cannot really visualize Errors on top of the image anymore to represent these velocity vectors. So what is being done instead, these velocity vectors are represented with a color coding. So the color itself represents the direction of, the flow vector and the basically the luminance, the brightness represents the link, right? So this is very often how you would visualize dense vector fields and optical flow field on a per pixel basis is a dense vector field So we have this kind of color coding for visualization So what is optical flow used for? Of course, not only for things like classification or tracking Is this the same image? No, it's actually two different images. So this is completely different image content in these two\n\nJust to give you an idea how optical flow is visualized and what the difference between dense and sparse really is",
+      "visible": false
+    }
+  ],
+  "30": [
+    {
+      "start": 1909.0,
+      "stamp": "31:49 – 34:40",
+      "text": "So what is optical flow used for? Of course, we can use it for tracking, for detection, because for classification, even because there's a lot of information in motion That is not present in static still images. But what it is classically being used for is, for example, for compression. So MPEG compression, standard video compression that supplied by every TV today or by your phone uses optical flow And the reason why you can compress with optical flow is that if you look at one view frame and the next video frame, there is very, very often not much difference.\n\nYou might see just a few pixels moving by a little bit, but it's not very often that the entire image content changes. So what is actually bad compression is when you have to store every single frame, even though there is not much change from frame to frame. What is the idea of MPEG compression is to actually store a full frame And then not the whole frame for the next time instance, but only what has changed.\n\nAnd if what has changed is only the same pixel region being moved in the image, so maybe even the pixel colors don't change, but it's only, you know, the pixel features move a little bit Then it's sufficient to only store a velocity vector that indicates from frame T to frame T plus one which region moves from which place to what new place And of course, storing, instead of storing a full RGB frame, storing only these velocity vectors, because you're not doing this for every pixel, but only for sparse set of velocity vectors, is much less It's much less data. Okay? But of course, as soon as you experience a much bigger change Then you have to store the next keyframe. That's how it's called in MPEG compression. Yeah, from time to time, you have to store full frames when things change too dramatically. But for the frames in between, it's very often sufficient to only store that vector information\n\nAnd that is sufficient to reconstruct the frames later on. So if I know these full frames, and if I know from where to where certain pixel regions move, I can synthesize basically these intermediate frames computationally, but I don't have to store All of these RGB values for every single pixel So this is an example. MPEG compression uses optical flow for compression.",
+      "visible": false
+    }
+  ],
+  "31": [
+    {
+      "start": 2080.0,
+      "stamp": "34:40 – 35:41",
+      "text": "And of course, in all sorts of robotic applications, optical flow is used today to understand Motion basically in autonomous driving, for example, we are not only interested in classifying and segmenting, understanding what is where, but we also want to understand How fast are things? Where are they, in which direction are they moving? Where might they be at time instance t plus 2 if I have only T and T plus 1? So we want to maybe make some prediction. And all of this requires motion information. And again, that motion information is usually represented in form of a vector field, which is our dense, in this case, dense optical flow field. And of course, you can get this not only from images, but also from LiDAR data, right? So we can have also other sensors for capturing\n\nthe signals",
+      "visible": false
+    }
+  ],
+  "32": [
+    {
+      "start": 2141.0,
+      "stamp": "35:41 – 36:09",
+      "text": "And then compute optical flow for that as well. Okay, so here's some more traffic monitoring, right? So you have maybe a camera, a steel camera, static camera that sits somewhere and observe traffic. You not only want to count how many vehicles are around, but you also want maybe to understand how fast are they moving Which direction are they moving and so on. So for our insects, we are interested in",
+      "visible": false
+    }
+  ],
+  "33": [
+    {
+      "start": 2169.0,
+      "stamp": "36:09 – 37:45",
+      "text": "Finding out how fast they are and which direction are they moving, although we are not using optical flow, but some machine learning here to get this information. So that is what optical flow is. And now the question, how do we compute it? So what's the mathematical way of getting it? And that is Relatively easy, I think. I hope you can follow me for the next couple of slides. If not Interrupt me, and I will try to improve my explanation a bit and explain it again. But I do my best in the first The first shot So what you're seeing here is basically a way of representing video data, right? So you have images with a certain resolution X and Y with pixel locations that have that coordinates, and you have your time domain, which basically is different images over time.\n\nSo you have these three parameters to indicate a particular pixel in an image at a particular time slice. So the data we are looking at here is three-dimensional, right? So we have X and Y for spatial locations And we have time And we want to find out with optical flow Where do particular image features move from time t to time t plus 1? So I want to find out Okay, if… if I'm looking at this feature here, and I know where it is in time t.\n\nWhat is the vector",
+      "visible": false
+    }
+  ],
+  "34": [
+    {
+      "start": 2265.0,
+      "stamp": "37:45 – 41:41",
+      "text": "This vector here that represents where this object is, where this pixel is in time t plus 1, right? And what what optical flow really is at the end of the day is all of these vectors, right? So I want to actually get these slow vectors And if I am able to do this for every single pixel, I get a really dense vector field, and that is basically your flow field, your optical flow vector field for every single pixel So this is what optical flow is And this is the formal Basically statement on the signal that we have for computing optical flow. Obviously, what it tells you is we need 2 subsequent images recorded at time t and t plus one to compute optical flow. So we need 2 images\n\nRight? In the simplest case, and they must be time wise difference. So for computing optical flow, we make, because this can be arbit complex, right? So if every… depending on the scene content that you're recording, pixels can pixels of objects can move arbitrarily in a complicated way, right? There can be arbitrarily fasts, they can go in arbitrary directions, there might be occlusion going on, and all sorts of things.\n\nSo question here, do we need to predict the next motion? No, you don't need to do this. We only want. So basically, if this is your current time You look at the history And then you would actually get your flow field for this time instance. But, of course, you can do prediction with that information, but that is not what we are going to talk about here. So for prediction, you would use some a bit more sophisticated signal processing method like a Kahlman filter that actually looks at More history than only one frame, because you might want to understand that your motion is not linear. Of course, if you assume motion is linear, then You know, having this flow vector, my prediction would be just to extend it in a linear way, and that is a good or bad prediction.\n\nBut that's the only prediction you can make when you look at only two images. If you look at more history images and your motion over this more history time is like nonlinear Then I can also predict, make a nonlinear prediction and the kind of filters in classical signal processing that are used for this is, for example, a Karman filter, a nonlinear Karman filter From the collective flow, can I determine the movement of my camera?\n\nYes and no. Yes, because it's the fundamental signal that you need. We talk about camera calibration later on. When we talk about 3D, I explain you how camera calibration is done and how you get 3D. But what you need is the pose of the camera. But what you would need is, first of all, a correspondence matching, right? You need to have matches Corresponding matches of features in one and another image and ideally actually a lot of corresponding matches in many images. If you have a multi-view approach And that course, these corresponding matches you can get from optical flow But then still, to estimate the pose of your camera needs more than just these matches. But I think we'll talk about this when we talk about 3D. So I will explain you how it's done model based\n\nWith stereo cameras or multi-view cameras, we'll talk about structure from motion",
+      "visible": false
+    }
+  ],
+  "35": [
+    {
+      "start": 2501.0,
+      "stamp": "41:41 – 44:59",
+      "text": "How you actually get 3D reconstructed plus poses at the same time with the same data. So it's not two different steps. And we look at machine learning approaches that do this. As a fundamental basis, you need features and their correspondences And these features can either be computed using models like optical flow Or they can be learned. So I can also learn feature correspondences and not only to extract features. I actually can also learn optical flow as you will learn in half an hour or so. Okay.\n\nSo, yes and no. It's a fundamental technique. You need correspondences for 3D for for post estimation. That is what you, I guess, what you mean when you want to find out what's the movement of my camera movement of your camera is the pos of your camera over time, position and orientation And for that, you need his correspondences. An optical flow is one option to get them Okay, let's look at how we get these vectors, right? So we want to compute the flow vectors, and we need to make assumptions. I stopped my explanation telling you that motion in an image can be really complicated There can be occlusion, so your motion can be disrupted and then continue after occlusion is over, so it can be really, really difficult. So we have to make some assumptions\n\nabout you know, the image at time t and the image at time t plus 1, and the matching features to solve In a realistic way, basically the optical flow problem. And the key assumptions that's normally done in optical flow is that at time t, oops, sorry, it's the wrong screen at time t and at time t plus 1, there is a certain consistency in color and brightness of the feature. So the color and brightness does not change A lot Right, that can certainly happen.\n\nThink about occlusion. So if this guy here is occluded at this instance of time, it will certainly have a different color. And these kind of things we want to assume are not the case. And we also assume that from time t to time t plus 1, the motion or the difference that is caused by the motion, spatial difference is small So, where these points are in T and T plus 1 is only small distance. So these are key assumptions that are made for pretty much every optical flow method, and if they are broken, so if you do have occlusion, or if your camera moves too quick, and these… the appearances of two image features are too far away in these two images, then these optical flow\n\nmethods would break So let's stick with this, with these two key assumptions. And now it's getting a bit mathematical, right? But only for one slide. I give you, after this slide, I give you a visual example, and then hopefully, if you lose me on this slide, I hope hopefully you will get it in the next slide.",
+      "visible": false
+    }
+  ],
+  "36": [
+    {
+      "start": 2699.0,
+      "stamp": "44:59 – 47:26",
+      "text": "Okay, let's say we have these two images at time t here and at time t plus 1. We're looking at the same feature, and the goal is to get this vector here Then we can actually encode these features with this, right? So the intensity in X, Y, and t is this one and the intensity in X, Y, T plus 1 is this one. And now we apply our brightness consistency constraint And that obviously Basically says that These Should be pretty much the same, or at least very similar And this is what actually is explained here in this equation. This is I X Y T.\n\nAnd this here is IXY T plus 1. It's just reformulated a little bit We actually now use the X and Y coordinates of the position where actually your new feature now is and that requires that we, so this is X and Y, coordinate X and Y, and that would be the same coordinate X and Y, and we need to add our velocity vector, our optical flow vector, and let Assume that is the vector components are U and V, so let's assume we know this. We need to add this vector to actually find the pixel coordinate of where that feature is in t plus 1. And then we can compare the intensities So this is what the first equation says Okay, so hopefully everybody understands this. It's simply comparing this intensity with this intensity at the right pixel coordinates in\n\nin these two images Okay, and then the next line is simple. We just reformulate this. I basically take this part and subtract it On the other side, that means the subtraction, the difference of these two parts should be ideally 0. Or at least very close to zero, right? So we want to have very minimal brightness differences. That is what this brightness consistency constraints assumes",
+      "visible": false
+    }
+  ],
+  "37": [
+    {
+      "start": 2846.0,
+      "stamp": "47:26 – 49:51",
+      "text": "Okay, so this is, I guess easy to understand. It's just a mathematical formulation, and now it becomes a bit more complicated, because we apply Taylor expansion to reformulate exactly this equation. So the way we reformulate this, basically, we take this part, this part apart And basically reformulated to this. This is what you can do with Taylor expansion. And what that basically means is if basically you have the intensity at, basically t plus And at the image gradient, this is basically what this is. This is the gradient of the image in X and the gradient of the image in y direction we talked about gradients of images and how to compute it. You can use the Sovol operator\n\nto do that. So that gives you, for every single pixel, the gradient in X and the gradient in y direction. And that is actually these 2 things. Every pixel has a gradient now And we do have gradient also at this pixel. So if we basically now take the gradient values At that pixel multiplied by the optical flow vector components U and V, that gives me the direction, then I will actually end up at this pixel, and if I subtract the intensity of that pixel, what I want is Minimum difference, right? So this is Exactly the same equation as this one here Except that we are not parameterizing this immediately in the equation if we are not using the vector components in the as parameters to indicate basically directly where the pixel coordinates are. But we\n\nComputed using, we compute the offset basically by using the image gradients So once we have that, we can reformulate again the reformulation is relatively simple by simply swap these two things And that is the lower equation So if you if you now look at that lower equation Then, I guess you see a little bit of a pattern What this is",
+      "visible": false
+    }
+  ],
+  "38": [
+    {
+      "start": 2991.0,
+      "stamp": "49:51 – 55:17",
+      "text": "That is actually The gradient, the image gradient in horizontal directions, or actually the first order partial derivative, as we learned in the Sobel operator in X direction multiplied by the optical flow u vector component, but basically this is gradient spatial gradient. In horizontal direction. And this is spatial gradient in vertical direction. And what this subtraction is, this is actually gradient as well, but in time direction, right? We look at the same spatial location at location X and Y Same picture, but we look at what is the intensity change at that pixel over time. So it's actually gradient in time, right? So you have three gradient terms here, one in time and two in space\n\nspace in X and Y, right? And that is our optical flow equation applying this to our brightness consistency constraint, saying that this should be 0, right? And this is just the reformulation of the top equation, making it a little bit easier to read. But the optical flow equation says is You have to take the time gradient, gradient in time plus the gradient in space in X plus the gradient in space in Y, these 3 gradient terms should be 0.\n\nAnd we completely understand from an image processing point of view what that is, right? That is our Laplacian operator. Of the image, because this allows us to compute the gradients But we have to multiply it by the optical flow vector, which we actually don't know. That's what we want to get. So, the question Digma, what is I? That's the intensity. Yeah, I at Pixel X and Y and T is the intensity we consider only grayscale here, not RGB is the intensity at that point. So here, I, X, Y, T is the intensity at this pixel I t, plus one, whereby X and Y might have different coordinates right? We have. We can compute this by when we have the optical flow vector would be the intensity here. So it's a scalar value that is intensity.\n\nAnd since we are looking at the same Feature that appears at different pixel coordinates and we assume it's constant or consistent in brightness. It should be the same. That's why the difference is 0. Okay, so this is the famous optical flow equation That someone came up with in the 80s already. And that is very, very popular in all sorts of fields because you cannot only apply this to images. And hopefully this slide explains you a little bit how you get there mathematically if you lost me I give you an example now, I'll give you two examples that are a bit more visual So let me see if I can get this together again. So here's an image At time t.\n\nAnd here's an image at time t plus 1. And ignore the circle. This is just to indicate the the pixel that we look at in a minute. But what happens between T and T plus one is obviously your features move towards the left. You have a motion in this direction I just saw your black, whatever it is, your white, whatever it is, moves from right to left by one pixel wrong So you can, if you look at this pixel here, and that pixel is in this image here, it's the same corner at X and Y, If you want to find out what your flow vector is, you can already tell me what it is here, right? So what is in this particular example, U and V What is that vector for this particular optical flow?\n\nWhat should we get from this equation And you don't have to solve the equation. I mean, you can see this intuitively already. No, I guess it should be, yeah, it should be 1, 0, right? Because We move from T to T plus one one pixel to the left And no pixel to the app Right? So, what is left if this is plus or minus one? That's a question of definition, and in my example Going towards the left is positive, right? So it depends at the end of the day in which direction you compute your gradients.\n\nOkay, so this should come out and let's see if you can get this by revisiting this equation now step by step. Here. What is T? What is it? What is the so again, this is the same pixel at t, and this is the pixel at t plus one What is the value of the The gradient in time. So what is the difference? The first order partial derivative of that pixel at the same position in time.",
+      "visible": false
+    }
+  ],
+  "39": [
+    {
+      "start": 3317.0,
+      "stamp": "55:17 – 59:41",
+      "text": "Can anybody tell me? Without looking at the next slide maybe So it goes from 0 to 1. Yeah, now it's again a question of definition in which order I compute my derivative. Yeah, take I. Do I take the intensity at T and subtract t plus one, or the other way around? It's just question of the order, if you keep the same order, you will always get the same result. So in this case I think My order is this, I take T plus 1 intensity, this is one and subtract from and subtract from this the intensity at T. So IT is one in this case, right?\n\nAnd now I can also look at what is the gradients in the spatial direction that I have in horizontal and vertical Again, it's a question on if I look at my gradient from left to right or from right to left. So there's obviously question of of definition So how do I know what pixel I map to which pixel? We don't know this at the moment. We are looking at the same pixel for now, right? So these two pixels have exactly the same XY coordinate in both images. So this is an example for one pixel I chose this pixel randomly, and we try to compute the optical flow vector for it.\n\nAnd for doing this, we need to find these three terms. So we already found the first one And that is for this example one How large is this, and how large is this? I think the low-hanging fruit is this Can anybody tell me how large The vertical gradient times V is obviously we don't know V, right? But we can say something about this. That's true because there is no gradient. The pixels here Pixly here, pixel here, and pixel here have the same intensity. So they're first order partial derivative is zero.\n\nAnd because that is the case, this whole term is zero. This whole term is Okay, so that's already quite a lot about the equation we know, and then we have to talk about the last term What is the horizontal gradient. Now Yeah, minus 101. Again, that depends on which direction you go. And my favorite direction was the other other direction. So I compute the gradient from the other direction. But again, if you keep this consistent, you will end up with the same results at the end So gradient here because you obviously see you have on the left a bright pixel on the right dark pixel. So it's basically either one minus 0 or 0 minus one, depending on if you compute the gradient horizontal or vertical\n\nSo in my example, it's actually Actually, this is one. And now you see already we have this, this, this, and what is left is this. We can actually now solve for you Right And if we solve for u, then obviously you see that U is — so if you look at this equation again. What is left is U Wait a minute, I made a mistake. This is one, right? U plus 1 is 0. And that means u in this case must be minus one if I'm not completely wrong.\n\nAm I wrong Let me check… so, IT was And Alex is one, and this whole thing is 0. Then it basically is U Plus one equals 0, and that means you must be minus one right? Okay, but again, the plus minus thing. This is a question on your definition in which order you compute your gradients.",
+      "visible": false
+    }
+  ],
+  "40": [
+    {
+      "start": 3581.0,
+      "stamp": "59:41 – 64:32",
+      "text": "You just have to understand how the vector that you get is interpreted. So either you get this vector or you get this vector depending on Which order of the gradients you use. But all I wanted to explain you with this example is Obviously By doing what we just discussed, we consider the spatial gradient and horizontal and vertical direction and the time gradient. And I hope you get an idea what this really means. It's always the intensity difference But over a gradient. So here's the intensity difference in horizontal and vertical direction in a horizontal and vertical neighborhood, if you wish. And this is the intensity difference in a time neighborhood.\n\nBut it's always about intensities that you get And we are looking at gradients here, and if you fill this in into this equation, obviously, under certain conditions, we can solve for for vector components of the flow vectors. So, Asuka, Alex, and LY are at time t. Yes. Yes. And Here's another example. We go very quickly through this. It's the same thing. In this example, what happened is the white pattern moved to the left, right? And the only difference here, this is the same image as this, but now the white pattern moves towards the right And now we can do the same thing again, actually with the same gradient computation order. In this case, LT, sorry, would be minus one because we are moving from\n\nFrom black to white, and that actually gives me the minus one The vertical gradient is still zero and the horizontal gradient is still 1 because we have on the right side bright and on the left side a dark pixel. And if you plug this into the equation, then we find out that actually our U term of the flow vector is now plus one, right? Because it goes in the other direction, my motion My optical flow direction has changed So this is very simple examples, just to give you an idea what that equation is about by example And I also showed you this example to explain your fundamental limitation here. What is it?\n\nSo, of course, we could do this for V, right? If you are interested in the other component of the flow vector, if you would have a patch that moves up and down, then that would be equally done using the V direction. So in this case, the U direction would cancel out because you have no gradient in your direction But what is the fundamental limitation? In this approach In the approach of solving this equation Yes, you can ignore this for now, there's an even more sufficient limitation So in this example, we only went by one pixel. That's true.\n\nWe'll see how we can deal with more pixels later on Yeah, but we can test, you said, we don't know if we go left, go left right or up down, but we can do both, right? And either one, the one or the other term cancels out, so we can check for both cases, no problem. But there's an even fundamental limitation And that has to do in the way we solve this equation. Obviously, yeah, it's undetermined. It's an equation of two unknowns But we have only one equation, right? And the trick that we apply here is we look at special cases where the flow is either horizontal or vertical, and that means one of these terms is canceled, and that leaves me with an equation of only one unknown, and that I can easily solve\n\nBut under normal conditions, I don't have this, right? I have an arbitrary direction of the optical flow, maybe even one pixel But it can go in arbitrary direction. It can go in this way. And in that case, I need to be able to reconstruct both components, U and V. I cannot apply this trick here anymore And that is the limit here, right? So we can actually",
+      "visible": false
+    }
+  ],
+  "41": [
+    {
+      "start": 3872.0,
+      "stamp": "64:32 – 68:47",
+      "text": "In this simple way of solving the optical flow equation, as we just do it for these special cases, we cannot find a general solution because we are simply looking at an equation that has two unknowns, a single equation that has two unknowns So it's under determined. And usually what we try to do is in these cases, we try to over determine these problems with more measurements to solve this. And the question is, what more measurements, what should we be… this is about a single pixel, and we try to find out where what's the optical flow of a single pixel And that's the equation for it. So how do we get more measurement for a single pixel RGB can be very, very different. It would also probably not help much because\n\nIf you think about The RGB channels, they would move in the same way, so they would have the same data, right? So you're not actually getting more spatial information You need to be able to over-constrained in X and Y direction and not in a color channel way, because if you only look at different color channels and still look at the same X and Y position, you're not over determining this equation, because You have terms in X and Y that you need to deal with and not in RGB So, looking at RGB is not working.\n\nSo the idea here, ASCA was RGB has three channels at the same pixel, gives me three equations. That's true, but these two equations tell you exactly the same thing. So you will not be able to solve it. Looking at more frames, so you want to increase T does not help, right? Because the problem is in these two terms At the dimension Don't know what you mean with that other dimension, compute all pixels at the same time. Frequency domain, all nice ideas, but the solution is actually very simple. None of these, and that is actually we add more equations By looking out at a single pixel, but at a certain pixel neighborhood. Yeah, so if you actually consider your pixel at X and Y, and now you consider, say, also the neighboring 3 by 3 or 5 by 5 pixels\n\nAnd you assume that these 5 by 5 pixels stay together in the next frame, so they don't get loose Then you're actually having 9 equations, or even 25 equations, because you're assuming there's these 3x3 or 5x5 pixels move by the same flow vector That is how you get more equations. You simply look at the neighborhood And that neighborhood could be 5 by 5 And you assume that these 5 by 5 pixels appear exactly at the same relative position after flowing from one frame to another And that gives you now an over-constrained equation system.\n\nDoes this break catastrophically for any region on the edge. Yes, edge regions are problem. Occlusion is still a problem. So every time where this is not these assumptions that we make As soon as they break, of course, the optical flow computation fails. Even the brightness consistency assumption If that fails, this whole equation doesn't work, right? So this does not work And of course, if the assumption of spatial coherence, that is the second constraint that I just introduced here, we have this brightness constraint Brightness coherence, constraint, and this spatial coherence constraint that these pixels in the neighborhood stay together if this breaks because of occlusion, or because they move out of the frame, then you cannot get a… you get… you cannot get a solution to this. That means you don't get the flow vector for this pixel\n\nAnd the other assumption we make so far is",
+      "visible": false
+    }
+  ],
+  "42": [
+    {
+      "start": 4127.0,
+      "stamp": "68:47 – 70:51",
+      "text": "The flow can only be one pixel right in any direction now, but it can only be one pixel, and we need to look at What we can do to allow it to go more than one pixel. But so far with that math, it can only do one pixel. Does this mean that this is only Really applicable to track camera pans No. No, no. This is not the end of the story, okay? We have to bear with me for a few more minutes. I show you that we can actually That we can go more than one pixel. So that's the next slides to show you. We can even become dense. We can do this for every single pixel, and we do not necessarily need every single flow vector for reconstructing your camera path\n\nIf you're interested in pose estimation of your camera, we learned this later. In theory, you need only 4 flow vectors in the whole image. In theory, right? In practice, you're over-constrain here as well because you have noise. But you need very few matches in multiple images that you get from the flow vectors to to do pulse estimation. You don't need this for every single pixel So it's very practical, actually. We have much more flow vectors for pose estimation. You have much more flow vectors than you actually need But there are some other applications where you need very dense correct information about motion. Think about the insects again, right? So we want to really know\n\nhow the emotion flows over time, very exactly Although we don't use optical flow here. So here's an example. This is motion that is larger than one pixel, right? So if you look at these are two images at time t and time t plus 1, and if you count the pixels It's more than one, so we can actually not apply that equation that I told you before. Any suggestions?",
+      "visible": false
+    }
+  ],
+  "43": [
+    {
+      "start": 4251.0,
+      "stamp": "70:51 – 72:50",
+      "text": "What we do to overcome this. Don't look at the next slide. So with whatever you have learned in this course, that are the features we don't want to do because the optical flow gives us the features. So we don't want to apply sift, for example, for feature extraction and matching, because if we have that already, we don't need the optical flow Got the gradients, Timo, on the difference images is what the optical flow equation does, but it can only do this for one pixel step.\n\nYeah, scaling is the solution, and that is what you see in the next slide. If I downsample the image Only to coarse enough resolution that is here. Then my motion is only one pixel. Right? And then we can apply this equation. So downscaling is the case. So you have to downscale To a resolution where one motion step is only one pixel, and then you can apply basically that equation that I explained to you before Don't look at the next slide, but what is the problem now?\n\nWe have Many pixels that move different steps, right? Because they are different distances And if they're at different distances and if I move my camera, for example, like you see here, then objects that are closer would move more pixels than pixels that are further behind. So look at the house, right? That moves almost nothing While the tree trunk moves a lot So we obviously need to deal with different scaling factors here for different regions. How do we deal with that So whenever you have a problem that needs to deal with different scales",
+      "visible": false
+    }
+  ],
+  "44": [
+    {
+      "start": 4370.0,
+      "stamp": "72:50 – 73:52",
+      "text": "Classical solution is to use image parameters. That's why we talked about it. Right, so an image pyramid, like a Gaussian pyramid, would represent all scales, at least all scales in a fixed sampling rate. Yeah, if you always downscale by a factor of two, it will always have only this factor of two scales So here you have the full resolution image, then you have an image downscaled by factor two, downscaled by factor 4, and so on. And you can, of course, compute the flow vectors At every scale, and for those scales that have the right scaling factor for the feature movement, you will get a good solution in your equation, in your over-constrained equation, actually you solve this numerically while you get\n\nbad solution when you break basically the the spatial consistency constraint. And that is at the other level. So you actually compute optical flow at all layers, at all scales, and then combine, basically",
+      "visible": false
+    }
+  ],
+  "45": [
+    {
+      "start": 4432.0,
+      "stamp": "73:52 – 78:09",
+      "text": "The good good solutions from all layers, and that gives you these flow vectors. Okay So far, so clear. This algorithm is called Lucas Knight optical flow Yeah, one of the most and very first fundamental optical flow approaches in computer vision from the 80s, I think. It's just Explaining you, basically, what the fundamental what fundamental optical flow is and how you can compute it mathematically, and how you then compute it practically by dealing with multiple scales and And scaling factors So, this optical flow here is actually again a bit of an image gives you basically a sparse optical flow field and it's sparse. And now you understand why. Because I need to consider this neighborhood, right? This may be 5 by\n\nPixel neighborhood to satisfy my special constraint. So I do not get a flow vector for every single pixel But only the sparse field. And now the question is, you see actually here the flow vectors at different scales, different length, and they come from different layers of an image parameter So the longer layers, the longer vectors come from more higher layers where you have the downsampling factor higher because we have more motion. For example, here in the front And to make this one pixel motion, I need to compute the flow, the optical flow in these higher layers, while this little motion in the background That can be computed in the lower layers, and of course, these… all of these flow vectors will be combined at the end, and that gives you the whole flow field\n\nOkay, but this is still sparse, right? At the end, do we sum up the optical flow vectors of all layers? Yes, you don't sum up, but as I explained before, if you do this for all pixels here, you get good solutions good numerical solutions for those flow vectors where your offset is right, one pixel So this you keep store in a list or so, and then you can project them back into your original image. You have to, of course, consider the scaling factor to find out where the coordinate is And those solutions that are bad, you just ignore. So you get maybe some good solutions here, maybe here and here. And here you get some other good solutions You get even more other good solutions and they all just combined. You're not summing them up, but you simply project, you upscale and project these vectors into one full resolution image\n\nAnd that is… that is the result at the end So, good solution largest magnitude Or how do we know what's a good solution is Easy to say. When you solve this equation Numerically, you use a numerical algorithm to find a solution. Again, this is all images are sensor values that that are noisy, you always have a little bit of noise, yeah? That's why you have to over-constrain these equation systems, so you have more equations than unknowns. You still have two unknowns, and lots of equations. So if your equations… if… if these equations systems are bad You will not get good numerical solution. That means your reducing error when trying to get a solution to such an equation will be large. And then you simply threshold the reducion error. Then you easily understand from the numerical solution here\n\nIs it good or not? And it's bad when it's not having this one pixel offset. So this is how you find out what's good and bad So at the end, it's like testing various distances. Yes, so you test various",
+      "visible": false
+    }
+  ],
+  "46": [
+    {
+      "start": 4689.0,
+      "stamp": "78:09 – 81:59",
+      "text": "Scales, not distances, with every single scale, you get more or less movement in your image, as I showed you in this slide Right, so if you look at the trunk and count the pixels, it's basically maybe 10 pixels. So here, the same movement is only 5 pixels. Here's only 2 pixels, and here's only one pixel now, and then you will get the optical flow vector for the trunk will give you a good solution while the optical flow vector for the rest will be really bad because there's, in this scale, no motion. So it's always the same information. You will get a very bad numerical solution. But for this, maybe you get a good solution here Right? Because here you have this one pixel offset for at least some features that are not uniform background\n\nSo it's not like testing, but you actually apply this optical flow computation to multiple scales of the same image. You're not testing and at each scale you will get a different xy coordinates with solutions, and these good solutions you can filter, or the bad solutions you can filter out by simply looking what's the reduced error of a numerical solution to that equation system that I explained to you before.\n\nBy the way, everything I explain you here is easy to compute in real time. So you get everything done in real time. Of course, the computation sound complicated, but they are not this very, very quick to compute. Okay, but still Lucas Carnate gives you only sparse optical flow, not for every single pixel. How do we get dense optical flow? How do we get these These flow vectors for every single pixel. So here You add a couple of more constraints. You actually apply a few more key assumptions And the first key assumption is Let's assume we compute a flow vector for every single pixel What we want to make sure is that the entire flow field is very smooth.\n\nSo this is definitely An assumption that has to hold because at motion discontinuities So, for example, when you look at this guy on the bike Then there at the silhouette pixels, there is a very strong discontinuity between the motion of the bike and the person versus the background So what this assumption assumes or this constraint assumes is that for every flow vector that you get It should be smooth. It should have this… it should have a very similar link that should not locally Have a strong discontinuity So, and the assumption that was made here was based on the fact that most objects in the world are rigid objects And if you move a rigid object, the flow vector, as you see here\n\nneighboring pixels is not changing very much, yeah? So you, of course, see changes in the flow vector, but the transition in the flow vector differences in the length and in the direction is changing smoothly And that is what this constraint explains, but it will not change smoothly necessarily at these boundaries So, but let's assume that this is the case. So we assume smoothness of global smoothness of this flow vector field",
+      "visible": false
+    }
+  ],
+  "47": [
+    {
+      "start": 4919.0,
+      "stamp": "81:59 – 83:42",
+      "text": "And still, of course, we enforce brightness consistency in addition, as we explained before, we give up on the spatial consistency factor because we are not looking or we don't want to make sure that we have some 5 by 5 neighborhood that appears at the same place we want to get The flow field for every single flow vector for every single pixel Okay, so doing this mathematically The brightness constraint is basically Taking this equation here And making sure that the brightness in each term, so this is I, but for every gradient and horizontal, vertical and time direction is basically consistent right for every for every flow vector at every single pixel. And that means that for every single pixel\n\nIf I basically sum up these terms for every single pixel, if I get the flow vector for every single pixel and sum up the corresponding terms, that actually all of this should be minimal, right? So U and V is basically Index over every single flow vector that I get in the entire image at every single pixel. And I want to make sure that The difference in the brightness in these three terms It is… is very large, yeah, so basically the difference in every single pixel But every single flow vector that I get, these three terms should",
+      "visible": false
+    }
+  ],
+  "48": [
+    {
+      "start": 5022.0,
+      "stamp": "83:42 – 85:58",
+      "text": "What the difference should be should be very minimal. There some must be very minimal. So this is the brightness constraint, so making sure that the brightness consistency is minimal. And this is the smoothness constraint that is now introduced again. So if I look at The gradients again. So this is a 3 by 3 neighborhood. So here's basically a pixel and a flow vector at that pixel. And here's flow vector for the right neighbor. So what I want to ensure to make sure to encode mathematically that neighboring flow vectors should be very similar. I could say, okay, the difference of the, say, U component of this flow vector, that difference should be minimal, should be small. And of course, I can do this for the v component as well, but it's only an example. So, same for the V component\n\nAnd, of course, I have not only to look at the right neighbor, I have to look at the left neighbor, the top neighbor, and the bottom neighbor. So all of this should be in U and V similar. in a 3x3 neighborhood example here And that gives me an objective function that I can try to minimize with 2 main terms. The first term is the brightness constraint that I explained to you before Plus, the smoothness constraint that I just showed you. So the brightness constraint is this and the smoothness constraint looking in all four directions and also looking at Actually, this is actually looking only in two directions, but you have to add four more terms to look at all 4 directions, considering U and V components for all 4 directions gives you 8 components is only 2, only 4 shown here\n\nProbably looking only in in left and, in right and top or so directions. But in U and V So this is the smoothness constraint. So if you add these two these two objective values, these two error values, if you wish",
+      "visible": false
+    }
+  ],
+  "49": [
+    {
+      "start": 5158.0,
+      "stamp": "85:58 – 86:32",
+      "text": "In a sum And you can maybe use small factor here, small regularization factor to control how strong this constraint should be compared to this constraint. So if this is one, then both are equal. But if you want this to be weighted only 50% compared to the other one, you would use another factor. So it's a regularization constraint So what you want to do is, overall, these two things should be minimal. So you're trying to solve an optimization problem",
+      "visible": false
+    }
+  ],
+  "50": [
+    {
+      "start": 5192.0,
+      "stamp": "86:32 – 89:43",
+      "text": "For every pound flow vector for every single pixel that minimizes this objective function And that gives you basically an optical flow vector field that is dense So U and V of the minimum matrix. That question I don't understand, Timu, but U and V is basically for each vector, for each flow vector The X and Y component in the vector So if you look at this pixel here at the pixel coordinates i and j, so that's the pixel coordinates here It will store flow vector with coefficients u and v.\n\nSo this is what U and V is basically horizontal and vertical coefficients of the vector at the pixel coordinate with coordinates I and J So it's not coming from a maze, not the minimum or anything. If that was the question, it's really only looking at what is the U component So UI J in this case is the U component of the optical flow vector at this particular pixel And this is the U component of Next right pixel i plus one at the same Y coordinate. So it's actually the U component of this pixel. And their difference should be minimal. And of course, the difference of the v component should also be minimal. Yeah, we're looking at vectors, but you're computing these\n\nDifferences component-wise And that should not only be minimal difference between these two, but maybe also between these two. And if you consider these two and these two and for both X and Y, so U and V, you actually get four terms and these are the four terms here. And if you consider also these two and these two, you actually end up in U and V, you actually end up in A terms. You have to then also normalize correctly Okay, so this is the objective function and the dense optical flow methods. This is what is called the Horn chunk method from also the 80s gives you if you find a solution for every u and v component of every single flow vector at every single pixel that minimizes this objective function, you end\n\nWith a dense optical flow field, you actually get your flow vectors for every single pixel That's, of course, lower than the method before, because it has to do more. The numerical solution is more sophisticated And of course, you're dealing with much more unknowns, because you have more pixels now to consider. Okay, so here's two frames, t at t plus 1, and that's the dense optical flow field that you get.",
+      "visible": false
+    }
+  ],
+  "51": [
+    {
+      "start": 5383.0,
+      "stamp": "89:43 – 90:53",
+      "text": "Okay, last question, last few slides The question is, how do we do this with machine learning now? Any idea? So this is the math, and the math tells you how to compute some optical flow. But now the question is, how can we learn it? So forget about the math, right? How can we learn To get optical flow, how to get this flow field And I think it's always in machine learning is pretty easy solutions and Very obvious, obviously, if this is your input An image at time t, and an image at time t plus 1. And that's the output. And if you're looking for a supervised approach where you have enough training data, enough correlations between these two.\n\nThen I guess we are going for some sort of unit again, right? So you have an encoder and decoder Basically, classical unit where you input the image at time t and t plus one somehow, and the outcome is your flow field at every single pixel resolutions are the same, and then if you have enough training data, then your network",
+      "visible": false
+    }
+  ],
+  "52": [
+    {
+      "start": 5453.0,
+      "stamp": "90:53 – 91:46",
+      "text": "learn how to do this, right? The only question is, how do we encode this now is two images. And if you remember how UNET looks like and how the encoder looks like, it's usually a tensor of the same spatial resolution that goes in then the resolution that comes out, but it's obviously two… two tensors here, two images that go in, and one image that comes out. So how do we actually do this with a with a new net And I don't know, do you know what your statement here is regarding RNNs I'll just show you how it's still possible with the UNET. You would basically encode your two images in a tensor, in the same tensor that has the two RGB images.\n\nSo the resolution is your image resolution, but you have in this case, six channels at the beginning",
+      "visible": false
+    }
+  ],
+  "53": [
+    {
+      "start": 5506.0,
+      "stamp": "91:46 – 93:05",
+      "text": "3 RGB channels for the first, and 3 RGB image for the second image, and that's how you can propagate it. You can actually pass into your unit to learn to get out of your 2 time images. Basically, your optical, your dense optical fleet. That's very simple And not very efficient, a better way would be to actually have two paths at the beginning where features are extracted from the individual time images. So you're not actually putting this into one tensor and then go through your unit pipeline, but you have a small pipeline here that extracts features from the first image and features from the second image, and then these features are merged into one pipeline\n\nAnd that gives you, again, your optical flow field. So getting optical flow using machine learning is obviously really, really simple And of course, there are more sophisticated models that do this. You don't have to deal with the math. You don't have to even understand what's going on as long as you have the training data, you can do it. But I think important is to also understand what's going on",
+      "visible": false
+    }
+  ],
+  "54": [
+    {
+      "start": 5585.0,
+      "stamp": "93:05 – 96:08",
+      "text": "And to understand what optical flow really is also mathematically. Okay, and that is what I hopefully under-explained today. Any questions on optical flow Okay, if that's not the case, we look at object detection next week, just out of curiosity. Use computer vision to supervise students during the exam Do you use computer vision to supervise students during the exam? Ask that question I did not understand You mean if we have cameras in the lecture hall to find out if you are cheating? No, I think this is not legal. We have lots of people in the lecture room That look at you, but no cameras Okay? Cheating is not worth it, believe me. We have every year we have cheating cases in computer vision. Some of them go to the rector and then if this is proof, then\n\nStudents will be excluded from studying here, at least for a year or so. Yeah, I don't know if it's worth it because the exams are not so difficult. And again, it's not about the exam and passing an exam here. It's about learning things and that That you have… everybody has to know here how to how to deal with this. So you either want to pass an exam only And you might consider cheating or you try to really study for the exam because your main objective is to learn things But again, believe me, I don't think cheating is worth it. And I guess we also catch Most cases, especially now when we switch to pen and paper exams is It's not so easy to cheat anymore\n\nOkay. The tutors are trained. That is my PhD students, they get fired if they let you go So they were very, very, very good people. So it's basically in the lecture rooms. It's it's not 2 doors. It's actually my staff and myself, and we We do this for a couple of years Okay? Yeah, exam will be multiple choice. So it's actually the same format as on Moodle Online. Like the same for the same the same the same style as on your laptop, but it's on piece of on on on paper right? So it's it's all sorts of multiple choice, single choice questions. So everything that Moodle does, because the Exam is created by Moodle. It's just printed on paper, and it will be also evaluated by Moodle automatically\n\nYeah, this is… this is the format, basically, is multiple choice. Any more questions?",
+      "visible": false
+    }
+  ],
+  "55": [
+    {
+      "start": 5768.0,
+      "stamp": "96:08 – 98:57",
+      "text": "But maybe one comment from my side, because I think what happened in the past is that the questions for the normal Moodle exams They come from a database, right? So we basically put every year, we put new questions in, but a large chunk of the questions are already there, and then Moodle picks randomly those questions from a database. So you, in the past, at least, you had a pretty good chance to get The same questions, and maybe it's it was a good idea so far to basically get from somewhere the database of the questions and only study the questions to pass the exam. That is not going to work anymore, because with these pen and paper exams we have every semester new questions, so we are not actually using these databases anymore. So\n\nIf you get this database from somewhere, it's not worth studying it At least not with the goal to learning these questions by heart. Of course, it's a good idea for training how to do the do the exam and also from the questions by looking at this catalog, you learn a little bit but it's definitely not a single question you will find in the exam because there will be always new There can be calculations required and you get paper anyway. You don't have to bring your blank sheets. You can also use the paper that you get. You get at least, I think, four or five piece of papers, and you can use the backside to scribble. Basically, you have to submit anything, anything that you write anyway.\n\nThe past questions are available. I know that students have them. Maybe you need to network a bit with your student fellows. I don't know where they get them. I think there are some students that simply collect them every semester and there's maybe at the some database Or some other central place where this is all collected So maybe you ask your student fellows and they might know where this database is available. But again, we are not using this database to produce the exams anymore. But for practicing, maybe good idea.\n\nOkay. Any questions So maybe I can even I can look at Moodle and I can see if I can extract this database for you and make it available. I don't have a problem with that because we are not using it anyway. If it's easy to Extract this into a CVS file or so I can upload it to Moodle, and then you can use this. Okay, but I'm pretty sure it's somewhere else already Okay.",
+      "visible": false
+    }
+  ],
+  "56": [
+    {
+      "start": 5937.0,
+      "stamp": "98:57 – 99:16",
+      "text": "If you have no more questions, then thank you very much, and next week we'll talk about object detection again. So that will be a lot of Keep learning again. Okay, then. Thank you very much. See you next week. Bye-bye.",
+      "visible": false
+    }
+  ]
+}

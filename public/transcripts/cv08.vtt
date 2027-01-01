@@ -1,0 +1,1682 @@
+WEBVTT
+
+00:00:07.000 --> 00:00:19.000
+So welcome back to computer vision. Topic today is object detection and maybe one of you can let me know if you can see and hear me before we start.
+
+00:00:19.000 --> 00:00:22.000
+Okay, thank you very much.
+
+00:00:22.000 --> 00:00:30.000
+So, object detection today, and before we start, I have a few announcements to make. This is, what I'm supposed to show
+
+00:00:30.000 --> 00:00:40.000
+In the class, it's in the scope of an initiative called Open Your Course for Climate Crisis. And this is a particular action that
+
+00:00:40.000 --> 00:00:47.000
+Students initiated at JKU, which is starting a petition on
+
+00:00:47.000 --> 00:01:03.000
+having dementia basically sell only plant-based food. So if you want to support this, please check out through this URL or this QR code a bit more information about it, and if you
+
+00:01:03.000 --> 00:01:10.000
+supporting this, you can actually sign a pet edition if that applies to you
+
+00:01:10.000 --> 00:01:27.000
+Okay, and then another announcement, if you are interested in joining a talk in December that's on the 16th of December from 2 till 3 in the afternoon in Hersal 2, I will report on the expedition that I joined in
+
+00:01:27.000 --> 00:01:43.000
+In May to find the last Sumatron rhinos in the Indonesian rainforest. So it will be a bit related to computer vision and the technology that we have developed, but mainly it will show some adventurous pictures and stories
+
+00:01:43.000 --> 00:01:49.000
+behind the expedition. It's free, so if you are here in Linz
+
+00:01:49.000 --> 00:01:59.000
+And if you're interested, you are welcome to join. It's not online, so it will not be recorded and it's not on Zoom. It's in person in that lecture hall.
+
+00:01:59.000 --> 00:02:03.000
+Okay, so this is what we talked about last week.
+
+00:02:03.000 --> 00:02:17.000
+We talked about motion basically and how to represent motion in computer vision using optical flow and how optical flow is computed using classical models and how it can be learned using deep learning.
+
+00:02:17.000 --> 00:02:33.000
+And the topic today is object detection. We talked about segmentation already, which is kind of related. Object detection goes a bit further. And today we'll talk about, for example, how ULO works in principle
+
+00:02:33.000 --> 00:02:48.000
+So you get an idea about object detection basics, although, of course, you'll do version one is a bit outdated, but the models for object detection that exist today are a bit more sophisticated to fit into
+
+00:02:48.000 --> 00:02:54.000
+a lecture on computer vision basics. So topic today is object detection.
+
+00:02:54.000 --> 00:03:03.000
+This is what I showed you already before. It's basically a slide that differentiates between classification and segmentation
+
+00:03:03.000 --> 00:03:14.000
+Simple classification, you have a model that understands that it sees a particular class in an image, but it doesn't know exactly where it is, and it also will not work if
+
+00:03:14.000 --> 00:03:27.000
+You have multiple objects of maybe different classes in the same image, but that is what you would understand under classification. You basically pass an image
+
+00:03:27.000 --> 00:03:35.000
+a neural network and that identifies if an object of a particular class is present in the image or not.
+
+00:03:35.000 --> 00:03:52.000
+Then we talked about segmentation and instant segmentation already when we talked about segmentation. So segmentation is really identifying which pixel belongs to a particular class or even to a particular object of
+
+00:03:52.000 --> 00:04:08.000
+class and today we talk about object detection and that is some somewhere in between. It's basically identifying objects of a particular class in an image, but it doesn't do segmentation, at least
+
+00:04:08.000 --> 00:04:23.000
+Per pixel-based segmentation, but it gives you some information about where is that object in the image. So you normally get bounding boxes that indicate where a particular instance of a particular class is present in the image
+
+00:04:23.000 --> 00:04:37.000
+So that's what it is about today. And of course, in object detection, we can distinguish between multiple classes and between multiple instances of different classes.
+
+00:04:37.000 --> 00:04:54.000
+So if you think about object detection and how to implement this, at least for a simple way with the tools that you know already, and we mainly talked
+
+00:04:54.000 --> 00:05:09.000
+CNNs in computer vision so far. So if you want to identify that a particular object of a particular class is present in the image and you want to also find out where it is in the image by getting the bounty box
+
+00:05:09.000 --> 00:05:15.000
+So what you can think of is to use basically a CNN for feature extraction
+
+00:05:15.000 --> 00:05:29.000
+So this is what usually CNNs are used to extract those features that are relevant for particular task and the task that we are looking at here is classification or object detection actually
+
+00:05:29.000 --> 00:05:39.000
+But what actually changes after feature extraction for object detection is, let's say, at the end of the day, we have some feature vector that
+
+00:05:39.000 --> 00:05:54.000
+provides the most relevant features in the last conf layers of a CNN for that particular task. And of course, the filter kernels that we use for extracting those features at every layer of this CNN
+
+00:05:54.000 --> 00:06:09.000
+It's a matter of training. So the loss function depends on the task like object detection or classification. But what changes from what we have learned so far when we only talked about classification, where we use at the end of a Cnn
+
+00:06:09.000 --> 00:06:15.000
+fully connected layer that does some sort of classification
+
+00:06:15.000 --> 00:06:24.000
+We are not only classifying now for object detection, so we are not trying only to find out are we seeing with a certain confidence
+
+00:06:24.000 --> 00:06:34.000
+A particular object of a certain class. So, for example, in this example, we see a cat with a confidence of 90%
+
+00:06:34.000 --> 00:06:44.000
+But we might also see that might also be a dog with a confidence of 5% or car of 1%. So this is usually what you would get from classification
+
+00:06:44.000 --> 00:07:00.000
+If you train a CNN to learn filter kernels and your loss function is based on classification results, you would get these kind of class scores. It's not a binary decision immediately. You basically get for each class
+
+00:07:00.000 --> 00:07:11.000
+some probability that the object that is shown in the image belongs to a particular class, and then you still have to do thresholding to make a final decision.
+
+00:07:11.000 --> 00:07:29.000
+I use the maximum score in this particular case. So this is classification, but again, object detection goes a step further and gives you also the information about where is the object located in form of a bounding box
+
+00:07:29.000 --> 00:07:36.000
+So normally you have the xy coordinates of say a corner of the bounding box and its width and height
+
+00:07:36.000 --> 00:07:54.000
+So this is what you also would get. And this is basically also part of training and of learning. So you want to learn, you want to train the CNN and whatever comes here to not only make a correct prediction about the class that's being seen
+
+00:07:54.000 --> 00:08:07.000
+But also about the object of a particular class being seen at a particular position of the image. So we need to learn not only to classify, but to also we need to
+
+00:08:07.000 --> 00:08:18.000
+In principle, we need to learn these bounding box coordinates. We need to learn how to infer these bounding box coordinates for each detected and classified object.
+
+00:08:18.000 --> 00:08:39.000
+And that would actually lead to, say, different loss functions. You would use maybe different loss function to understand that a particular classification prediction is good or not so good. And you could use softmax, for example, for this, softmax means if you classifier gives you some numbers
+
+00:08:39.000 --> 00:08:49.000
+For the different classes, you would normalize them. Basically, you would sum up all of these numbers, and then you would divide each individual number by the sum
+
+00:08:49.000 --> 00:09:05.000
+Of all of them, and that gives you normalized class scores in the range between 0 and 1. So these numbers indicate, if you multiply by 100, what's the percentage that a particular object
+
+00:09:05.000 --> 00:09:14.000
+or belongs to particular clocks. So the loss function for learning classification could be something like softmax.
+
+00:09:14.000 --> 00:09:30.000
+But the loss function to learn bounding box coordinates, that would be the L2 norm, for example. So for training, of course, you have ground truth data where you know what that is. So you know exactly the ground truth
+
+00:09:30.000 --> 00:09:43.000
+Class course, you know, it's 100% CAT, 0% doc, 0% car and so on. And you also have the ground truth coordinates of the bounding box. So that actually goes in
+
+00:09:43.000 --> 00:09:56.000
+for training as ground truth. And what you need to find out after inference is how close am I to the ground truth? And that means I need to compare
+
+00:09:56.000 --> 00:10:05.000
+My prediction results with the predicted classes for the class scores. And again, that would be done using softmax loss.
+
+00:10:05.000 --> 00:10:21.000
+And I need to basically also find out how close is my predicted bounding box to the ground truth bounding box, and that could be for the loss function that you could use is the L2 norm, for example, over these bounding box parameters
+
+00:10:21.000 --> 00:10:39.000
+So these are two loss functions that tell you how good is classification and bounding box prediction. And these two things have to be combined into one loss function that's usually multitask loss that basically is then used for training. So what's being trained again
+
+00:10:39.000 --> 00:10:44.000
+is, this, filter kernel weights in the CNN
+
+00:10:44.000 --> 00:10:54.000
+For proper feature extraction, and of course, what is in these fully connected layer networks that come later.
+
+00:10:54.000 --> 00:11:01.000
+So basically, if this is about a single object and you're only interested in
+
+00:11:01.000 --> 00:11:16.000
+Identifying one single object that could be of multiple classes, of course, in an image and infer where the corresponding bounding box is located, then object detection could be treated as a regression problem
+
+00:11:16.000 --> 00:11:23.000
+Right? So we can do regression on the bounding boxes here, can do regression on the classes.
+
+00:11:23.000 --> 00:11:35.000
+The problem is, of course, when we have multiple objects of different classes in the same image. So if it's not that simple, right? So here's some examples
+
+00:11:35.000 --> 00:11:41.000
+We have one object of a particular class in the image and what the result of inference is
+
+00:11:41.000 --> 00:11:52.000
+I need to get the information about the class probabilities, and I need to get the information about the bounding box. So the number of
+
+00:11:52.000 --> 00:12:09.000
+The number of numbers, if you wish, that come out of this out of this process here is fixed. Yeah, so you have maybe n numbers for the different classes that you have. So if you have n classes, you would get n numbers with the probabilities
+
+00:12:09.000 --> 00:12:22.000
+plus 4 numbers that indicate the bounding box. So that's fixed as long as you're dealing with a single object in an image. But if you have multiple objects in an image, like you see here
+
+00:12:22.000 --> 00:12:24.000
+Then the number of
+
+00:12:24.000 --> 00:12:36.000
+numbers that you get from your neural network increases, right? So you hear… here you have already 4 times, or 3 times more numbers than here
+
+00:12:36.000 --> 00:12:46.000
+And here's another example. We have lots of different instances of one class where you have actually even more numbers. So how do you deal
+
+00:12:46.000 --> 00:13:02.000
+And how do you model a network that actually can deal with multiple objects, and it can recognize multiple objects of different classes in the same image. So obviously, with this kind of architecture
+
+00:13:02.000 --> 00:13:17.000
+That would not work, because we have to deal with this loss functions that make assumptions about, you know, how many numbers do we have at the end of the day that we can compare with the same number numbers that we have on the ground truth side.
+
+00:13:17.000 --> 00:13:31.000
+And again, in case of you have only one object in an image, that's fixed. It would be 4 here, and it would be N if you have n different classes, it would be N on that side, not more.
+
+00:13:31.000 --> 00:13:36.000
+And that would be easy to compute these losses
+
+00:13:36.000 --> 00:13:51.000
+But it becomes problematic as soon as you don't know how many objects are in the image, because with each object, you multiply the numbers here. And that is a problem. So we need to find a solution for that, because
+
+00:13:51.000 --> 00:14:00.000
+Otherwise, we would not be able to use such a CNN approach for object detection, object classification.
+
+00:14:00.000 --> 00:14:17.000
+So the way this problem is solved is by using a technique. So here's the numbers, the increasing numbers that you see, but basically the way this problem is solved is using a technique that's called region
+
+00:14:17.000 --> 00:14:18.000
+posing
+
+00:14:18.000 --> 00:14:24.000
+Actually, the basic idea is very simple. You're not
+
+00:14:24.000 --> 00:14:30.000
+using the entire image that goes into the CNN, and you basically make a prediction
+
+00:14:30.000 --> 00:14:33.000
+what object you see and where it is.
+
+00:14:33.000 --> 00:14:41.000
+But you split your image into smaller regions and pass these regions through the CNN to do that.
+
+00:14:41.000 --> 00:14:47.000
+Right, so now you assume there's only one object in one region
+
+00:14:47.000 --> 00:14:52.000
+But you actually use different regions over the entire image.
+
+00:14:52.000 --> 00:15:08.000
+So actually no object basically background is also a class in this case. So here in this case, we are interested in differentiating between cats and dogs. So you have these two classes, but you have also neither
+
+00:15:08.000 --> 00:15:25.000
+cat and dog, basically a background that's neither cat or dog, nor dog. That is a third class that is being used here. So in this particular example for the region that I indicate here, this blue box, it's neither a cat nor dog, but it would
+
+00:15:25.000 --> 00:15:39.000
+the background that is visible. If I move this region and pass this through my CNN, then that should be the outcome, right? It should basically identify the dog, yeah, and so on
+
+00:15:39.000 --> 00:15:51.000
+So the idea is to use this approach using a CNN and following fully connected layer for classification
+
+00:15:51.000 --> 00:16:06.000
+And also for bounding box region proposal for bounding box proposal by applying this architecture to individual image regions. And the assumption is that in each region, we only see one object.
+
+00:16:06.000 --> 00:16:18.000
+But there's still a problem with that, and that is we simply don't know where these regions are. And of course, like a brute force approach would be to look for all sorts of regions that you can come up with
+
+00:16:18.000 --> 00:16:32.000
+So different positions, different region sizes, different scales of these region bounding boxes, different aspect ratios. So if you consider all of these different variations of possible regions
+
+00:16:32.000 --> 00:16:48.000
+and passed them all through your CNN for classification. That becomes simply too complex. So you're very often interested in real time classification results. If you think about YOLO, for example, that easily works in real time
+
+00:16:48.000 --> 00:16:57.000
+But that, to achieve real-time rates, you have to be more intelligent. You have to be more intelligent on finding good regions
+
+00:16:57.000 --> 00:17:09.000
+And that is where region proposal approaches play a big role, right? You need something that is not stupid like this, like going through all options that
+
+00:17:09.000 --> 00:17:20.000
+makes a proposal on good regions where objects could be located, and then only these regions go into your CNN for classification.
+
+00:17:20.000 --> 00:17:36.000
+So, topic is region proposal and how we can make this happen. There are obviously different approaches for region… for region proposal. And the goal is to just reduce the number of proposed regions
+
+00:17:36.000 --> 00:17:49.000
+Below this brute force approach that I explained to you before, everything that's smaller will be more efficient. And I explain you a couple of region proposal methods now that become more and more efficient because it is
+
+00:17:49.000 --> 00:18:03.000
+Becoming more and more becoming better and better in identifying regions that could possibly contain objects versus other regions that cannot. So, for example, if
+
+00:18:03.000 --> 00:18:19.000
+If you do this without deep learning, so if you are not using deep learning for region proposal, but come up with like an algorithmic model, then maybe what you could do is you could look at the image and identify uniform regions. So
+
+00:18:19.000 --> 00:18:35.000
+Regions where nothing really happens in the image content, and then you would probably come up with the idea, okay, that's maybe not a good region where an object could be located. So maybe you're looking for those regions that have higher frequencies or more
+
+00:18:35.000 --> 00:18:41.000
+or smaller detailed features. So you could come up with these kind of
+
+00:18:41.000 --> 00:18:45.000
+This kind of selective search approach
+
+00:18:45.000 --> 00:18:52.000
+That makes some region proposals based on the blobbiness of the region.
+
+00:18:52.000 --> 00:18:56.000
+Excluding uniform regions
+
+00:18:56.000 --> 00:19:03.000
+for region proposal and more looking at those regions, those image regions that have more image details.
+
+00:19:03.000 --> 00:19:18.000
+So these regions don't necessarily have to contain an object of the classes that you are looking for, but they're just a proposal on where objects could possibly located based on, say, image features
+
+00:19:18.000 --> 00:19:31.000
+And then you pass them through your Cnn and carry out an identification or classification. If that was one of the objects that you have trained the question in the chat
+
+00:19:31.000 --> 00:19:33.000
+Okay, that was just a comment
+
+00:19:33.000 --> 00:19:36.000
+Okay.
+
+00:19:36.000 --> 00:19:47.000
+So this is basically maybe a little bit better than going brute force through all possible regions, looking at the image content with a very simple selective search approach
+
+00:19:47.000 --> 00:19:54.000
+But it's still not very efficient if you have to go through several thousands of these regions
+
+00:19:54.000 --> 00:19:57.000
+And again, the problem performance wise is
+
+00:19:57.000 --> 00:20:15.000
+All of these regions have to go through this deep CNN, right? So this is a lot of convolutions that happen again, and you want to really avoid passing too many possibly overlapping regions showing the same redundant image content all the time
+
+00:20:15.000 --> 00:20:30.000
+Through such deep neural networks for feature extraction, because this is actually what makes things slow at the end. It's not what happens at the end of this, like, the actual classification part using a fully connected layer, but
+
+00:20:30.000 --> 00:20:40.000
+It's actually going through this deep CNN for feature extraction that takes time. So you want to minimize the regions that go through
+
+00:20:40.000 --> 00:20:43.000
+And another approach would be
+
+00:20:43.000 --> 00:20:59.000
+This is what I actually explained you before, but I just explained you come up with the model-based region proposal method that at the very beginning looks at the image and makes some proposals where good regions could be, and
+
+00:20:59.000 --> 00:21:10.000
+Then each of these proposals go through a deep CNN, which costs time, right? And that is what you want to improve
+
+00:21:10.000 --> 00:21:20.000
+And one option to improve this is to do the regional proposal not at that stage, at the very early stage
+
+00:21:20.000 --> 00:21:35.000
+You look at the image with some method that makes a proposal on good and bad regions, and then these good regions go through your CNN. But you could actually have the CNN first to look at the entire image for feature extraction, and then you
+
+00:21:35.000 --> 00:21:47.000
+Through the region proposal later, and that means we don't have to pass a lot of regions that are overlapping, so it's actually the overlap here that causes the redundant
+
+00:21:47.000 --> 00:22:05.000
+computation demand when things go through the CNN. So we actually carry out the CNN at the very beginning to extract features, and then we look actually at the last conf layers for region proposals, and then we select those regions
+
+00:22:05.000 --> 00:22:11.000
+And the selected regions only go through a very shallow CNN for final classification
+
+00:22:11.000 --> 00:22:27.000
+So this is much more intelligent, right? Because we don't have to pass thousands of regions. Again, if these regions would not overlap, then we would not gain much, but these regions overlap a lot, usually, as you see here
+
+00:22:27.000 --> 00:22:40.000
+That means the same image region scores go many times through the same CNN for exactly the same feature extraction, and that makes things really inefficient. So we do feature extraction on the whole image first
+
+00:22:40.000 --> 00:22:56.000
+Using a CNN, that's usually called the backbone, you can use something like AlexNet or VGGE or ResNet, like we talked about when we talked about feature extraction. So this actually extracts the features, and then we do region proposal here, and then we only pass those
+
+00:22:56.000 --> 00:23:08.000
+proposed regions, even if they're overlapping through shallow Cnn for basically classification and bounding box regression
+
+00:23:08.000 --> 00:23:13.000
+That's better, right? Question here
+
+00:23:13.000 --> 00:23:18.000
+So why not do the object finding on a really low
+
+00:23:18.000 --> 00:23:21.000
+No rest image
+
+00:23:21.000 --> 00:23:33.000
+and then redo the found bounding boxes here. So the question is, why do you start with a high resolution and why don't you start with a low resolution that's less pixels, I guess that you understand the idea right
+
+00:23:33.000 --> 00:23:52.000
+I think the answer is very clear. If you reduce the spatial resolution at the beginning, you are losing features. And that's really a bad idea, right? Because your CNN here is supposed to extract features. And the scaling part, looking at features at multiple scales already
+
+00:23:52.000 --> 00:24:08.000
+happens inside the CNN, but if you remove the resolution right at the beginning, there's actually no way of extracting features at higher scales, right? So that is actually not a good idea. It would be a good idea
+
+00:24:08.000 --> 00:24:15.000
+performance, but it would be a really bad idea for the quality of such a such a network.
+
+00:24:15.000 --> 00:24:25.000
+Okay, this is actually, by the way, not the end of the story. I'm trying to walk you step by step through multiple improvements, and hopefully you understand the improvement
+
+00:24:25.000 --> 00:24:29.000
+over this, right? And the basic idea is
+
+00:24:29.000 --> 00:24:36.000
+The region proposal comes later and the feature extraction comes first. And that's actually what most
+
+00:24:36.000 --> 00:24:55.000
+most object detectors today or object classifiers do. They use a backbone network for feature extraction applied to the image first, and then a lot of other things happen later. So feature extraction is the very first thing, and not region proposal
+
+00:24:55.000 --> 00:25:04.000
+Okay, so the third step where we can make things more efficient is
+
+00:25:04.000 --> 00:25:22.000
+Now, actually, I can explain you very quickly the difference between this and the next slide is So the region proposal comes after feature extraction, but what I still don't tell you here how actually regions are proposed or what the method is
+
+00:25:22.000 --> 00:25:37.000
+for region proposal, and we can still assume some very simple non-learning based algorithmic solution, right? So we get the conflers here from the CNN, and maybe I can look at the conflairs at different
+
+00:25:37.000 --> 00:25:52.000
+Features, feature extractors, different layers for different features, and then maybe come up with some algorithm that proposes regions. So there is no learning involved in the region proposal itself.
+
+00:25:52.000 --> 00:26:05.000
+But that is changing in the next step because you can actually also learn how to find these regions that you're proposing for object classification later on. So it's part of the training process.
+
+00:26:05.000 --> 00:26:11.000
+That is what you see here. You have your backbone CNN for feature extraction. You get your features
+
+00:26:11.000 --> 00:26:17.000
+And then you have actually two separate learning branches
+
+00:26:17.000 --> 00:26:26.000
+One learns how to propose from the feature maps that you get here, how to propose good
+
+00:26:26.000 --> 00:26:41.000
+regions that possibly contain objects, but we don't know of which class these objects are. And once these regions are proposed and we have learned how to propose these regions efficiently, then these regions can go
+
+00:26:41.000 --> 00:26:57.000
+into another branch that actually does the classification, right? In both cases, we have bounding box regression. One is basically an auto classification, right? But the classification in the region proposal branch is, is it a good region? Yes or no
+
+00:26:57.000 --> 00:27:01.000
+Does that contain an object? Yes or no?
+
+00:27:01.000 --> 00:27:19.000
+Classification here is really about, okay, there's an object, but of what class is that object you want to identify basically the type of object and the bounding box regression in both cases also adapts because it makes a difference if I know something about your object class or not
+
+00:27:19.000 --> 00:27:34.000
+That's why this happens twice. Yeah, so actually if you wish, you're looking at your image twice in this case, one from a region proposal context you're actually interested in learning and also doing inference
+
+00:27:34.000 --> 00:27:44.000
+on optimal region proposal. So where could objects be and where so where in the image could objects be? And the second
+
+00:27:44.000 --> 00:27:57.000
+Look at the images once I have my proposed regions, I want to find out, okay, what is in these regions? And once I know what is in these regions, I can maybe adapt my bounding box
+
+00:27:57.000 --> 00:28:08.000
+But this is all part of one network, and the region proposal is a matter of learning now and not a matter of modeling
+
+00:28:08.000 --> 00:28:18.000
+So this gives you a little bit of an idea how these region proposal networks, it's actually this part here works, right? So what we want to find out is
+
+00:28:18.000 --> 00:28:30.000
+Note that we see a cat in the image, but that we want to find out in which region of the image it is likely that I actually see an object.
+
+00:28:30.000 --> 00:28:42.000
+So the way how this region proposed networks work is they usually split the image into some coarser resolution right in this example, maybe 20 by 15 different
+
+00:28:42.000 --> 00:28:43.000
+positions
+
+00:28:43.000 --> 00:28:59.000
+And let's say after our feature extraction, we maybe have in a simplified world, we have 512 different features. That is basically what our Cnn does when it is finished with feature extraction
+
+00:28:59.000 --> 00:29:04.000
+So basically, what we have at this level after feature extraction
+
+00:29:04.000 --> 00:29:13.000
+is basically 20 times 15 for each of these different regions, 512 different features
+
+00:29:13.000 --> 00:29:18.000
+And what we want to do is we want to find out in which of these
+
+00:29:18.000 --> 00:29:26.000
+Positions in which of these 20 by 15 positions we are likely to see an object
+
+00:29:26.000 --> 00:29:28.000
+And in which we are not.
+
+00:29:28.000 --> 00:29:35.000
+And we want, at the end of the day, also have a good estimate of the bounding box of the object.
+
+00:29:35.000 --> 00:29:48.000
+So what we could do at the beginning is for each of these 20 by 15 options that we have, we can imagine to place a fixed bounding box of a fixed size
+
+00:29:48.000 --> 00:29:59.000
+So let's assume this is our fixed size for the bounding box. We don't vary the scale or the aspect ratio. We assume a square bounding box of a fixed size.
+
+00:29:59.000 --> 00:30:04.000
+And we call these bounding boxes anchor box, right? So what we now get is
+
+00:30:04.000 --> 00:30:12.000
+What is part of the neural network that actually learns where
+
+00:30:12.000 --> 00:30:22.000
+At which position an object could be located and what its bounding box is. So what that learns is actually for making a decision
+
+00:30:22.000 --> 00:30:28.000
+If at one of these 20 by 15 different positions, we have an object or not
+
+00:30:28.000 --> 00:30:46.000
+It's basically one parameter. It's… you can think of either a binary value. 0 means, okay, there's no object, one means there is an object, or you can think more in a more continuous regime. You could have a number between 0 and 1 that indicates
+
+00:30:46.000 --> 00:31:01.000
+How likely it is that an object is located around this particular position right? So number 0.9 means 90%. So it's usually this kind of value that we have. And that means what that
+
+00:31:01.000 --> 00:31:04.000
+That network actually does, it learns
+
+00:31:04.000 --> 00:31:20.000
+to predict this vector, right, or this tensor, if you wish. It gives you back 20 by 15 numbers, and these 20 by 15 numbers indicate for each of these 20 by 15 positions
+
+00:31:20.000 --> 00:31:23.000
+a valued
+
+00:31:23.000 --> 00:31:26.000
+It tells you how likely it is an object is located there
+
+00:31:26.000 --> 00:31:36.000
+So this is what it learns, and what you, of course, also need for training, because you need to have the same thing for your ground truth
+
+00:31:36.000 --> 00:31:45.000
+data, right? So you need to know for each of these positions how likely it is that it actually contains the object on it.
+
+00:31:45.000 --> 00:31:48.000
+So, question here.
+
+00:31:48.000 --> 00:31:52.000
+Are the backbones in frozen
+
+00:31:52.000 --> 00:32:08.000
+No, they are not frozen. They are pre-trained, certainly, right? You would use pre-trained VGGT or so. But of course, they are fine-tuned during the training process when we actually train our entire pipeline
+
+00:32:08.000 --> 00:32:19.000
+To classify those particular objects of the classes we are interested in. So usually what you do here is, as a backbone network, use a pre-trained
+
+00:32:19.000 --> 00:32:29.000
+networks such as VGGT or ResNet, but of course it will be fine-tuned during the training process of your classifier
+
+00:32:29.000 --> 00:32:31.000
+It's not frozen
+
+00:32:31.000 --> 00:32:35.000
+If that was your question
+
+00:32:35.000 --> 00:32:41.000
+So this part is not frozen, right? It's pre-trained, but it will be fine-tuned.
+
+00:32:41.000 --> 00:32:43.000
+Usually.
+
+00:32:43.000 --> 00:32:59.000
+If you use a frozen network, in this case, maybe then the training process becomes simpler, but I assume it will also become a bit less of a quality at the end of the day, because it makes a difference on the features
+
+00:32:59.000 --> 00:33:11.000
+If you're interested only in particular classes. So for example, if you're interested only in detecting cats, then there might be some features that you are pre-trained
+
+00:33:11.000 --> 00:33:24.000
+VGGT extracts that might be less relevant, and that should be… that should be corrected. And that's why you can fine-tune these networks in… in this end-to-end training
+
+00:33:24.000 --> 00:33:30.000
+Okay, so let's look at what happens on this side for the region proposal
+
+00:33:30.000 --> 00:33:44.000
+So what you need to learn on this site is this one number for every single position. And of course, you have to learn four more numbers for each of these positions, which is your
+
+00:33:44.000 --> 00:33:59.000
+Correct the bounty books, because we started with like our assumption that all bounding boxes are all the same. They're all square, have all the same size. But that might not be correct, because, like, if I detect an object at this position
+
+00:33:59.000 --> 00:34:07.000
+The better bounding box to approximate the object is more like this bounding box. So what we need to learn is
+
+00:34:07.000 --> 00:34:22.000
+correction values for correction values that update our initial assumption of the anchor bounding box, the position, and also the height and width to the actual bounding box position and height and width. So we need to learn
+
+00:34:22.000 --> 00:34:30.000
+for more values that allow us to correct our fixed anchor bounding box parameters.
+
+00:34:30.000 --> 00:34:33.000
+So, in this example.
+
+00:34:33.000 --> 00:34:48.000
+What comes out of this network would be 20 times 15 for every single position times 4 sorry times five numbers. And that is what you have to learn during your training
+
+00:34:48.000 --> 00:34:51.000
+your training process.
+
+00:34:51.000 --> 00:35:07.000
+Okay, so now we can make these things a bit more complicated, right? We do not have to start with anchor bounding boxes that all are the same at the beginning, but we can vary them at every single position a little bit. We can change their scale
+
+00:35:07.000 --> 00:35:11.000
+And we can change even their scale in height and width differently.
+
+00:35:11.000 --> 00:35:22.000
+So let's assume we start initially not with all the same anchor bounding box, but with K different versions of the anchor bounding box. What we change is their size and their aspect ratio.
+
+00:35:22.000 --> 00:35:39.000
+So that means, in this case, what comes out of this network is not 5 numbers anymore times 20 times 15, but actually K or 5k numbers right? K. Here
+
+00:35:39.000 --> 00:35:50.000
+And 4K here, so we have to multiply by K, because we vary our anchor bounding box in K versions times 20 times 50
+
+00:35:50.000 --> 00:36:08.000
+So, and that is actually what you have to learn, right? In this case, the feature vector that comes out of this network becomes more complex if you have more different or if you allow more different versions of initial bounding boxes
+
+00:36:08.000 --> 00:36:12.000
+Okay, so what you can do is you can train this network
+
+00:36:12.000 --> 00:36:22.000
+Based on your training data with ground truth information. And once you do the inference what what happens is
+
+00:36:22.000 --> 00:36:23.000
+You get
+
+00:36:23.000 --> 00:36:32.000
+Of course, all of this information for every single position, so basically for every single position you
+
+00:36:32.000 --> 00:36:41.000
+For K different versions of the anchor bounding boxes that you consider, you get these five numbers in total, right?
+
+00:36:41.000 --> 00:36:46.000
+So we have to still make a decision for every single position
+
+00:36:46.000 --> 00:36:52.000
+about is it an object or not, and what of all of these
+
+00:36:52.000 --> 00:37:03.000
+bounding boxes that we get now and correction values for bounding boxes is the right one. And the way it works usually is you can actually take the confidence score
+
+00:37:03.000 --> 00:37:19.000
+Well, basically, the score that you get from your classifier that this is an object or not, so the value of the confidence score objectess score and basically threshold, or you basically order them
+
+00:37:19.000 --> 00:37:32.000
+in value and basically consider only the top N proposals that are having the highest values in confidence, right? So you can, for example, say
+
+00:37:32.000 --> 00:37:47.000
+I pick from all of these, I don't know, 3,000 options for which I have all of these numbers now, I pick those 300 that have the highest confidence score. And that goes in as
+
+00:37:47.000 --> 00:37:49.000
+region proposals
+
+00:37:49.000 --> 00:37:57.000
+So what do… question here, what do the four numbers in the boxes transform present? Basically
+
+00:37:57.000 --> 00:38:02.000
+We start with bounding box proposals that have an X
+
+00:38:02.000 --> 00:38:19.000
+Why? And height and width parameter. And we make some assumptions, even if we allow K different versions. K is discrete, right? So we can only change the scaling factor
+
+00:38:19.000 --> 00:38:29.000
+By certain numbers, and we can change the aspect ratio in certain numbers, and we can also offset the bounding box a little bit in certain discrete steps.
+
+00:38:29.000 --> 00:38:41.000
+And because we have only these discrete steps after the basically after the inference, and we get our correct bounding boxes here
+
+00:38:41.000 --> 00:38:46.000
+What we need to learn is how to correct our
+
+00:38:46.000 --> 00:39:02.000
+Anchor bounding boxes with these discrete steps to adapt to these correct bounding boxes. And for that we need correction parameters. So the correction parameters would be a height and width scaling factor
+
+00:39:02.000 --> 00:39:13.000
+That basically allows me to make out of my anchor bounding box the correct bounding box, and it would basically for X and Y, it would be an X and Y offset, a shift
+
+00:39:13.000 --> 00:39:30.000
+That allows me to go from my proposed from my initially proposed position of the anchor bounding box to the true position of the bounding box, which might be here. So it's actually a correction parameter, which is an offset, a translation for X and Y
+
+00:39:30.000 --> 00:39:36.000
+And a scaling factor for height and width to transform the initial anchor bounding box
+
+00:39:36.000 --> 00:39:51.000
+to the correct bounding box parameters that is not in these discrete step regime that we propose at the beginning. Yeah, so we want to have, of course, correct bounding boxes at the end, and not
+
+00:39:51.000 --> 00:39:57.000
+A bounding box that is that falls within those K proposals that we only make
+
+00:39:57.000 --> 00:40:03.000
+So, other question are the centers of the proposed bounding box always set in
+
+00:40:03.000 --> 00:40:17.000
+In the center of each image feature. If you mean with image features, these cells, no, right? So we make a decision if an object is located relative for one of these cells, that is yes.
+
+00:40:17.000 --> 00:40:32.000
+But the corresponding bounding box that belongs to it that can be centered somewhere else. And that different center comes from the correction. So we learn actually the correct bounding box and not our proposed bounding box
+
+00:40:32.000 --> 00:40:45.000
+But whatever I explain you here is done per cell, right? You basically go for every cell and carry this out and for every cell you actually get these
+
+00:40:45.000 --> 00:40:58.000
+K numbers that tells you for every cell you get these K numbers that tells you is at that cell for one of these proposed K anchor bounding box is an object, yes or not
+
+00:40:58.000 --> 00:41:08.000
+And you get for these proposed anchor bounding box the correction parameters for moving to the right bounding box.
+
+00:41:08.000 --> 00:41:17.000
+But we have to go a bit further, you will see how this all plays together later on
+
+00:41:17.000 --> 00:41:31.000
+I have seen it, so this is a… I've seen that in biology for multiple dense objects like cells, people use flowers to predict segments.
+
+00:41:31.000 --> 00:41:39.000
+Yeah, I mean, of course, classification can be applied. If you have a good classifier, it can certainly distinguish
+
+00:41:39.000 --> 00:41:54.000
+between individuals of different classes depends, of course, depends on how similar they are, and how well your training data is, how well the distribution in your training data is for classification that can all be done
+
+00:41:54.000 --> 00:42:10.000
+But let me finish the explanation here on object classification. I think many of your questions become a bit clearer when we put these things together, when I maybe explain you how YOULO works in its first version at least, then maybe you
+
+00:42:10.000 --> 00:42:13.000
+Bit better picture overall. So this is just one
+
+00:42:13.000 --> 00:42:19.000
+One small segment of object classification, which is an option for region proposal
+
+00:42:19.000 --> 00:42:31.000
+And you will see later that actually in modern classifiers like YOULO, you're not doing this anymore. Actually, this is doing classification and the region proposal all in one thing.
+
+00:42:31.000 --> 00:42:45.000
+But to understand this, you need to understand what these region proposal networks actually do, right? And the goal is, the main goal is for one part of the image. So your image is discretized into smaller regions
+
+00:42:45.000 --> 00:42:52.000
+And for each of these, these regions are called cells, and for each cell, you try to make a prediction
+
+00:42:52.000 --> 00:42:58.000
+Is this cell located inside an object
+
+00:42:58.000 --> 00:43:04.000
+Yes or no, or to what percentage? And if so, what is the bounding box
+
+00:43:04.000 --> 00:43:10.000
+That covers this object, right? That, of course, goes beyond the cell
+
+00:43:10.000 --> 00:43:26.000
+And I just wanted to make sure you understand there's a backbone here for feature extraction and there is another part here which actually does the prediction of these information that I mentioned. So basically, is there an object yes or no for each cell
+
+00:43:26.000 --> 00:43:31.000
+And what is the correct bounding box, if you wish? Or how do I get
+
+00:43:31.000 --> 00:43:38.000
+to the correct bounding box. And once I can do inference on that, I still have to make a decision, because there are lots of
+
+00:43:38.000 --> 00:43:52.000
+proposals coming out, and some are good, some are bad, and to decide which… you're not passing all of these proposals for object classification, you're still filtering them based on confidence. So how
+
+00:43:52.000 --> 00:44:01.000
+How confident is your network here that it actually sees an object at that cell? So you basically sort
+
+00:44:01.000 --> 00:44:07.000
+These confidences and pick the top end confidences and
+
+00:44:07.000 --> 00:44:13.000
+This picks that you make, those bounding boxes that you
+
+00:44:13.000 --> 00:44:21.000
+end up with these 300 bounding boxes in this example that you end up with, that is what you use for as regions for object classification
+
+00:44:21.000 --> 00:44:38.000
+So there are lots of papers on that basically from old to newer papers that start with region proposal ideas like we started with basically simple algorithmic region proposal ideas over
+
+00:44:38.000 --> 00:44:48.000
+The idea of, you know, doing the regional proposal after feature extraction towards learning region proposal as in one network.
+
+00:44:48.000 --> 00:44:55.000
+Okay, so again, this is only this part of the network. It's doing the region proposal
+
+00:44:55.000 --> 00:45:03.000
+And those best proposals that you have, those best regions that go into another branch of your
+
+00:45:03.000 --> 00:45:08.000
+of your network for classification, so we still need to understand
+
+00:45:08.000 --> 00:45:17.000
+What object of what class is inside a region, and we might want to adapt the bounding box. We might want to learn to improve the bounding box.
+
+00:45:17.000 --> 00:45:24.000
+With that later on. And that is what we understand as object detection or object classification.
+
+00:45:24.000 --> 00:45:35.000
+So we talked about segmentation before instant segmentation before, and to use such a framework, not for object detection. And again, object detection gives you bounding boxes
+
+00:45:35.000 --> 00:45:41.000
+and tells you what object of what class is inside a bounding box, so you get something like this.
+
+00:45:41.000 --> 00:46:00.000
+That is what you can do with it, but you can easily extend this to make this work for instance segmentation as well. All you need to do is now you take your proposed regions, and you're not only carrying out the classification, but you also predict that's another network, right? You also predict a binary mask
+
+00:46:00.000 --> 00:46:07.000
+Within a certain resolution, let's say you have a 28 by 28 resolution
+
+00:46:07.000 --> 00:46:18.000
+Binary mask resolution that you fit in each of these proposed regions, and then for each of these 20 by 28 binary pixels, you learn how to predict
+
+00:46:18.000 --> 00:46:33.000
+Labeling such a pixel either as a zero or as a one, so either being part of the object or not. So this is just the only extension that you need for supporting segmentation. Region proposal is done first
+
+00:46:33.000 --> 00:46:50.000
+Result is a bounding box of a region, then you can only do classification and leave it with the bounding box or improve the bounding box, you will not get a per pixel segmentation. But if you want to do segmentation, instant segmentation that gives you not only information which pixel
+
+00:46:50.000 --> 00:46:56.000
+belongs to a particular class, but also which pixel belongs to what object of a particular class
+
+00:46:56.000 --> 00:47:10.000
+What we would need to do is we need to learn basically how to predict a binary mask, which is your segmentation mask for each of the proposed regions. So this would be the extension
+
+00:47:10.000 --> 00:47:26.000
+of what we have discussed so far to go from object detection to instant segmentation is just an additional step. So and that is what instant segmentation obviously does when you use today, YOLO, for example, for instance segmentation
+
+00:47:26.000 --> 00:47:36.000
+It gives you the binary mask or the masks of the objects that were detected, but it also gives you bounding boxes, confidence scores
+
+00:47:36.000 --> 00:47:51.000
+how confident the model was in detecting a particular object of a particular class, but it gives you also the binary mask to identify where are the pixels of the detected object. That is what instant segmentation is.
+
+00:47:51.000 --> 00:47:56.000
+So, one thing, is special here
+
+00:47:56.000 --> 00:48:02.000
+You have to look twice if you want to use this kind of
+
+00:48:02.000 --> 00:48:04.000
+Title
+
+00:48:04.000 --> 00:48:08.000
+To do this, one is to learn and
+
+00:48:08.000 --> 00:48:23.000
+Infer, learn how to infer proposed regions. And the second time when you have to look at the data is when you do actually the classification or the segmentation. So you have to actually look at your image
+
+00:48:23.000 --> 00:48:29.000
+twice to do this, and that is what YOLO
+
+00:48:29.000 --> 00:48:44.000
+suggested to do better in 2016 when the first paper came out. So YOLU stands for you only look once, right? So actually try to combine region proposal and classification
+
+00:48:44.000 --> 00:48:49.000
+in one architecture, in one step, if you wish.
+
+00:48:49.000 --> 00:48:55.000
+And actually, YOLU, if you look at the first version of YOLO, it works
+
+00:48:55.000 --> 00:49:11.000
+pretty similar to what I explained to you here. It's only small details that are different. The biggest detail is that it does not separate between these 2 steps. It's not like, you know, one inference step that gives you bounding boxes, and then you use those bounding boxes
+
+00:49:11.000 --> 00:49:21.000
+For another inference step to do the classification. It's not two steps, but it actually does this in one, but the rest is pretty similar to what we have learned already about
+
+00:49:21.000 --> 00:49:26.000
+I'll quickly explain how it works, right? Of course, you have
+
+00:49:26.000 --> 00:49:37.000
+a backbone network for feature extraction. Then you separate your image into cells like we did before, and the goal is for each cell you want to find out
+
+00:49:37.000 --> 00:49:45.000
+Is this cell located… or is this on top of an object that you want to be able to detect and classify?
+
+00:49:45.000 --> 00:49:59.000
+So for region proposal, it looks for several default bounding boxes with different aspect ratios, different scales. So let's say we have B of them
+
+00:49:59.000 --> 00:50:01.000
+variation
+
+00:50:01.000 --> 00:50:14.000
+B variations, for example, and of course that happens at every single set. So for every single cell, to identify if that cell sees an object or not, you consider B different basis bounding boxes
+
+00:50:14.000 --> 00:50:23.000
+And these bounding boxes have certain numbers, right? So they have the XY coordinates and the height and width
+
+00:50:23.000 --> 00:50:38.000
+And or inference, what you need, what this architecture needs to do is for each for each of these B bounding boxes, it has to give you back again the correction values to go from these
+
+00:50:38.000 --> 00:50:53.000
+Default bounding boxes to the correct bounding boxes, so it has an offset value for X and Y and a scaling offset for H for the height and width, and it gives you a confidence how confident it is that one of these particular bounding boxes
+
+00:50:53.000 --> 00:50:56.000
+actually contains an object.
+
+00:50:56.000 --> 00:51:04.000
+So this is what comes out like as discussed before, but it will also predict for each cell
+
+00:51:04.000 --> 00:51:20.000
+basically a vector of your class features. So these numbers that I explained to you before were, say, a number of 0.9 belonging to the class cat means what you are seeing at this cell is 90% a cat
+
+00:51:20.000 --> 00:51:33.000
+So this is actually this vector here, C is just a vector of numbers between 0 and 1. One number for each of the classes that you are learning, including the background class, that tells you
+
+00:51:33.000 --> 00:51:42.000
+you know, is… if there's an object of what class is this object, and what's… how likely is it that it is of that class
+
+00:51:42.000 --> 00:51:50.000
+So what these networks actually output at the end is, say, if you split your image into seven by seven
+
+00:51:50.000 --> 00:52:00.000
+cells, right? It gives you 7x7 times for each cell. Basically, these 5 numbers here
+
+00:52:00.000 --> 00:52:03.000
+For each bounding box proposal
+
+00:52:03.000 --> 00:52:15.000
+plus the vector of classes of class predictions. So C is not a single number, but it's actually a list of numbers, one for each class. So this actually comes out
+
+00:52:15.000 --> 00:52:21.000
+Of such a network when you train it and when you use it for inference.
+
+00:52:21.000 --> 00:52:39.000
+So very similar to what we discussed before. But the main difference again between those reason proposal networks that I explained to you before and single short approach like YOLU is there are two steps here. You have your image, you have your feature extraction
+
+00:52:39.000 --> 00:52:54.000
+You have one step that actually does your region proposal, and then once you have your regions, then they are being used in a second step for classification and that you don't have any more in YOULU. There's
+
+00:52:54.000 --> 00:53:02.000
+One architecture that does all of this, right? So basically train
+
+00:53:02.000 --> 00:53:09.000
+Such an architecture to do the inference on the classification and the bounding box repression
+
+00:53:09.000 --> 00:53:14.000
+And the feature extraction
+
+00:53:14.000 --> 00:53:31.000
+Okay, so let's see how this works in case of YOLU. So in the original paper, the images were split into seven by seven, but for simplification, I split this here now in four by four. So let's say we have an image that's being split in 4 by 4 cells, and the goal is to find out
+
+00:53:31.000 --> 00:53:33.000
+Which of these cells
+
+00:53:33.000 --> 00:53:45.000
+actually are on top of an object that you want to classify. So which part of your classification list, right? So that is our goal and to get the corresponding bounding boxes.
+
+00:53:45.000 --> 00:53:53.000
+So, the first step is to split the image into what they call residual blocks. It's basically just the cells
+
+00:53:53.000 --> 00:54:08.000
+And then, of course, they go through the CNN features are extracted and the number of cells we split the image into a hyperparameter. Actually, in the first paper, it was hardcoded seven by seven
+
+00:54:08.000 --> 00:54:17.000
+It's probably a hard-coded value. It's certainly not a hyperparameter. I guess these architectures are trained for fixed resolution
+
+00:54:17.000 --> 00:54:31.000
+And you cannot actually change this after training. I'm not sure about the later YOLO versions, but at least in the original YOLO paper, this was hard coded. So there was, of course, the image resolution was fixed
+
+00:54:31.000 --> 00:54:44.000
+That is not you cannot use arbitrary resolutions, and for that fixed image resolution, that might be 512 by 512 or so, you split this into 7 by 7, and that was half coded.
+
+00:54:44.000 --> 00:54:51.000
+Not a… it's nothing you learn, right? So it's nothing that, at least in the first version, you can even change
+
+00:54:51.000 --> 00:54:55.000
+Because your entire network was trained on this.
+
+00:54:55.000 --> 00:55:11.000
+So what happens here after splitting this into cells, the second step is to do bounding box regression, right? So basically for each cell, as I told you, what you would get
+
+00:55:11.000 --> 00:55:19.000
+When you do inference after training is you would get your confidence score that tells you
+
+00:55:19.000 --> 00:55:31.000
+How likely is basically that bounding box which belongs to that particular cell showing an object. Then you get the bounding box parameters
+
+00:55:31.000 --> 00:55:34.000
+XY relative to the cell center
+
+00:55:34.000 --> 00:55:37.000
+And the height and width
+
+00:55:37.000 --> 00:55:44.000
+And you get your class values, right? So how likely it is to belong to class one, class two, class three
+
+00:55:44.000 --> 00:55:56.000
+So this vector is what you get for every single set. And actually, multiple times, because for every single cell, you might get very different bounding boxes
+
+00:55:56.000 --> 00:56:10.000
+With very different confidence scores and also very different class assignments, right? But that is what the outcome is per cell. For each cell, you get maybe quite large list of proposals
+
+00:56:10.000 --> 00:56:12.000
+For bounding boxes
+
+00:56:12.000 --> 00:56:30.000
+And immediately for how likely it is that it is actually an object, confidence score, and to which class this object belongs. So it's all done in one in one network, right? So we don't do region proposal first and then go for classification next. It's all done in one
+
+00:56:30.000 --> 00:56:37.000
+step, and it's also trained that way, and that is what comes out after inference.
+
+00:56:37.000 --> 00:56:42.000
+So this is step number one, step number two. After inference
+
+00:56:42.000 --> 00:56:49.000
+And now you end up with actually lots of bounding boxes, right, with lots of
+
+00:56:49.000 --> 00:56:59.000
+possible confidences from high to low with possible different possible assignments to different classes, and we still have to find out
+
+00:56:59.000 --> 00:57:07.000
+What are the good classification results here, right? So again, the goal was to find out
+
+00:57:07.000 --> 00:57:09.000
+If we have a cell
+
+00:57:09.000 --> 00:57:16.000
+that actually sees an object or not. For example, if I look at this cell, this certainly does not see an object.
+
+00:57:16.000 --> 00:57:31.000
+Although maybe after this process that I explained to you so far, we get some proposals of bounding boxes and also confidence values for being object or not, and also some values for classes
+
+00:57:31.000 --> 00:57:41.000
+So what happens in the third step is you filter out some of these proposals, you remove some of these proposals that make no sense.
+
+00:57:41.000 --> 00:57:51.000
+And one option, this is all about one cell, right? So we repeat everything, all the steps that I'm explaining you here, except step one
+
+00:57:51.000 --> 00:58:03.000
+every other step is repeated for every single cell. So we now try, for example, for this particular cell, find out does it see an object, yes or no?
+
+00:58:03.000 --> 00:58:07.000
+And where is it? What is the bounding box? So that is what we want to get.
+
+00:58:07.000 --> 00:58:24.000
+But after inference for this cell, we get actually lots of different bounding boxes with lots of different confidence values and lots of different class assignments. And we cannot simply go for, okay, I go for the highest confidence value because I have to repeat this
+
+00:58:24.000 --> 00:58:41.000
+For the next cell and then I might also get a proposal with a high confidence value, but actually the bounding boxes overlap. And now the question is, if these two bounding boxes show the same object, which is the right one? I don't want to get multiple bounding box proposals
+
+00:58:41.000 --> 00:58:43.000
+For the same
+
+00:58:43.000 --> 00:58:51.000
+for the same object, right? And that is why in YOLU, basically these decisions are made per cell
+
+00:58:51.000 --> 00:59:01.000
+So what happens as a next step is after the inference and I get the bounding boxes for a cell, I basically find out
+
+00:59:01.000 --> 00:59:07.000
+If a bounding box overlaps with the corresponding cell much or not
+
+00:59:07.000 --> 00:59:23.000
+And that overlap I can compute with what is called intersection over union. You probably have heard about this already. Intersection over union is very simply explained. Let's assume you have two cells here
+
+00:59:23.000 --> 00:59:33.000
+One is here, one is here. So these red boxes are the cells, and the blue boxes are proposed bounding boxes where objects are located. So let's say
+
+00:59:33.000 --> 00:59:46.000
+You have a cell here, and you have a cell here. And let's also assume that if I carry out these steps that I explained you for the top cell and for the bottom cell and in both cases
+
+00:59:46.000 --> 00:59:55.000
+I would get this bounding box proposed because that is where the object is to which cell would you assign this bounding box?
+
+00:59:55.000 --> 01:00:04.000
+Would you take the spawning box for the top or for the bottom cell? You have to make that decision because you want to detect the object only once, right, and not twice.
+
+01:00:04.000 --> 01:00:17.000
+So if you compute the intersection over union, and that means the intersection over union, if you compute it for the lower bounding box, and that is what you see here
+
+01:00:17.000 --> 01:00:25.000
+Is the intersection of your bounding box and your cell is this area, right? That's the intersection part here
+
+01:00:25.000 --> 01:00:38.000
+And the union of both would be this part, the whole thing. That's the union. So if you compute the intersection area and divide it by the union area, you get a number, and this number is called intersection over union
+
+01:00:38.000 --> 01:00:52.000
+And this number, if you do this for the lower cell, is relatively high. If you do it for the upper cell, so same bounding box, but different cell intersection is here
+
+01:00:52.000 --> 01:00:58.000
+And union is now this whole thing. So in this case, intersection over union would be much smaller
+
+01:00:58.000 --> 01:01:14.000
+Right? And what you're doing in step 3, or what YOLU does in in step three is it removes all bounding box proposals that have a really small intersection over union for a particular cell, right? So it gets for a particular cell, lots of bounding boxes
+
+01:01:14.000 --> 01:01:29.000
+And it removes those that are too small. For example, when you do this for this cell, maybe this bounding box would be removed because of its intersection over union is too small for this particular cell, but it will be high for this cell
+
+01:01:29.000 --> 01:01:33.000
+And it gets a better chance to be assigned for that cell.
+
+01:01:33.000 --> 01:01:39.000
+So this is what happens in step three. You remove, again, this is all about
+
+01:01:39.000 --> 01:01:49.000
+doing this for one particular cell now, and then you repeat this for every cell. But if this is about this particular cell you remove all of those
+
+01:01:49.000 --> 01:01:55.000
+regressed bounding boxes that have a too small intersection over union
+
+01:01:55.000 --> 01:02:04.000
+They will not belong to this cell. They will not show an object that is most likely covered by the cell
+
+01:02:04.000 --> 01:02:13.000
+So in Step 4, you actually now look at the confidence values, right? So for those bounding boxes that are left
+
+01:02:13.000 --> 01:02:19.000
+You take the bounding box with the highest confidence, or the highest
+
+01:02:19.000 --> 01:02:26.000
+best value here. So basically where your network thinks it's most likely that it's an object
+
+01:02:26.000 --> 01:02:30.000
+And for this
+
+01:02:30.000 --> 01:02:31.000
+For this selection
+
+01:02:31.000 --> 01:02:37.000
+You remove actually this is basically what you select for this
+
+01:02:37.000 --> 01:02:42.000
+for the cell to be detected. And from all bounding boxes that are still left
+
+01:02:42.000 --> 01:02:51.000
+You actually will not choose bounding boxes anymore, say when you're looking at this cell and you get another bounding box
+
+01:02:51.000 --> 01:03:04.000
+proposal, you will not take this bounding box if it has a too large intersection over a union for relative to those bounding boxes that have been chosen already.
+
+01:03:04.000 --> 01:03:10.000
+Right, so you want with these two strategies, step three and step four, you want to make sure
+
+01:03:10.000 --> 01:03:19.000
+that the same bounding box is not selected multiple times. You want to see the one object only once, and for that you have to make a decision.
+
+01:03:19.000 --> 01:03:27.000
+And these decisions are made based on intersection over union and on confidence scores.
+
+01:03:27.000 --> 01:03:45.000
+So this is in principle how YOULOP works, right? And it keeps on doing this for every single cell. So if you're, for example, if you have a cell with all low confidence values, it will not indicate that it detects an object, but if you have those
+
+01:03:45.000 --> 01:03:57.000
+Cells that have lots of proposals for bounding boxes where the object can be. You have to make a decision, and that decision is based on confidence. Of course, this bounding box
+
+01:03:57.000 --> 01:04:08.000
+But this particular cell might have the highest confidence to see this object, but you want to make sure that when you look at this cell, you're not selecting the same bounding box again
+
+01:04:08.000 --> 01:04:24.000
+And that you have to avoid by it has also high confidence, but that you avoid by understanding that obviously these two bounding boxes, the one that you have selected already and the new proposal, they have a very large intersection over union. So most likely they look at the same object
+
+01:04:24.000 --> 01:04:33.000
+And then you're not taking actually the one with the lower confidence score anymore.
+
+01:04:33.000 --> 01:04:41.000
+So this is how YOULO works, right? And this is the YOLU version 1 architecture for feature extraction
+
+01:04:41.000 --> 01:04:59.000
+And if you look at all the different YOLO versions that you have today from in the last 10 years, so YOULO turned 10 this year, you see actually lots of different options actually, 14 different YOLO versions with all sorts of improvements that have been
+
+01:04:59.000 --> 01:05:04.000
+Made over the past years
+
+01:05:04.000 --> 01:05:14.000
+Okay, so coming to the end, a little bit of time we still have, but I just wanted to explain you a bit more about
+
+01:05:14.000 --> 01:05:30.000
+The loss function for object classification. So we talked about the architecture now and you learned that for object classification, we need to do for object detection, you need to do classification. Detection also means identifying the location
+
+01:05:30.000 --> 01:05:45.000
+of the object in the image. For that, you need to do regression on the bounding box parameters, and this all goes into one common loss function that you're using for training such networks. And the question is
+
+01:05:45.000 --> 01:05:57.000
+What is it that you look for? What is the loss that you want to minimize for training such networks in general?
+
+01:05:57.000 --> 01:06:13.000
+I guess you know these things from statistics, or even from your machine learning class. It's basically telling you if you make a decision, say you make a classification decision, your classifier says, okay, this particular thing
+
+01:06:13.000 --> 01:06:19.000
+belongs positively to this particular class, and this is true
+
+01:06:19.000 --> 01:06:31.000
+Then actually we call this true positive. If your classifier says this belongs to a particular positively to a particular class and this is not true, then we call this false negative
+
+01:06:31.000 --> 01:06:50.000
+And on the other hand, if your classifier says, no, it doesn't belong to this particular class, but it does, it's called false negative, and if it says it does not belong to that class, and it really doesn't, then it's called true negative. So you you know these kind of
+
+01:06:50.000 --> 01:07:02.000
+definitions, and with… if you count, basically, if you carry out a classification over a certain amount of data, and you count these things
+
+01:07:02.000 --> 01:07:18.000
+Then you can combine the counts into metrics that tell you how good is your classifier, right? So I guess you also know these things here, these metrics. It's basically different options of combining
+
+01:07:18.000 --> 01:07:34.000
+These four numbers in a particular way to indicate how well is a classifier working with respect to, for example, all four of these options. That is what the accuracy actually does
+
+01:07:34.000 --> 01:07:39.000
+Or if you're only interested in what is the true positives
+
+01:07:39.000 --> 01:07:52.000
+That is always when your classifier says it is positively part of that class and it's true. So that's actually what you really want, what you're really after. So the true positives
+
+01:07:52.000 --> 01:08:05.000
+And if you divide this by the true positives and the false positives, that's actually these 2 things, true positives is again predicted positively, and it was actually positively correct
+
+01:08:05.000 --> 01:08:16.000
+But you divide this by the true positives plus the false positives, you actually count how many of those that you predicted positively were actually false
+
+01:08:16.000 --> 01:08:31.000
+So if that is in your denominator, this ratio is called position and recall is actually when this is in your denominator, right? So you still compare in denominator the true positives that you find
+
+01:08:31.000 --> 01:08:39.000
+But you divide by the number of things that are all correct, are all correctly
+
+01:08:39.000 --> 01:08:45.000
+truly in one class, but you predicted them correctly or incorrectly. So this is what we call recall
+
+01:08:45.000 --> 01:08:54.000
+It's the difference between position and recall, right? True positives are always in the denominator. In denominator, but
+
+01:08:54.000 --> 01:09:00.000
+denominator is either the sum of true and false positives, or true and false negatives
+
+01:09:00.000 --> 01:09:16.000
+And then we have also false positive rates. But what this is what I'm trying to use in the next slide is actually only position and recall because this is usually what you're using for in the loss function for training a classifier
+
+01:09:16.000 --> 01:09:22.000
+So the problem with classification is you get a confidence score
+
+01:09:22.000 --> 01:09:29.000
+As you learned from your classifier, after inference, and you still have to apply a threshold
+
+01:09:29.000 --> 01:09:31.000
+to that confidence score.
+
+01:09:31.000 --> 01:09:39.000
+to binarize it, right? To come up with a binary decision. Yes, this is an object, and this object is of class X.
+
+01:09:39.000 --> 01:09:48.000
+But your confidence score is not 0 or one, but it is a number between 0 and 1, and therefore you have to threshold it.
+
+01:09:48.000 --> 01:09:57.000
+And now the question is, what kind of threshold should you apply? If your threshold is too high, you might end up with missing
+
+01:09:57.000 --> 01:10:01.000
+correct class classification results. You might
+
+01:10:01.000 --> 01:10:16.000
+not detect objects that are present in in the image, because your threshold is too strict. If your threshold is too low, you end up maybe with the opposite. You might detect a lot of things that are actually
+
+01:10:16.000 --> 01:10:29.000
+incorrect. So now the question is, what is a good threshold, or in general, when is a classifier trained well independently of the threshold that you choose
+
+01:10:29.000 --> 01:10:43.000
+And that second thing, you can find out by looking at a function which we call position over recall curve. So you need these two metrics, position and recall to get it
+
+01:10:43.000 --> 01:10:59.000
+And now you change your threshold, your confidence score threshold. So you actually carry out classification of a lot of data for a fixed threshold. Let's say you pick a threshold of 0.9 confidence threshold
+
+01:10:59.000 --> 01:11:13.000
+And then you carry out lots of classifications with that threshold and you compute for this result your position and recall values. So let's say for this particular case, over a lot of data, this is your precision and recall
+
+01:11:13.000 --> 01:11:24.000
+And then you put these two coordinates as a point into this coordinate system where the X coordinate is recall, and the y coordinate is position
+
+01:11:24.000 --> 01:11:40.000
+So now you repeat this simply for lots of different thresholds, for lots of different confidence threshold. So for confidence threshold 0.9, this is where we are with position and recall. And for a confidence threshold of
+
+01:11:40.000 --> 01:11:55.000
+0.1, that is where we are with position and recall. So if you do this for lots of different confidence thresholds, you end up with lots of different points that form a curve. And this curve is called position over recall
+
+01:11:55.000 --> 01:12:04.000
+And what that curve tells you is if the area below the curve is large, then your classifier was trained well.
+
+01:12:04.000 --> 01:12:17.000
+obviously independent of your chosen threshold. In the best case, that area is 1, right? So then you have always best recall and position, so everything goes well.
+
+01:12:17.000 --> 01:12:25.000
+But if you want to find out if your classifier is trained well enough yet or not, or if you have to keep on training it
+
+01:12:25.000 --> 01:12:36.000
+Then you would compute this opposition of recall curve and compute the area below it. That's a number between 0 and 1. And that actually tells you
+
+01:12:36.000 --> 01:12:40.000
+how much room is left to improve it.
+
+01:12:40.000 --> 01:12:49.000
+So, of course, this position over recall curve, you get only for one class, right? You can only compute it for one particular class
+
+01:12:49.000 --> 01:13:00.000
+But if you have multiple classes that are trained in your classifier, you simply get this curve for all classes and average them. And that is what we call mean average position
+
+01:13:00.000 --> 01:13:06.000
+Right? So, mean average position is basically the average position
+
+01:13:06.000 --> 01:13:20.000
+averaged over all classes, and that gives you an idea about how well your classifiers over all classes and independent on chosen confidence thresholds.
+
+01:13:20.000 --> 01:13:33.000
+Okay, this is just to finish up for today, a little bit of research from our side on classification is actually pretty old. It's from
+
+01:13:33.000 --> 01:13:43.000
+20, I think, yeah, so it was a nature machine intelligence published where we have shown that if you try to detect people in thermal images using classifier, so that was actually
+
+01:13:43.000 --> 01:13:55.000
+using YOLO. Under occlusion conditions that this actually fails, right? So you see lots of terminal images here recorded with a drone over a forest
+
+01:13:55.000 --> 01:14:12.000
+And there were people on the forest ground. And if you train a classifier like YOLU with a lot of training data, so we spent two years on producing the training data for this classifier to train YOLO
+
+01:14:12.000 --> 01:14:14.000
+How to classify
+
+01:14:14.000 --> 01:14:30.000
+people in thermal images from aerial data under occlusion conditions, so we… under different vegetation conditions, different seasons of the year, so our training data was very, very big. And if you look at the results
+
+01:14:30.000 --> 01:14:41.000
+Classification is still really, really poor, right? So we now understand these numbers, you know what average position means, what position and recall means
+
+01:14:41.000 --> 01:14:48.000
+and actually visually the white dotted
+
+01:14:48.000 --> 01:14:51.000
+Founding boxes is
+
+01:14:51.000 --> 01:14:55.000
+where people were on the ground, but the classifier didn't find them
+
+01:14:55.000 --> 01:15:05.000
+The green bounding boxes is actually the true positives where classifier found people and there were people, and you see the confidence scores also with the numbers on top.
+
+01:15:05.000 --> 01:15:21.000
+And the red ones are basically where people where no people were on the ground and the placifier detected them also with confidence scores. So if you if you look at these few visual results, but most importantly
+
+01:15:21.000 --> 01:15:33.000
+At the overall outcome of this experiment that basically shows you that no matter how well your model is and how well it was trained
+
+01:15:33.000 --> 01:15:41.000
+classification under occlusion conditions is not working. It's not feasible. And the question is, of course, why not?
+
+01:15:41.000 --> 01:15:47.000
+And I think the answer is very simple. If you look at these architectures
+
+01:15:47.000 --> 01:15:50.000
+That I have shown you here
+
+01:15:50.000 --> 01:16:00.000
+that normally classifiers use today, you always have this backbone, which does feature extraction, right? So it should learn about what are good features in an image
+
+01:16:00.000 --> 01:16:05.000
+So here you have your backbone network that does feature extraction
+
+01:16:05.000 --> 01:16:20.000
+It learns what are good features to classify objects, so it needs to see a little bit of the shape of the object to understand that particular edges are good features of people. So it needs to learn a little bit about
+
+01:16:20.000 --> 01:16:35.000
+Geometric shape, and that is not possible to do when you have random noise on top of it. And the random noise on top of it is basically the occlusion that comes from the vegetation. So actually the feature extraction
+
+01:16:35.000 --> 01:16:51.000
+part at the very beginning of a classifier fails of extracting useful features that can be used for classification later on. So this was one proof in this paper that this doesn't work, but
+
+01:16:51.000 --> 01:17:10.000
+The other proof was if you use this kind of signal processing technique that removes occlusion first, so we are not using for training and for inference like these normal images anymore, but we use these images where the occlusion has been removed and for the same data, things change dramatically. We
+
+01:17:10.000 --> 01:17:17.000
+get very good classification results. It's actually exactly the same images, but the images are
+
+01:17:17.000 --> 01:17:32.000
+processed before they are trained into a classifier, and before we use them for inference. With that, actually, numbers change dramatically. And the reason for this is that now these backbone networks
+
+01:17:32.000 --> 01:17:45.000
+can learn how to extract useful features that can be used for classifications later on, because we now see some shape information of people, so it can learn about what are useful features in terms of shape
+
+01:17:45.000 --> 01:17:54.000
+To understand, okay, that's a person and not a tree trunk or not a hotspot on the ground, or some hotspot in the trees.
+
+01:17:54.000 --> 01:18:00.000
+So this is just to give you a little bit of a notion again that
+
+01:18:00.000 --> 01:18:07.000
+The models and the training data, no matter how good the models and how good the models are and how big training data you have
+
+01:18:07.000 --> 01:18:16.000
+If the signal processing part at the beginning is already really weak, things will not work, right? So there's always probably the same message.
+
+01:18:16.000 --> 01:18:24.000
+So last very quick type of information that I wanted to give you, because we talk about
+
+01:18:24.000 --> 01:18:34.000
+We talk a lot about CNNs here in computer vision, but of course there are other totally different architectures that you can use
+
+01:18:34.000 --> 01:18:39.000
+For doing computer vision, including object classification, object detection
+
+01:18:39.000 --> 01:18:50.000
+One option is to use transformer architectures that are used for large language models today and everything on top of large language models, of course, or transformers is probably the dominant
+
+01:18:50.000 --> 01:18:55.000
+network architecture that is being used today
+
+01:18:55.000 --> 01:18:59.000
+for all sorts of foundation models
+
+01:18:59.000 --> 01:19:10.000
+And I don't want to go into depths here into transformers. I think this is what you have learned already in your machine learning class, how transformers work and what they do
+
+01:19:10.000 --> 01:19:18.000
+In terms of when they're used in large language models, in terms of next token prediction and these low level things.
+
+01:19:18.000 --> 01:19:23.000
+I just want to very quickly show you how transformers can be transformed for computer vision
+
+01:19:23.000 --> 01:19:27.000
+But on a very brief point of view
+
+01:19:27.000 --> 01:19:37.000
+But what is important to understand here is why these architectures perform potentially better than CNNs
+
+01:19:37.000 --> 01:19:48.000
+The problem with CNNs is when you recap everything that you have learned about CNN so far is what CNNs usually does is they extract features
+
+01:19:48.000 --> 01:19:52.000
+So at the end… at the end of the day, you simply get
+
+01:19:52.000 --> 01:20:04.000
+per pixel information of feature responses. Your last conf layers is basically for a particular pixel at XY coordinate, a list of feature responses
+
+01:20:04.000 --> 01:20:13.000
+That are computed from the filter kernels that you have learned that basically gives you the best features for the task to do, like classification
+
+01:20:13.000 --> 01:20:17.000
+But there's no context information, right? So
+
+01:20:17.000 --> 01:20:26.000
+You don't know, you don't understand with these architectures that a particular feature at a particular position
+
+01:20:26.000 --> 01:20:34.000
+has a relationship to a feature at a completely other location. So you're missing this context information
+
+01:20:34.000 --> 01:20:37.000
+And this context information
+
+01:20:37.000 --> 01:20:45.000
+is what you get with transformers, because when you think about transformers for natural language
+
+01:20:45.000 --> 01:21:05.000
+What they learn is not only to identify particular tokens, but they understand the relationship of particular tokens in the context of a sentence, so they know that a particular token that particular tokens have a particular order, so they understand the semantic meaning
+
+01:21:05.000 --> 01:21:10.000
+And that is part of what they learn, and that is what we don't have in CNNs
+
+01:21:10.000 --> 01:21:23.000
+So there is no context information, things are still locally very independent and having no idea about a larger picture here
+
+01:21:23.000 --> 01:21:30.000
+Question on the chat. Does the fully connected layer at the end of the CNN gives us the convex information? No.
+
+01:21:30.000 --> 01:21:38.000
+So it simply is a very brute force, simple, fully connected layer that maps your last config layers or your features
+
+01:21:38.000 --> 01:21:40.000
+into the classes
+
+01:21:40.000 --> 01:21:50.000
+But it still doesn't know anything about that particular feature of a particular kernel at a particular position
+
+01:21:50.000 --> 01:21:53.000
+Has some relationship
+
+01:21:53.000 --> 01:21:58.000
+to another feature at another position
+
+01:21:58.000 --> 01:22:14.000
+I make this clear with an image maybe that so basically brute force, yeah, that basically describes it best. It's really just the brute force approach at the end with a fully connected layer and you only can do this because your CNN
+
+01:22:14.000 --> 01:22:28.000
+Extracted the most important information from your image, right? So your last conf layers are relatively small, and that is why you can realistically deal with a fully connected layer at the end to brute force learn
+
+01:22:28.000 --> 01:22:36.000
+That would not be possible if you apply fully connected layer right at the beginning, right, without feature extraction
+
+01:22:36.000 --> 01:22:38.000
+But there's still no
+
+01:22:38.000 --> 01:22:55.000
+context information learned whatsoever here. So I think the transition from what you learned about transformers and how to use them in natural language processing to using the same architectures for computer vision, then these transformers are called vision transformers
+
+01:22:55.000 --> 01:23:11.000
+From a simple point of view is to understand how to replace those tokens, which in your world is just a combination of letters by images. And that is actually very simple. You take your image and split it into your tiles
+
+01:23:11.000 --> 01:23:17.000
+And these tiles are your tokens, right? You just have to find a proper representation
+
+01:23:17.000 --> 01:23:22.000
+So the kind of representation that you can think of is you take a tile
+
+01:23:22.000 --> 01:23:28.000
+And then just basically flatten this patch. That means you take
+
+01:23:28.000 --> 01:23:42.000
+Your 2D matrix and make a 1D vector out of it. And maybe you multiply this vector with weights and an offset, and that these weights and offset is part of the learning process. But what are tokens in
+
+01:23:42.000 --> 01:23:53.000
+In terms of natural language processing, basically letters or certain number of letters that is what your tokens are in natural language processing
+
+01:23:53.000 --> 01:24:00.000
+Those tokens are simply replaced by pixel information here of particular image tiles.
+
+01:24:00.000 --> 01:24:11.000
+And that goes into a transformer architecture. Basically, only the encoder part is used here for a transformer
+
+01:24:11.000 --> 01:24:16.000
+to learn the contextual relationship between these tiles
+
+01:24:16.000 --> 01:24:30.000
+So what does it actually learn? It maybe learns that blue sky is always most likely on top of the image at the top part of the image and not at the bottom, right? So this is the kind
+
+01:24:30.000 --> 01:24:35.000
+context information you are not having, you're not getting from a CNN.
+
+01:24:35.000 --> 01:24:48.000
+But you learn in a transformer, right? So the transformer architectures that you learned in your machine learning class, they can be used here. You only have to find a way of representing
+
+01:24:48.000 --> 01:25:01.000
+Basically, your image content as tokens. You need to learn how to do the embeddings correctly, and then basically only the encoder part are used for of the transformers
+
+01:25:01.000 --> 01:25:10.000
+to extract those features with context information, and then at the end of the day, you still have an MLP, for example, for classification
+
+01:25:10.000 --> 01:25:23.000
+But the kind of features that are extracted here are very different, so they actually contain attention information and all contextual information that you would learn from
+
+01:25:23.000 --> 01:25:27.000
+from a transformer architecture
+
+01:25:27.000 --> 01:25:43.000
+It's very different. So that different. I think this difference here is the most important thing that you should understand. And of course, there are loads of different ways of doing how to do this mapping, how to do the embedding, and so on, and what to do with it
+
+01:25:43.000 --> 01:25:49.000
+But you should understand, we talk a lot about CNNs because they are easy to understand
+
+01:25:49.000 --> 01:26:00.000
+First of all, you understand there are different architectures like transformers. It doesn't mean that transformers are always better than CNNs. That is certainly not the case. You can try to solve
+
+01:26:00.000 --> 01:26:10.000
+all computer vision problems, either with CNNs or transformers, and I would definitely say it's not always transformers that outperform Cnn solutions.
+
+01:26:10.000 --> 01:26:25.000
+But they are an option, and they are actually quite better in many cases. In particular, when you have to combine multimodal information like image information with natural language information, because
+
+01:26:25.000 --> 01:26:38.000
+That can go altogether into a common embedding, and that is how you can learn how to map text into images and vice versa. So when you have an image and you ask
+
+01:26:38.000 --> 01:26:53.000
+I don't know, Claude or Gemini to explain you what's in the image that actually uses, of course, a transformer architecture with natural language and image embeddings, and they understand the relationship between the text and the image
+
+01:26:53.000 --> 01:27:08.000
+That is what you can do, or when you do generative stuff by basically creating an image from a text prompt, this is not going to work with the CNN, obviously. So you need these kind of architectures for doing this
+
+01:27:08.000 --> 01:27:16.000
+We'll talk about this in more detail later on when we talk about vision reasoning. Yeah, so so far
+
+01:27:16.000 --> 01:27:17.000
+For now
+
+01:27:17.000 --> 01:27:25.000
+Any questions on object classification, object detection today?
+
+01:27:25.000 --> 01:27:29.000
+I have a question, but about the
+
+01:27:29.000 --> 01:27:33.000
+Vision Transformer
+
+01:27:33.000 --> 01:27:39.000
+So, like, I've seen it's being used in optical music recognition
+
+01:27:39.000 --> 01:27:43.000
+So it was inputted as a sequence
+
+01:27:43.000 --> 01:27:54.000
+Like, it was an image basically and I guess it was split it some way and then encoded and then put it through the transformer
+
+01:27:54.000 --> 01:28:00.000
+And the output, as I understand it was some XML format
+
+01:28:00.000 --> 01:28:09.000
+Or a music XML format. And this is an advantage, I guess, over the transformer that it can output some
+
+01:28:09.000 --> 01:28:13.000
+format that he was trained on, basically, right?
+
+01:28:13.000 --> 01:28:22.000
+But I guess the disadvantage of it, you just has to be trained with a lot of data to be able to learn. So it's a big learning curve
+
+01:28:22.000 --> 01:28:26.000
+for the transformers compared to CNNs
+
+01:28:26.000 --> 01:28:43.000
+Yeah, that's a general issue of transformers, right? Even if you do natural language to natural language, classical way of using ChatGPT, you input text prompts, you get text responses, but even if it's not multimodal, you have to train a lot. I guess that's why they all need these
+
+01:28:43.000 --> 01:28:58.000
+Computer centers now for training transformers. It's a lot of training effort, of course, and if your transformers become multimodal, where actually multiple modalities like text or sound
+
+01:28:58.000 --> 01:29:15.000
+natural language are embedded. Of course, it's more it requires more and more of a training demand. But if you look at vision reasoning today, if you use something like Claude or Gemini and try out the vision reasoning
+
+01:29:15.000 --> 01:29:22.000
+Options and see how advanced they are. We'll actually have a whole lecture on this, and I will show you some
+
+01:29:22.000 --> 01:29:37.000
+Some, some very sophisticated example. They are pretty, pretty advanced. But of course, it requires a lot of training, much more, of course, than CNNs. But the advantage is
+
+01:29:37.000 --> 01:29:47.000
+There is reasoning going on and not just simple things like classification, right? So here in classification, object detection, you understand what and where
+
+01:29:47.000 --> 01:30:03.000
+From a list of classes you defined before. In vision reasoning, that's not the case anymore. So you understand relationships, you understand where's an object, how far objects apart from each other. You understand that an object is part of
+
+01:30:03.000 --> 01:30:05.000
+A particular environment, so this goes
+
+01:30:05.000 --> 01:30:17.000
+far beyond simple detection and classification. That is what reasoning does, and they are based on these transformer architectures. You need multimodal embeddings here to
+
+01:30:17.000 --> 01:30:22.000
+To gain the advantage of reasoning
+
+01:30:22.000 --> 01:30:37.000
+It makes sense to be used in some areas, to be honest. Like for example, as I said, like musical cognition is pretty important and has like everything is interconnected. So if you miss on something and it doesn't make sense, then
+
+01:30:37.000 --> 01:30:41.000
+The whole thing is going to be played in a
+
+01:30:41.000 --> 01:30:43.000
+Wrong, wrong way
+
+01:30:43.000 --> 01:30:53.000
+And I wanted to ask as well about is it possible to train a transformer with the same training samples
+
+01:30:53.000 --> 01:31:03.000
+Or there are some like there are techniques that can be used to be able to reduce the amount of training data
+
+01:31:03.000 --> 01:31:11.000
+At least be closer to, yeah, just to reduce the training data size
+
+01:31:11.000 --> 01:31:16.000
+We have like close to the same performance maybe.
+
+01:31:16.000 --> 01:31:27.000
+I mean, this is a general question about transformers and not vision transformers because the large training demand applies also for natural transformers used in natural language processing.
+
+01:31:27.000 --> 01:31:41.000
+As a first comment, because I believe that like all these CNN things, these simple things, they will be replaced by vision reasoning very soon because
+
+01:31:41.000 --> 01:31:56.000
+We will have a class on this, and then you will understand what I mean, because everything that you learn here, based on simple CNNs, you can, of course, do much better using vision reasoning. There is no need for training individual CNNs to do little things.
+
+01:31:56.000 --> 01:32:05.000
+You can actually use foundation models to do big things today with computer vision. And that is where computer vision will go to back in every other area as well.
+
+01:32:05.000 --> 01:32:19.000
+For reducing the training complexity, I'm not an expert, really, on the machine learning part of transformers, but of course, distilling is one thing that you have already
+
+01:32:19.000 --> 01:32:37.000
+big trained transformer models, and you try to distill the most important information by training a new model with the essential information. So this tilling is one option to make these models smaller, but that still requires that you have spent a lot of
+
+01:32:37.000 --> 01:32:43.000
+effort on training bigger models in a more brute force way.
+
+01:32:43.000 --> 01:32:56.000
+I think you have to do this because these models are very big and they require a lot of training effort, and that requires a lot of energy, of course. That's the problem of AI today
+
+01:32:56.000 --> 01:32:58.000
+Okay. Thank you.
+
+01:32:58.000 --> 01:33:02.000
+Okay, you're welcome. Any more questions?
+
+01:33:02.000 --> 01:33:19.000
+So actually, this error should be here next week. We're talking about multi-view geometry. So we are going towards 3D computer vision, right? We have two classes on 3D computer vision, one next week that is about the fundamentals, like the mathematics.
+
+01:33:19.000 --> 01:33:27.000
+And then the week after, we talk about how to use basically deep learning for doing computer vision things.
+
+01:33:27.000 --> 01:33:31.000
+And then we are running into the Christmas holidays, I guess
+
+01:33:31.000 --> 01:33:47.000
+Okay? And in trends in computer vision, so in the last lecture that will be all about foundation models and how reasoning and not simple stuff like classification and detection and segmentation. These are all very low level things from a computer vision
+
+01:33:47.000 --> 01:33:53.000
+For machine understanding point of view, but we'll do much more reasoning using foundation models.
+
+01:33:53.000 --> 01:34:02.000
+Okay, if that is it for today, and you have no more questions, then thank you very much for attending, and I'll see you next week.
+
+01:34:02.000 --> 01:34:14.000
+Bye-bye.
+

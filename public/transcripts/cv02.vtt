@@ -1,0 +1,1934 @@
+WEBVTT
+
+00:00:05.000 --> 00:00:22.000
+So welcome, everyone. Welcome back to computer vision. I hope you can see and hear me and you should see some automatic captions in the bottom that is because I got some requests from students with hearing problems. I hope this works. I've never done that before
+
+00:00:22.000 --> 00:00:25.000
+But so don't wonder about this
+
+00:00:25.000 --> 00:00:32.000
+Okay, so I assume you can hear and see me, otherwise you need to complain
+
+00:00:32.000 --> 00:00:34.000
+Yeah, topic today is
+
+00:00:34.000 --> 00:00:46.000
+capturing digital images, we talked about an introduction last week, got a little bit of an overview of the course, more administrative things, and today we'll jump
+
+00:00:46.000 --> 00:01:02.000
+Just into some very essential things in computer vision. Computer vision is not all about machine learning, obviously, but it is very essential that whatever you use for doing computer vision, you do an appropriate signal processing
+
+00:01:02.000 --> 00:01:15.000
+And censoring at the beginning, so the choice of your sensor and the way you process the data before it goes into a deep learning architecture is very, very essential for the success.
+
+00:01:15.000 --> 00:01:36.000
+And that's why we talk about we have a lecture on capturing digital images today. So you will learn classical things in camera. So we'll talk a little bit about optics and how to do camera calibration. But we also look at a bit more modern approaches like event cameras and what kind of data they would use, what kind of networks you use for
+
+00:01:36.000 --> 00:01:40.000
+You know, using this kind of sensor for
+
+00:01:40.000 --> 00:01:46.000
+For machine learning, for computer vision. So this is the idea for today
+
+00:01:46.000 --> 00:01:52.000
+We'll start at 2D imaging, very, very essential question
+
+00:01:52.000 --> 00:01:59.000
+How does a camera work? So camera sensors are still the dominant sensors in computer vision. We capture images
+
+00:01:59.000 --> 00:02:16.000
+And then process them for senior understanding. And the question is, of course, how does that work? And what do we know need to know about cameras before we can use them in successful computer vision applications? So what you see in this slide is on the left side
+
+00:02:16.000 --> 00:02:28.000
+Probably one of the oldest idea of implementing something like a camera, which is called the camera obscura or pinhole camera. You can think of
+
+00:02:28.000 --> 00:02:36.000
+This being something like a dark chamber with a small hole in one wall
+
+00:02:36.000 --> 00:02:40.000
+And light that's being reflected from your scenery
+
+00:02:40.000 --> 00:02:42.000
+has to go through this hole
+
+00:02:42.000 --> 00:02:52.000
+And it's projected on a canvas on the backside. So what you see on the backside is a magnified, downscaled or upscaled
+
+00:02:52.000 --> 00:03:08.000
+And flipped image of the environment. And this kind of idea was used in the past for drawing paintings. Yeah, you basically can basically now draw on the canvas, you can redraw whatever is optically being projected on that screen
+
+00:03:08.000 --> 00:03:12.000
+So this is… it's probably the simplest idea
+
+00:03:12.000 --> 00:03:21.000
+of getting some device that captures an image and projects a 3D scenery onto a 2D plane
+
+00:03:21.000 --> 00:03:34.000
+And this principle of a pinhole camera is actually being used in optics and also in computer vision to describe mathematically your camera model. So we come back to this pinhole principle
+
+00:03:34.000 --> 00:03:37.000
+Later on from a mathematical point of view
+
+00:03:37.000 --> 00:03:55.000
+You know that cameras don't work like this anymore today. Today, you have cameras that use lenses mainly, and not analog film anymore, but digital sensors, and with the invention of digital sensors, that is when image processing and computer vision started. Yeah, you had to
+
+00:03:55.000 --> 00:04:02.000
+basically be able to capture these images on a digital basis to process them with computers
+
+00:04:02.000 --> 00:04:18.000
+But the essential difference between this pinhole camera model and a normal camera that you would use today is a lens. So there is not just a small pinhole anymore. but you have a larger lens. And the reason for using
+
+00:04:18.000 --> 00:04:23.000
+Larger lenses rather than pinholes is that you want to collect more light
+
+00:04:23.000 --> 00:04:27.000
+from your environment, get brighter images.
+
+00:04:27.000 --> 00:04:31.000
+But in principle, if you're only interested in finding out
+
+00:04:31.000 --> 00:04:36.000
+Where is a 3D point, let's say this 3D point here
+
+00:04:36.000 --> 00:04:42.000
+Where is that projected on my screen if you want that mapping from 3D
+
+00:04:42.000 --> 00:04:45.000
+to 2D on the other side
+
+00:04:45.000 --> 00:04:53.000
+So if you want an equation that allows you to compute where this point is, then actually this is very
+
+00:04:53.000 --> 00:05:09.000
+similar or actually the same for these two types of cameras, no matter if you have optically a pinhole to record an image or a lens. So geometrically the same mathematics applies. And that is why later on when we talk about
+
+00:05:09.000 --> 00:05:22.000
+camera models to describe your camera mathematically. We use this principle and ignore basically all the complicated optics that is caused by lenses like refraction and optical aberration and stuff like that
+
+00:05:22.000 --> 00:05:38.000
+To simply compute how 3D points map to 2D, why do we need to know this? Because in computer vision, we are very often interested in doing the opposite. So we know where a point is in 2D, and we want to compute where is it in 3
+
+00:05:38.000 --> 00:05:43.000
+And for that, we actually need to know something about the camera.
+
+00:05:43.000 --> 00:05:50.000
+So the drawbacks of pinhole cameras is this, right? So let's say your scenery is… is bright
+
+00:05:50.000 --> 00:05:54.000
+That is what you want to capture, that's your image sensor
+
+00:05:54.000 --> 00:06:04.000
+And if you restrict light going through a small pinhole only, you end up with dark images because you're simply from every single point that reflects
+
+00:06:04.000 --> 00:06:16.000
+or emits light in all directions, you're only capturing a very small subset of light rays that make it to your sensor, and that's why your image is dark.
+
+00:06:16.000 --> 00:06:22.000
+If you make your pinhole larger to collect more light, right, you know, we collect actually more light rays
+
+00:06:22.000 --> 00:06:38.000
+Then you get brighter images, but you end up with blurred images, right? Because you're actually integrating at one pixel on the sensor lots of different light rays that carry different intensities because they're coming from different points on your scene
+
+00:06:38.000 --> 00:06:49.000
+And that ends up in blur on the image. So you either can have this sharp images being dark or bright images being blurred with pinhole cameras.
+
+00:06:49.000 --> 00:06:57.000
+And that is why you better replace your pinhole by a lens, right? Because then you can use larger lenses
+
+00:06:57.000 --> 00:07:03.000
+collecting more light through this entire angle
+
+00:07:03.000 --> 00:07:14.000
+But the lens makes sure that it actually takes that light from a single point only, and that's the point in focus, basically where your camera has its focal plane.
+
+00:07:14.000 --> 00:07:25.000
+So there is no blur anymore because you're taking light that leaves a single point and projected to a single point, but you collect light from that point that is emitted in
+
+00:07:25.000 --> 00:07:40.000
+Lots of different angles, and by doing this, you actually integrate all of that light that go into different angles, and that gives you brighter, brighter images, brighter pixels. So that's the advantage of using
+
+00:07:40.000 --> 00:07:57.000
+Cameras with lenses, because they give you sharp images and collect more light, brighter images. But you have to actually focus your optics to a certain distance away from from your camera, and that distance is called focal
+
+00:07:57.000 --> 00:08:11.000
+focal distance or the distance between the lens and the sensor is called focal length. We'll talk about this in a minute. So you need to focus your camera at a certain distance and things on that focal plane will be sharp
+
+00:08:11.000 --> 00:08:23.000
+things that are not on the focal plane will be blurred. How much this is blurred, those things that are not on the focal plane and on what that depends, we will see
+
+00:08:23.000 --> 00:08:25.000
+In a minute
+
+00:08:25.000 --> 00:08:34.000
+So this is a little bit of math that explains the optics of lenses. I think I don't go into the detail here, it's just some side information for you
+
+00:08:34.000 --> 00:08:45.000
+Again, lens consists of an optically dense medium like glass, plastic, and it refracts light. So light that comes in
+
+00:08:45.000 --> 00:09:01.000
+is refracted. You learned this at school, and if you design your lens well enough based on the surface shapes on both sides, you can make sure that actually light that comes in parallel is
+
+00:09:01.000 --> 00:09:09.000
+At one point is really bundled in one point, and the distance between your lens and this focus point when light comes in
+
+00:09:09.000 --> 00:09:15.000
+From in parallel from an infinite direction that's called the focal length.
+
+00:09:15.000 --> 00:09:20.000
+So mathematically, focal length F
+
+00:09:20.000 --> 00:09:29.000
+The refraction index, which is something telling you about the material, how dense is the material that is in this refraction index.
+
+00:09:29.000 --> 00:09:35.000
+And the radius of the two surfaces
+
+00:09:35.000 --> 00:09:44.000
+plus the thickness of the lens, so if you know these parameters, for example, you can plug them into this equation, and that allows you to compute where is this focal
+
+00:09:44.000 --> 00:09:55.000
+focal point, this focal length. So this is just standard optics, not so interesting for computer vision, but this is how lenses actually work
+
+00:09:55.000 --> 00:09:56.000
+So
+
+00:09:56.000 --> 00:09:59.000
+How about the size of a lens
+
+00:09:59.000 --> 00:10:03.000
+Let's say we have a lens this big
+
+00:10:03.000 --> 00:10:11.000
+And this is our focal plane, right? This is where the lens is focused at. And you want to make sure points on that plane
+
+00:10:11.000 --> 00:10:27.000
+really are focused on your sensor. That means you want to see the small point really sharp, and that means your lens has to collect all the rays that are emitted from this point and focus these rays exactly at one position on your sensor.
+
+00:10:27.000 --> 00:10:35.000
+So this is okay for those points that are on the focal plane, but those points that are not on the focal plane
+
+00:10:35.000 --> 00:10:49.000
+I told you already, no matter if it's in front or behind that focal plane, these points will be appearing blurred in the image right? So you can actually see that in this case, when you collect the light rays from this point
+
+00:10:49.000 --> 00:11:07.000
+Because it's not on the focal plane, it would be focused here, right? So if you're if your sensor would be here, that would be perfectly sharp. But since your sensor is here, you end up with projecting all of these light rays to a certain area on your image sensor, and that gives you blur
+
+00:11:07.000 --> 00:11:22.000
+That is actually what you see in the image, right? The focal plane here is maybe on the plant. Everything is nicely sharp, but the background is slightly blurred because this is where points are located in your 3D environment that are not on the focal plane
+
+00:11:22.000 --> 00:11:37.000
+And I projected to a small pixel region on your sensor where basically they overlap with other light content coming from other points in the scenery. And that results in blur
+
+00:11:37.000 --> 00:11:41.000
+So this is how optically blur is created
+
+00:11:41.000 --> 00:11:46.000
+So what happens now if you use a smaller lens instead of a larger lens
+
+00:11:46.000 --> 00:11:58.000
+And that you can achieve by using an aperture in a camera. You can leave your lens, but you can stop it down optically by having a mask in front of your lens. That's an aperture, right?
+
+00:11:58.000 --> 00:12:09.000
+So if you stop down our lens with an aperture mask, making the effective size of the lens smaller, so actually this part of the lens is not used right
+
+00:12:09.000 --> 00:12:20.000
+Then, what happens is that area in which you create blur from the same point becomes smaller, right? Because you're not
+
+00:12:20.000 --> 00:12:28.000
+adding the blur component that would go through the lens part that you have stopped
+
+00:12:28.000 --> 00:12:35.000
+So if you make your land smaller or if you take a large lens and stop it down to a smaller radius
+
+00:12:35.000 --> 00:12:47.000
+That means those things out of focus in the background become more and more in focus because you actually create less blur
+
+00:12:47.000 --> 00:13:00.000
+For these points. The smaller your lenses, the larger is what we call the depth of field. So, actually, the depth in your scenery in which you see everything more or less in focus.
+
+00:13:00.000 --> 00:13:14.000
+So this image here has already a pretty large depth of field with a little bit imagination, you can still recognize things in the background, and you can see, of course, the flowers in the foreground pretty well
+
+00:13:14.000 --> 00:13:23.000
+But if I now would use, and let's say this would be recorded with this kind of optics, yeah, stop down lens to increase your depth of field
+
+00:13:23.000 --> 00:13:38.000
+But if he would open the aperture, record the same scenery with this optics, focal plane is the same. What happens is you actually get a very shallow depth of field. Of course, everything on the focal plane is still sharp
+
+00:13:38.000 --> 00:13:54.000
+But what is not on the focal plane will get blurred much more than in this case. And that is only because we use a larger aperture, and with that, a larger lens. So this is the correlation between lens size
+
+00:13:54.000 --> 00:14:03.000
+And aperture to stop down lenses and to focus. So the larger your lenses, the effective size of your lens
+
+00:14:03.000 --> 00:14:06.000
+The more shallow is your depth of field
+
+00:14:06.000 --> 00:14:13.000
+And the smaller it is, the larger your depth of field. Your cell phones, for example, use a very small camera
+
+00:14:13.000 --> 00:14:26.000
+Very small aperture, just a few millimeters. And if you take pictures with your camera, then you get something that is pretty much in focus all the time. Every object, no matter how far this away is sharp.
+
+00:14:26.000 --> 00:14:35.000
+To get this effect, your software, your cell phone use software, right? Because you cannot make your lenses larger physically
+
+00:14:35.000 --> 00:14:40.000
+So you get actually these kind of images, and then use some
+
+00:14:40.000 --> 00:14:44.000
+some software to blur the background
+
+00:14:44.000 --> 00:14:49.000
+But this is not done optically. How is basically done in software now
+
+00:14:49.000 --> 00:15:03.000
+Okay, so if you look up the parameters of cameras, you'll find very often this number, which is called F number, and sometimes it's written like this f over hashtag
+
+00:15:03.000 --> 00:15:10.000
+And what the F-number is actually the ratio of the focal length divided by the lens diameter.
+
+00:15:10.000 --> 00:15:16.000
+So this ratio you sometimes find as numbers here, so numbers that have
+
+00:15:16.000 --> 00:15:22.000
+You know, a square root of two factor decrease or increase
+
+00:15:22.000 --> 00:15:37.000
+So you get f numbers like 1.42, 2.8, and so on. And every step we call this f-stop. So once one step from here to here, one step between these numbers is called one f-stop
+
+00:15:37.000 --> 00:15:45.000
+And one f-stop reduces the brightness in your image, so the amount of light that you record always by factor two.
+
+00:15:45.000 --> 00:15:51.000
+And that is why in professional cameras, you can actually select your f-stops in exactly these steps
+
+00:15:51.000 --> 00:16:02.000
+Because if you know an image that you have recorded is too bright, you want to make it darker by a factor of 2. You basically change your F number by one stop.
+
+00:16:02.000 --> 00:16:14.000
+But in principle, it's always the ratio between the focal length and the lens diameter.
+
+00:16:14.000 --> 00:16:29.000
+So lenses are thick, right? So what I show you here is only simple diagrams, but in practice, lenses have a certain thickness, and that means the light has to go through a certain
+
+00:16:29.000 --> 00:16:40.000
+Distance of optically dense media like glass. So lenses have a certain thickness. Light is refracted when it enters the lens
+
+00:16:40.000 --> 00:16:59.000
+Refraction happens here, then basically you have refraction again when it exits the lens. So every time when light passes through media that has different optical densities, no matter if it comes from a denser into sparser or sparser into denser medium
+
+00:16:59.000 --> 00:17:16.000
+It changes direction. That is what you remember from school, I guess, Snell's law of refraction. So that happens here at the at the surface of the lens. But of course, the light is propagated also is transmitted
+
+00:17:16.000 --> 00:17:19.000
+Within the lens material
+
+00:17:19.000 --> 00:17:23.000
+And when you have thick lenses
+
+00:17:23.000 --> 00:17:31.000
+Then what happens because of this is that the images that you record on an image sensor end up with distortion
+
+00:17:31.000 --> 00:17:41.000
+So images are distorted, the projections of 3D points on your 2D image plane is not uniform everywhere
+
+00:17:41.000 --> 00:17:46.000
+This distorted sometimes may be more at the periphery of the images
+
+00:17:46.000 --> 00:17:53.000
+Than in the image center. So depending on the type of lens that you use, if you use fisheye lenses
+
+00:17:53.000 --> 00:18:01.000
+With a wide field of view, you very often end up with these kind of images that you project, right? You have a lot of
+
+00:18:01.000 --> 00:18:12.000
+what we call… actually, this is wrong. This has to be swapped. This is called barrel distortion here and this is called concussion distortion. These two things have to be swapped
+
+00:18:12.000 --> 00:18:17.000
+So when you have white fisheye cameras and record
+
+00:18:17.000 --> 00:18:22.000
+images with them, you end up with barrel distortion, and when you have
+
+00:18:22.000 --> 00:18:32.000
+strong Taylor Swoom lenses, then you end up with the opposite kind of geometric distortion, which is called concussion distortion.
+
+00:18:32.000 --> 00:18:49.000
+At least in theory and practice, of course, compound lenses today are designed in a professional way such that this distortion is widely compensated optically already, so you don't usually get that big distortion with professional lenses
+
+00:18:49.000 --> 00:18:55.000
+But if you use cheaper lenses, then you end up with this kind of distortion. And that is the reason for this is
+
+00:18:55.000 --> 00:19:08.000
+The lenses are thick, and you end up with distortion that is caused by refraction. So basically, the amount of refraction is not equal at every single place in the lens.
+
+00:19:08.000 --> 00:19:23.000
+And we also end up with all sorts of other distortions, like vignetting, when you have compound lenses that basically the intensity of the collected light drops in the periphery and is stronger, or basically
+
+00:19:23.000 --> 00:19:31.000
+brighter in the image center, or you end up with color artifacts. That is all because of the lenses are thick
+
+00:19:31.000 --> 00:19:38.000
+And you end up with optical issues that is many caused by refraction.
+
+00:19:38.000 --> 00:19:53.000
+So to overcome, to make things a bit simpler in optics and in particular in computer vision, you know, we computer vision people are not so interested in dealing with this optical stuff. We are more interested in
+
+00:19:53.000 --> 00:19:57.000
+image understanding, scene understanding from the images.
+
+00:19:57.000 --> 00:20:07.000
+But to make life a bit simpler, what happens in optics and also in computer vision is that we assume lenses are not thick
+
+00:20:07.000 --> 00:20:11.000
+So we assume lenses are really thin
+
+00:20:11.000 --> 00:20:27.000
+In optics, this idea is called thin lens model. And the idea with assuming that lenses are really thin is when lenses are really thin, we don't have to deal with these aberrations, with these optical artifacts that I mentioned before, because then
+
+00:20:27.000 --> 00:20:30.000
+A thin lens would not have that
+
+00:20:30.000 --> 00:20:36.000
+But a thin lens might also not have the same optical performance as a thick lens.
+
+00:20:36.000 --> 00:20:40.000
+But ignoring these things for now
+
+00:20:40.000 --> 00:20:55.000
+What you see with the thin lens is basically that from a geometric way of how things are projected, if you think about this is a 3D point in your environment and this is the projected point on the image plane
+
+00:20:55.000 --> 00:21:06.000
+That actually does not change. So if I, no matter if I use a thick on or a thin lens and ignoring the optical artifacts that the thick lens produces
+
+00:21:06.000 --> 00:21:21.000
+If I'm only interested in finding out what is that mapping from 3D to a 2D projection, can I come up with a mathematical model for this? Then actually a thin lens behaves just like a pinhole camera
+
+00:21:21.000 --> 00:21:37.000
+So if you take this 3D point and its projection and connect these two points by the center of the lens and that center of the lens corresponds to a pinhole in our pinhole camera idea
+
+00:21:37.000 --> 00:22:02.000
+Then we actually can describe the geometric relationship between the 3D point and 2D point using this equation
+
+00:22:02.000 --> 00:22:03.000
+Can I ask a question
+
+00:22:03.000 --> 00:22:04.000
+And this equation is a simple trigonomic relationship between the x, y, and z components of the 3D point and the x lowercase x and lowercase y components of the 2D projection
+
+00:22:04.000 --> 00:22:05.000
+Yeah.
+
+00:22:05.000 --> 00:22:14.000
+This is only true if I know that the object is on a vocal length. Basically, if I know the distance, right? Otherwise, the distance still unknown.
+
+00:22:14.000 --> 00:22:19.000
+That you have to repeat, I didn't understand the middle part. This is only right when
+
+00:22:19.000 --> 00:22:35.000
+Yeah, so I can get basically the angle of where the point is
+
+00:22:35.000 --> 00:22:36.000
+No?
+
+00:22:36.000 --> 00:22:37.000
+But the actual distance of the point, so basically the second information I need is, in this example, given by the vocal length, so it's always in focus. That's why I know why it's, I don't know, X away, X meters away.
+
+00:22:37.000 --> 00:22:48.000
+No? This is not correct because the distance of the 3D point is given here. So you assume in this case, you know
+
+00:22:48.000 --> 00:23:03.000
+The XYZ coordinates of the point, and I want to compute its 2D projection, right? Only X and Y is only a 2D projection. And for that, I need to know the focal length, I need to know the distance between the lens and the image sensor
+
+00:23:03.000 --> 00:23:14.000
+So that I have, right? And assuming that I also know the distance of the 3D point set in this case, I can compute where the projection is.
+
+00:23:14.000 --> 00:23:29.000
+So this is actually computing the projection from a given 3D point, not the other way around, right? So there's no focal length here. So the… there's no focal distance, right? This applies to every point in 3D space with XYZ
+
+00:23:29.000 --> 00:23:31.000
+coordinates
+
+00:23:31.000 --> 00:23:41.000
+Maybe the reason why you're confused with the focal plane is because we apply this idea, right? When our lens is really thin
+
+00:23:41.000 --> 00:23:52.000
+It doesn't focus anymore, right? It has an infinite focal length, just like our pinhole camera has, right? There is no focus with a pinhole camera
+
+00:23:52.000 --> 00:24:04.000
+If your lens is thick, then yes, then you have to focus because then the focal plane matters. But the idea with this thin lens model is to really show you how we
+
+00:24:04.000 --> 00:24:10.000
+Come mathematically at least from a physically thick lens
+
+00:24:10.000 --> 00:24:12.000
+to our pinhole model
+
+00:24:12.000 --> 00:24:28.000
+And that is by assuming the lens is infinitely thin. And if that is the case, there's no focus anymore. There is no depth of field. Everything is in focus.
+
+00:24:28.000 --> 00:24:30.000
+Yes.
+
+00:24:30.000 --> 00:24:35.000
+Yeah.
+
+00:24:35.000 --> 00:24:36.000
+Okay. Yeah.
+
+00:24:36.000 --> 00:24:37.000
+Sorry, I think you formulated my question wrong. What I meant is, in this case, we have to know C, so the distance of the point in 3D, because I know the the technique we're used to cameras, and based on the 2 angles of the point, you can judge the distance
+
+00:24:37.000 --> 00:24:44.000
+Pat, that is not what we are trying to do here. So what I'm trying to explain you here is actually this way
+
+00:24:44.000 --> 00:25:01.000
+If you know a 3D point with, of course, in this case, X, Y, and z coordinates, I want to compute the projection. I want to compute this. What you are talking about is this way, right? If I have the projection X and Y, maybe in two perspectives, in two cameras
+
+00:25:01.000 --> 00:25:12.000
+If I have this twice, you want to find out where is capital X, Y, and Z. That step from stereo. We talk about this in another class, but that is not what I'm talking about here
+
+00:25:12.000 --> 00:25:20.000
+What we are trying to come up with is a mathematical model that explains how cameras work
+
+00:25:20.000 --> 00:25:31.000
+And one principle of cameras is that they project 3D points to 2D points. And this equation here explains how the projection works.
+
+00:25:31.000 --> 00:25:39.000
+And all I wanted to make clear here is, although cameras use thick lenses and they suffer from optical aberration and so on
+
+00:25:39.000 --> 00:25:42.000
+These equations apply
+
+00:25:42.000 --> 00:25:47.000
+If you assume the lenses are really, really thin, which is physically, of course, not the case
+
+00:25:47.000 --> 00:26:03.000
+But these equations would be exactly the same equations that apply to a pinhole camera. So what we are looking at here is a pinhole camera like I showed you before, that uses still a lens, but a special thing about the lens is it must be really thin
+
+00:26:03.000 --> 00:26:05.000
+Okay.
+
+00:26:05.000 --> 00:26:09.000
+So we talk about this way and how to get 3D
+
+00:26:09.000 --> 00:26:23.000
+With simple things like stereo, but also with more sophisticated things like with machine learning, right? So you can actually go this way with a single image also and not you don't need multiple images. We look at all sorts of
+
+00:26:23.000 --> 00:26:27.000
+3D vision approaches at some point.
+
+00:26:27.000 --> 00:26:30.000
+But this is more fundamental
+
+00:26:30.000 --> 00:26:48.000
+Okay, so I guess what is clear about cameras is they are discretized, right? We make discrete measurements because when we have digital camera image sensors, they're actually not giving an analog signal, but you get basically a matrix of pixels that have certain intensities
+
+00:26:48.000 --> 00:27:05.000
+So signal is discretized, although you have, like, a 3D scenery that can be arbitrarily complex, you have light that goes into the scenery, you have a very complicated way of light being transported inside your 3D environment
+
+00:27:05.000 --> 00:27:22.000
+With all sorts of things, like reflections, refractions, diffusion, you know, everything that can happen with light in a 3D environment, and then, at some point, your light goes into your lens of your camera and is projected on the sensor, and you get this image.
+
+00:27:22.000 --> 00:27:26.000
+And the question is, how much of this scene information
+
+00:27:26.000 --> 00:27:39.000
+Can we recover from the image. And that is what computer vision is about. So we are not only interested in 3D, right? There's a lot of more information here that is worth recovering
+
+00:27:39.000 --> 00:27:49.000
+Yeah, your image sensors are not linear. Usually they are just our visual perception system, logarithmic, right?
+
+00:27:49.000 --> 00:27:55.000
+I'll explain you this when we talk about visual perception in a minute, in more detail, but
+
+00:27:55.000 --> 00:27:57.000
+Yep.
+
+00:27:57.000 --> 00:27:59.000
+Was that it's a question or
+
+00:27:59.000 --> 00:28:03.000
+Brain fog.
+
+00:28:03.000 --> 00:28:05.000
+Okay. Martin, maybe you can
+
+00:28:05.000 --> 00:28:07.000
+Is that kind
+
+00:28:07.000 --> 00:28:12.000
+Maybe, Martin, you can turn off your microphone. That would make it easier.
+
+00:28:12.000 --> 00:28:29.000
+Okay, so if this is the x-axis is the amount of light that physically comes in into your lens, and if you now check on your image sensor how much light is measured, what's the brightness that the sensor measured, you will actually see
+
+00:28:29.000 --> 00:28:42.000
+that this relationship is not linear, like you see here. It's not like I double the amount of light that goes into the camera, and I measure it twice the sensor value. It's logarithmic
+
+00:28:42.000 --> 00:28:58.000
+Actually, our eyes are logarithmic. And the reason why this is done in cameras is that you can better cope with dark and bright lighting conditions. So eyes work like this because we can adapt our perception
+
+00:28:58.000 --> 00:29:13.000
+too dark and too bright components in the scenery that we see simultaneously, so our eyes have a very large dynamic range. Our visual perception has a large dynamic range, and that is actually what
+
+00:29:13.000 --> 00:29:21.000
+is being mimicked with cameras also here by having a logarithmic response of the sensor.
+
+00:29:21.000 --> 00:29:36.000
+This is not good for when you use cameras as measurement devices, when you really need a linear correlation between amount of light coming in and what is being measured, especially when you use math to process images
+
+00:29:36.000 --> 00:29:49.000
+that is linear. So this case you need to assume also that your sensor values are linear, and of course you can come from here to here by doing camera calibration. You can actually
+
+00:29:49.000 --> 00:30:00.000
+Take this measure this curve and apply to the input signal the inverse curve. And once you do this, the result is a linear response
+
+00:30:00.000 --> 00:30:15.000
+So this idea is called this calibration idea is called linearization. And sometimes this is being done for cameras that are really used as sensors and not as measurement sensors and not as something that gives you nice looking
+
+00:30:15.000 --> 00:30:18.000
+images, huh? Linearization
+
+00:30:18.000 --> 00:30:35.000
+Another problem with the sensor is noise. So there's always noise when you basically convert photons into an electrical signal that you can read from the sensor. As always, for different reasons, a certain amount of noise reasons can be
+
+00:30:35.000 --> 00:30:50.000
+Temperature can be basically spilling of electrical signals from a photoreceptor to photoreceptor. So there are different reasons for noise on an image sensor. But if you think about
+
+00:30:50.000 --> 00:30:54.000
+having sort of a constant noise level
+
+00:30:54.000 --> 00:31:07.000
+That depends maybe on the temperature of your sensor. Then it's clear that this noise becomes more and more of a problem if the actual signal, so the amount of light that you really want to capture from your scenery is low
+
+00:31:07.000 --> 00:31:14.000
+Right, so if you think about the amount of light of your scenery that you record with your sensor.
+
+00:31:14.000 --> 00:31:33.000
+Versus the noise that the sensor produces, even if there's no light coming through your lens, if that ratio is out of balance, so if you are… your signal is low, and your noise level is high, then you end up with these kind of images that are hard to understand
+
+00:31:33.000 --> 00:31:41.000
+In computer vision or image processing. Noise level can be the same on your sensor, but if you record more light
+
+00:31:41.000 --> 00:31:54.000
+Then, what we call signal-to-noise ratio improves, increases, yeah, because the signal part becomes dominant now, and the noise part, which is still the same, becomes less dominant.
+
+00:31:54.000 --> 00:31:58.000
+So what we have to deal with, of course.
+
+00:31:58.000 --> 00:32:09.000
+From a sensor point of view, even with these image sensors is signal to noise ratio, right? It's not the question how how large is the noise?
+
+00:32:09.000 --> 00:32:19.000
+Is it large or not? But the question mainly is, how large is the noise versus the signal that you capture? And it's clear when you capture an image under low light conditions
+
+00:32:19.000 --> 00:32:33.000
+The noise part is more of a problem than when you capture with the same noise, basically a daylight under daylight conditions in image, under bright light conditions
+
+00:32:33.000 --> 00:32:44.000
+color. So if you use conventional cameras, not like industrial cameras that are really used for measurement, but if you use your phone, for example, to capture an image
+
+00:32:44.000 --> 00:32:50.000
+The question is, how is color modulated?
+
+00:32:50.000 --> 00:33:03.000
+image sensor, every pixel on your image sensor is coated with a different color filter. Red, green and blue because our photoreceptors on our retina are sensitive to these
+
+00:33:03.000 --> 00:33:06.000
+wavelength, right? Red, green, and blue
+
+00:33:06.000 --> 00:33:23.000
+So some pixels are covered with a red filter, the other one is covered with a green filter, some are covered with a blue filter, and this particular pattern that you see here on how to distribute the red, green, and blue
+
+00:33:23.000 --> 00:33:27.000
+Colors, that is what is called a buyer filter
+
+00:33:27.000 --> 00:33:41.000
+And if you look closely at this biofilter and count how many green pixels, how many blue, how many red pixels you get, you will actually see there's twice as many green than red and blue pixels
+
+00:33:41.000 --> 00:33:53.000
+And the reason why this is because our visual perception system also works like this. We have photoreceptors that are sensitive to green, blue, and red light
+
+00:33:53.000 --> 00:34:09.000
+And if you count the photoreceptors on our retina that are sensitive to green light, you will find out, oh, there are almost two times more than those that are sensitive to blue and red light. That is actually, so we are actually more sensitive
+
+00:34:09.000 --> 00:34:15.000
+to green light. So if this is wavelength, so color of light
+
+00:34:15.000 --> 00:34:25.000
+And this is how sensitive we are to particular colors, then you will see, for the same light source of the same brightness, but just changing the color
+
+00:34:25.000 --> 00:34:32.000
+We are simply more, much more sensitive to green than for red and blue
+
+00:34:32.000 --> 00:34:41.000
+And this principle, again, inspired by human visual perception, is applied to consumer cameras.
+
+00:34:41.000 --> 00:34:50.000
+in the way, how color sampling is done with a single sensor. Now, the idea is, again, to give pleasing-looking images
+
+00:34:50.000 --> 00:34:56.000
+That are recorded in similar ways as we humans perceive
+
+00:34:56.000 --> 00:35:12.000
+But it's not necessarily a good idea for computer vision, right? When you use cameras for measuring things, then this kind of visual perception inspiration that is being applied in cameras is sometimes a handicap.
+
+00:35:12.000 --> 00:35:25.000
+For computer vision or for image processing, what does that mean if you basically download such an image from your camera, actually what your camera does internally is, of course, you get an image
+
+00:35:25.000 --> 00:35:29.000
+At the end of the day, with the same resolution as your sensor
+
+00:35:29.000 --> 00:35:49.000
+that has, for every single pixel, a red, green, and blue color channel. How is that done? It actually takes the neighborhood of these pixels and simply combines the results, right? So it just does some interpolation in the red and blue color channels if you have less samples than for the green pixels
+
+00:35:49.000 --> 00:36:04.000
+So many of the color channels per pixels that you get from your consumer camera have not really been measured, but they have been interpolated. And these interpolation strategies are called demos are lots of demuseriking algorithms out there
+
+00:36:04.000 --> 00:36:07.000
+to try to do this more or less good.
+
+00:36:07.000 --> 00:36:14.000
+But if you're interested in getting a high-resolution measurement without interpolation
+
+00:36:14.000 --> 00:36:29.000
+from such a biofiltered image that you have recorded, then my recommendation would be just take the green channel that has the highest resolution. Resolution is twice or half the sensor resolution, while actually your red and blue
+
+00:36:29.000 --> 00:36:35.000
+Components would have only a quarter sensor resolution. But ideally
+
+00:36:35.000 --> 00:36:42.000
+for more professional image processing applications where you would use a different camera
+
+00:36:42.000 --> 00:36:48.000
+That maybe has three different sensors, one for red, one for green, one for blue.
+
+00:36:48.000 --> 00:36:56.000
+And then gives you the full resolution for each channel. But that's not the case for consumer cameras
+
+00:36:56.000 --> 00:37:03.000
+Okay, looking at projection. So that is what our cameras do mainly, right? They take 3D
+
+00:37:03.000 --> 00:37:14.000
+And projected to an image. And mathematically, for those of you who have attended a computer graphics course, for example, know already there are different types of projections
+
+00:37:14.000 --> 00:37:19.000
+One type of projection is what we call perspective projection
+
+00:37:19.000 --> 00:37:25.000
+And that is when you have a projection center, that's where your optical center of your camera is
+
+00:37:25.000 --> 00:37:35.000
+And an image plane. Then basically 3D scenery is projected on your image plane in such a way that lines that are
+
+00:37:35.000 --> 00:37:42.000
+parallel in 3D are not necessarily parallel in 2D anymore after projection
+
+00:37:42.000 --> 00:37:50.000
+And that is the case where this property is still the case for what we call autographic projection
+
+00:37:50.000 --> 00:37:57.000
+or parallel projection, so in this case, lines that are parallel in 3D remain parallel in the projection.
+
+00:37:57.000 --> 00:37:59.000
+The reason why cameras work
+
+00:37:59.000 --> 00:38:15.000
+With this projection is because our eyes work also with that projection. Very simple idea. If you look along train tracks, you know the you know these rails are parallel in real world, but they don't appear parallel. They
+
+00:38:15.000 --> 00:38:23.000
+project into or towards a vanishing point, a point where they cross at a far distance.
+
+00:38:23.000 --> 00:38:27.000
+So, question in the chat. What is the relation between
+
+00:38:27.000 --> 00:38:31.000
+optical center and focus point.
+
+00:38:31.000 --> 00:38:41.000
+This point here is basically the center position of your camera. So this is where you can think of. Maybe this is your
+
+00:38:41.000 --> 00:38:43.000
+pinhole
+
+00:38:43.000 --> 00:38:51.000
+Or when you use lenses, this position here, right? This is your optical center of your camera inside the lens.
+
+00:38:51.000 --> 00:39:06.000
+And your focus point, depending on focal length actually is the point that is in focus on your image sensor and your focal plane, basically the distance at which you focus in 3D. Basically, that's a different focal length
+
+00:39:06.000 --> 00:39:08.000
+Right, so you have
+
+00:39:08.000 --> 00:39:11.000
+The distance between your optical center
+
+00:39:11.000 --> 00:39:17.000
+The object you want to see sharp in 3D that can be several meters
+
+00:39:17.000 --> 00:39:28.000
+And then you have this focal length, which is the distance between the optical center and where your image sensor is located, and that is only a few millimeters or a few centimeters in your camera.
+
+00:39:28.000 --> 00:39:35.000
+Okay, so where these things is depend, of course, on the properties of your lens. If you shift this lens further
+
+00:39:35.000 --> 00:39:47.000
+4th and back. Then with that you shift, you increase or decrease the focal length and you also increase and decrease, of course, your focal your distance to your focal plane
+
+00:39:47.000 --> 00:39:51.000
+I hope that answers your question.
+
+00:39:51.000 --> 00:39:55.000
+Okay, so let's stick with projection.
+
+00:39:55.000 --> 00:40:03.000
+Again, here you can see also two CG images that show the different type of projections. Same scenery, same camera
+
+00:40:03.000 --> 00:40:19.000
+position just changing from perspective projection to autographic or parallel projection. You see clearly that lines are not necessarily parallel while they are parallel still here in the autographic projection
+
+00:40:19.000 --> 00:40:35.000
+And in computer vision, we are interested only in this because this is what cameras do. And the question is, how can we mathematically model this? How can we mathematically describe it? And that is what we discussed already. This would be the
+
+00:40:35.000 --> 00:40:48.000
+Trigonomic equation here that we already talked about implements perspective projection. So if you know a 3D point with X, Y, Z coordinates in in your environment.
+
+00:40:48.000 --> 00:40:53.000
+You and you know something about the camera, which in this case is only the focal length
+
+00:40:53.000 --> 00:41:00.000
+Then, you can actually compute where this point is projected on your image plane
+
+00:41:00.000 --> 00:41:05.000
+But of course, there's much more to know about your camera than just the focal length.
+
+00:41:05.000 --> 00:41:19.000
+You might want to know where is your camera located in 3D space? How is it oriented in 3D space? And there might be even more what we call intrinsic parameters, camera internal parameters
+
+00:41:19.000 --> 00:41:30.000
+than the focal length, right? So camera internal parameters is everything that is usually fixed in your camera. The distance between the image plane and the optical center
+
+00:41:30.000 --> 00:41:34.000
+is when you have a fixed focal length, camera is fixed, it's constant.
+
+00:41:34.000 --> 00:41:46.000
+My… the position and orientation of a camera in 3D space can be pretty dynamic, and that's why we distinguish in computer vision between these two types of camera parameters
+
+00:41:46.000 --> 00:41:57.000
+intrinsic, internal parameters like this focal length and extrinsic external parameters like position and orientation of the camera
+
+00:41:57.000 --> 00:42:00.000
+We'll talk about this in a minute in more detail.
+
+00:42:00.000 --> 00:42:06.000
+So this is about how do we mathematically model perspective projection
+
+00:42:06.000 --> 00:42:22.000
+And that is how, right? So you can use these equations for perspective, for modeling perspective projection. And again, this models exactly what a pinhole camera does, even if you use a camera with a lens
+
+00:42:22.000 --> 00:42:31.000
+Yeah, because this projection, no matter if your camera is a pinhole camera or a camera with a lens, would be always the same, at least assuming
+
+00:42:31.000 --> 00:42:36.000
+that your lens camera uses a lens that's really thin
+
+00:42:36.000 --> 00:42:41.000
+So mathematically, no difference. And that is why in computer vision.
+
+00:42:41.000 --> 00:42:52.000
+We use the pinhole model for coming up with a mathematical model that describes cameras. And this is only the projection part
+
+00:42:52.000 --> 00:42:58.000
+Okay, let's look at more camera properties that we might want to consider.
+
+00:42:58.000 --> 00:43:04.000
+So at the moment, the only camera property that we consider is F right? There's nothing else.
+
+00:43:04.000 --> 00:43:07.000
+But there's lots of more things that we can consider.
+
+00:43:07.000 --> 00:43:10.000
+So here is basically our
+
+00:43:10.000 --> 00:43:25.000
+World coordinate system with X, Y, and set vectors. World coordinate system. We assume the camera is located inside the world coordinate system. That means the optical center, the place where your lens or pinhole sits
+
+00:43:25.000 --> 00:43:35.000
+is at the origin, right? 000 coordinates, and that is where your image planners, your camera looks along the set axis in this case.
+
+00:43:35.000 --> 00:43:45.000
+This is where your image plane is and this is your focal length. And remember, same for cameras that use lenses or pinhole cameras
+
+00:43:45.000 --> 00:43:52.000
+your image that you capture is upside down, is flipped. Yeah, that's the way how the projection works in this case.
+
+00:43:52.000 --> 00:43:59.000
+So this is what we have discussed so far, right? So at the moment, we only know this parameter
+
+00:43:59.000 --> 00:44:03.000
+And use only this parameter to describe our camera
+
+00:44:03.000 --> 00:44:06.000
+And the rest is
+
+00:44:06.000 --> 00:44:08.000
+to be assumed
+
+00:44:08.000 --> 00:44:12.000
+or we assume that the camera is aligned with your world
+
+00:44:12.000 --> 00:44:14.000
+coordinate system.
+
+00:44:14.000 --> 00:44:15.000
+Right
+
+00:44:15.000 --> 00:44:24.000
+So if it's too difficult to imagine this upside-down flipping principle, we can also
+
+00:44:24.000 --> 00:44:34.000
+In virtual world, consider that this image plane is in front of the optical center, same distance. So this distance would be f, right?
+
+00:44:34.000 --> 00:44:53.000
+In the other direction. So this image plane is real. This is where our image sensor sits, and this is how the image is really recorded optically. But for mathematical reasons to come up with a better understanding, with a better model, we can also assume this virtual image plane, which doesn't exist
+
+00:44:53.000 --> 00:45:02.000
+In reality, that would be at the same distance F in front of the optical center of your camera. And the only difference is
+
+00:45:02.000 --> 00:45:05.000
+The image is not flipped anymore.
+
+00:45:05.000 --> 00:45:10.000
+A very quick question. There was a question in the chat. What about the z-axis
+
+00:45:10.000 --> 00:45:16.000
+Wait, I need to increase this? What about set axis distance of an object
+
+00:45:16.000 --> 00:45:26.000
+We go further and set what will happen? Yeah, good question. Question for everybody. What happens if this object is just further away
+
+00:45:26.000 --> 00:45:28.000
+What happens to the image?
+
+00:45:28.000 --> 00:45:30.000
+the projection gets smaller
+
+00:45:30.000 --> 00:45:42.000
+Yes, so you can come up with this answer by imagination, or you can come up with this answer by looking at this equation. If that becomes larger
+
+00:45:42.000 --> 00:45:51.000
+Then this must become smaller. It's scaling, right? It's the other way around too. When you come closer, it's upscaling.
+
+00:45:51.000 --> 00:45:57.000
+And by the way, the more interesting question is, what happens when we change F
+
+00:45:57.000 --> 00:46:09.000
+When we make F smaller, we upscale. When we make it larger, we downscale. You can come up with this by imagination again, or you can come up with this by looking at this equation.
+
+00:46:09.000 --> 00:46:19.000
+So if this factor is larger, then we magnify the image. So the projection stays the same, but we either magnify
+
+00:46:19.000 --> 00:46:25.000
+The upscal or downscale. We make the image, the projection larger or smaller
+
+00:46:25.000 --> 00:46:31.000
+Right? This is still simple trigonometry here.
+
+00:46:31.000 --> 00:46:40.000
+So far, so clear, right? Okay, now we add a couple of more parameters because we do not we no longer want to assume
+
+00:46:40.000 --> 00:46:49.000
+There's a couple of more things that I have, a couple of naming conventions that we do in optics before we add more parameters.
+
+00:46:49.000 --> 00:46:52.000
+The axis
+
+00:46:52.000 --> 00:47:07.000
+that goes through all of your optical components in your camera and is perpendicular to all optical components called principal access. So let's say one component of your camera is the sensor.
+
+00:47:07.000 --> 00:47:10.000
+And a lens. So two things.
+
+00:47:10.000 --> 00:47:21.000
+And that axis that goes through all of these optical components and is always perpendicular to the plane where your optical components sit
+
+00:47:21.000 --> 00:47:25.000
+is called optical access or principal access.
+
+00:47:25.000 --> 00:47:34.000
+And if you take your camera center, your pinhole, remember the center of the lens, this thing here
+
+00:47:34.000 --> 00:47:44.000
+And you project it onto your image plane, you find out where at which xy coordinates in your image is this point located
+
+00:47:44.000 --> 00:47:48.000
+This point has also a special name, it's called principal point.
+
+00:47:48.000 --> 00:47:57.000
+Okay, now you might ask yourself, why does this point have a special name? It should be always in the center of your image.
+
+00:47:57.000 --> 00:48:01.000
+That is, in theory the case. But if you consider
+
+00:48:01.000 --> 00:48:07.000
+You might have small manufacturing misalignments between your optical components, so your
+
+00:48:07.000 --> 00:48:16.000
+your sensor and your lens is not perfectly aligned on the principal axis, then also your principal point is not in the center.
+
+00:48:16.000 --> 00:48:24.000
+And this is something we need to know about your camera. We need to know where exactly is that principal point
+
+00:48:24.000 --> 00:48:30.000
+You know, no camera is perfectly assembled or aligned, no optics is perfect, no lens is perfect.
+
+00:48:30.000 --> 00:48:40.000
+And that is why we need to find out these parameters. And one part of camera calibration, this is the procedure to
+
+00:48:40.000 --> 00:48:43.000
+To get these parameters of a camera
+
+00:48:43.000 --> 00:48:47.000
+is to determine this parameter f
+
+00:48:47.000 --> 00:48:54.000
+And also the principal point. The principal point in form of the X and Y coordinates
+
+00:48:54.000 --> 00:49:00.000
+of your optical center being projected on the image plane. So now you know already three
+
+00:49:00.000 --> 00:49:06.000
+Intrinsic parameters that are important to know for doing computer vision
+
+00:49:06.000 --> 00:49:17.000
+F and the XY components of the principal point, and all of them are intrinsic right? If you don't change your optics, they would be constant.
+
+00:49:17.000 --> 00:49:29.000
+And again, this is important to know. These parameters are important to know for doing correct image processing. If you don't know this, you will never correctly estimate correct 3D
+
+00:49:29.000 --> 00:49:37.000
+from stereoscopic images. So if you have two cameras that record stereo and you want to get 3D, if you don't notice, you will fail
+
+00:49:37.000 --> 00:49:44.000
+And that is why we talk about this, and I will explain you in a minute how to get this, actually.
+
+00:49:44.000 --> 00:49:49.000
+How to get these parameters. But let's continue with perspective projection
+
+00:49:49.000 --> 00:49:59.000
+Quickly, this is just repeating things with different images over and over. Same equations that I showed you before perspective projection equations
+
+00:49:59.000 --> 00:50:11.000
+And again, you get the projection in XY coordinates by knowing the X, Y, and z components of the 3D point, and in this case, the focal length
+
+00:50:11.000 --> 00:50:14.000
+Assuming that the principal point is really perfectly in the center.
+
+00:50:14.000 --> 00:50:17.000
+So, Rick, can I ask a question about that?
+
+00:50:17.000 --> 00:50:31.000
+So if I imagine it, if you have an x and y offset, that is just an approximation of the error, I mean, probably also do it in angles, right?
+
+00:50:31.000 --> 00:50:37.000
+That question, I didn't understand.
+
+00:50:37.000 --> 00:50:41.000
+Yes, yes. So.
+
+00:50:41.000 --> 00:50:42.000
+Yeah, yes, of course.
+
+00:50:42.000 --> 00:50:45.000
+The lens could be off in the X or the y-axis, but there's also deviation in angle, for example. So X and Y is an approximation of the error rate.
+
+00:50:45.000 --> 00:50:48.000
+No, we are not at the end of the class yet.
+
+00:50:48.000 --> 00:50:49.000
+Okay, sorry.
+
+00:50:49.000 --> 00:50:58.000
+Okay? There is more intrinsic parameters. You're right when you think about this principal point projection, this is your sensor, this is your lens
+
+00:50:58.000 --> 00:51:13.000
+And this is your optical access, and let's say everything is fine. Then this principal point should project exactly to the center. and this Xy offset we can only model if either your lens is shifted or your sensor is shifted
+
+00:51:13.000 --> 00:51:26.000
+You're right. But as soon as I get tilt in both angle, right? That is not done. It's not. You cannot compute this by just the shift in x and y.
+
+00:51:26.000 --> 00:51:36.000
+And that's why you have actually more than these three intrinsic parameters. For example, we do know we need to calibrate the so-called SKU angle
+
+00:51:36.000 --> 00:51:46.000
+That's actually the relative angle between your sensor and your lens. And once you know this, you can consider also misalignment because of angle
+
+00:51:46.000 --> 00:51:52.000
+But I don't want to make it mathematically too complicated. Like, in a previous version of
+
+00:51:52.000 --> 00:52:04.000
+This class, we did talk about all the math, and then it was a bit too complicated. I leave it a bit abstract here. I think you need to understand the point and the principle
+
+00:52:04.000 --> 00:52:13.000
+But when it comes to camera calibration, you have to actually see what kind of parameters which calibration method actually
+
+00:52:13.000 --> 00:52:29.000
+computes and which calibration parameters you need. I don't want to go too much into the detail, but the main message here is there is more than only these 3 intrinsic parameters that you need to calibrate, and one will actually consider
+
+00:52:29.000 --> 00:52:31.000
+angle offset as well
+
+00:52:31.000 --> 00:52:43.000
+Professor, sorry I also have a question about something you previously explained. So, it's about the image. You said that we… when we capture the object on the image, it's flipped
+
+00:52:43.000 --> 00:52:49.000
+Initially, so it's upside down. Is there some sort of algorithm that flips it back? Or is it not necessary? Maybe I don't understand.
+
+00:52:49.000 --> 00:53:07.000
+It's not necessary. So this flipping is an optical effect, right? So if you have a pinhole and you optically, you know, this point here reflects light through the pinhole and will appear here and this point will appear here. So it's an optical effect
+
+00:53:07.000 --> 00:53:22.000
+Even in your camera, when you replace the Spire lens, and if you look at your camera sensor, the image will be flipped. This is how it's recorded optically. I guess your phone flips it the other way around so that you can see it straight.
+
+00:53:22.000 --> 00:53:29.000
+But this is what happens optically. And this is what is of interest for us. I showed you only this
+
+00:53:29.000 --> 00:53:46.000
+Because you could get the same image unflipped when your image plane is here, but this is not where your image plane really is in the camera. Your image plane is, of course, behind the lens and not in front of the lens. But mathematically, if you use this equation here
+
+00:53:46.000 --> 00:53:58.000
+Yeah, it depends on if F is positive or negative, right? So you either get a flipped image or an unflipped image. So what you need to change in this equation if you want to either compute
+
+00:53:58.000 --> 00:54:07.000
+This projection
+
+00:54:07.000 --> 00:54:08.000
+Okay.
+
+00:54:08.000 --> 00:54:10.000
+Oh, this projection, or this projection, all you need to do is, you either use plus or minus F, and then the image is mathematically flipped
+
+00:54:10.000 --> 00:54:12.000
+Okay, I understand. Thank you.
+
+00:54:12.000 --> 00:54:14.000
+You're welcome.
+
+00:54:14.000 --> 00:54:16.000
+Okay.
+
+00:54:16.000 --> 00:54:21.000
+So, yeah, this is a bit
+
+00:54:21.000 --> 00:54:30.000
+Yeah, maybe a bit more abstract, but those of you who attended the computer graphics course also have heard about homogeneous coordinates
+
+00:54:30.000 --> 00:54:34.000
+This is a little trick that we need to apply in mathematics
+
+00:54:34.000 --> 00:54:37.000
+When it comes to transformation. So
+
+00:54:37.000 --> 00:54:53.000
+What we want to do is for dealing with transformations, and we need obviously what we are talking about here is a transformation, right? I tell you how to transform the coordinates of a 3D point into the coordinates of a 2D point. So this is a transformation from
+
+00:54:53.000 --> 00:55:02.000
+to 2D. And because it goes down one domain, there must be projection, and the projection we use is perspective projection
+
+00:55:02.000 --> 00:55:17.000
+And the question is, what is the mathematical tool to describe these transformations? And you might remember from your math class at school, we use matrices to do this, at least when the transformations are linear, right? So you can use matrices
+
+00:55:17.000 --> 00:55:23.000
+That if I multiply a matrix to a vector that describes a 3D point
+
+00:55:23.000 --> 00:55:35.000
+I get a vector that describes the corresponding 2D point, and the way we do, we mathematically model this transformation is using matrix vector multiplication.
+
+00:55:35.000 --> 00:55:40.000
+So in 2D, let's say our coordinates are 2D
+
+00:55:40.000 --> 00:55:48.000
+And we want to transform a 2D point into another 2D point so we can rotate the point or translate it or scale it
+
+00:55:48.000 --> 00:55:52.000
+Then the matrix that we would need
+
+00:55:52.000 --> 00:56:07.000
+would be two by two, right? So if you have a 2 by 2 matrix and multiply it on a two vector, I get a 2 vector, and that is actually the transformed vector. That is true for all transformations, rotation, scaling, and so on, except for one
+
+00:56:07.000 --> 00:56:12.000
+And that is translation. As soon as you want to translate a point
+
+00:56:12.000 --> 00:56:24.000
+You cannot do this in 2D space with a 2 by 2 matrix. You need a 2 by 3 matrix, because the translation component is the last column in your transformation matrix.
+
+00:56:24.000 --> 00:56:36.000
+But to multiply a vector with a 2 by 3 matrix, you need to extend the vector from two vector to three vector, otherwise you cannot do that transformation.
+
+00:56:36.000 --> 00:56:51.000
+And that is the difference between what we call heterogeneous image coordinates and homogeneous image coordinates. The difference is only you upscale these factors by one coefficient, which is constant one
+
+00:56:51.000 --> 00:56:57.000
+To be able to multiply this vector to a 2 by 3 matrix to include
+
+00:56:57.000 --> 00:56:58.000
+transformation
+
+00:56:58.000 --> 00:57:02.000
+With the matrix vector multiplication as well.
+
+00:57:02.000 --> 00:57:12.000
+So this is in 2D, and in 3D is exactly the same thing, except that when you want to transform a 3D point to another 3D point, including translation
+
+00:57:12.000 --> 00:57:17.000
+Then you have to upscale the heterogeneous
+
+00:57:17.000 --> 00:57:30.000
+3D or 3 vector to homogeneous 4 vector. You basically add this constant coefficient, and then you can actually apply this vector to a 3 by 4 matrix
+
+00:57:30.000 --> 00:57:41.000
+to transform 3D points, including translation. So the problem is translation, yeah? So if you want to include this in your transformation portfolio
+
+00:57:41.000 --> 00:57:53.000
+You need always like two by three matrices here or three by four matrices here, and to be compatible with your vector, you have to increase your vector by one dimension
+
+00:57:53.000 --> 00:58:01.000
+So this is, basically the step to go from heterogeneous to homogeneous coordinates. You always
+
+00:58:01.000 --> 00:58:06.000
+Extend your vector by one coefficient, and that is always constant one
+
+00:58:06.000 --> 00:58:15.000
+The other way around, after you have carried out your transformation, after you transform this vector
+
+00:58:15.000 --> 00:58:26.000
+To go back to 2D, you have to do the following thing. You have to take the homogeneous coordinate after transformation, which is no longer one anymore, can be after transformation some other value.
+
+00:58:26.000 --> 00:58:41.000
+And you have to divide, basically, the other coefficients by this homogeneous coordinate. And that gives you the correct 2D coordinates. So this is the way to go from heterogeneous to homogeneous coordinates, just an extension by constant coefficient
+
+00:58:41.000 --> 00:58:54.000
+And this is the other way around, and those of you who attended the computer graphics lecture know that this is called perspective division or using the homogeneous coordinate
+
+00:58:54.000 --> 00:59:10.000
+So there's a question, isn't it inefficient to replace vector addition with matrix multiplication? No, it's actually very, very efficient. So the reason why it's efficient is if you think about many transformations
+
+00:59:10.000 --> 00:59:21.000
+Right? Not only translations and rotation scaling, but you want to transform your point as in form of a complicated composite
+
+00:59:21.000 --> 00:59:30.000
+transformation, like you want to rotate your point first, then translate it, scale it, translate it, rotate. So these kind of steps
+
+00:59:30.000 --> 00:59:35.000
+Then you can do them sequentially, like you suggest, Asuka
+
+00:59:35.000 --> 00:59:46.000
+It takes some time. You can count the number of multiplications and additions that you have to carry out, or you can compute one composite matrix from all of this
+
+00:59:46.000 --> 00:59:56.000
+Basically, one matrix that contains all of these transformations in one matrix, and then apply that matrix to one million of points for translation. That's much more efficient
+
+00:59:56.000 --> 01:00:07.000
+And that is why we actually describe transformations in form of matrices and matrix vector multiplications because it's seriously more efficient.
+
+01:00:07.000 --> 01:00:10.000
+Okay, so
+
+01:00:10.000 --> 01:00:24.000
+As I said, we use matrices to describe transformations. and the goal is to go again from our 3D points to 2D points. But keep in mind they are homogeneous now right for the reason that I explained
+
+01:00:24.000 --> 01:00:34.000
+And what we need to describe your camera is actually those coefficients in the matrix, because that is what you don't know, right?
+
+01:00:34.000 --> 01:00:41.000
+Depending on the intrinsic parameter of your camera, your focal length, your principal point, your school angle
+
+01:00:41.000 --> 01:00:52.000
+And also, depending on the extrinsic parameters, where is your camera located and how is it rotated in space? Maybe not in the world coordinate system origin anymore, right? Depending on this.
+
+01:00:52.000 --> 01:00:55.000
+These parameters change
+
+01:00:55.000 --> 01:01:05.000
+So the goal of camera calibration is to get these parameters. So we need to compute them somehow. And once we know them, we can obviously very easily
+
+01:01:05.000 --> 01:01:12.000
+do this mapping from 3D to 2D, and later on we can also do the mapping from 2D to 3D.
+
+01:01:12.000 --> 01:01:15.000
+But we need these coefficients
+
+01:01:15.000 --> 01:01:30.000
+Okay, so we talked about perspective projection already and the only coefficient is this intrinsic parameter f so far. How do we do this now with matrices? How do we map these two equations into matrix vector multiplication
+
+01:01:30.000 --> 01:01:35.000
+Well, that's the coefficients we need, right? F would be here in the diagonal
+
+01:01:35.000 --> 01:01:42.000
+And if you just multiply this matrix by this vector, you end up with this
+
+01:01:42.000 --> 01:01:56.000
+And I told you already to go from homogeneous to heterogeneous again. We have to divide now these coefficients by the homogeneous coordinate, and then we end up exactly what we got here in this equation. So this can be done with
+
+01:01:56.000 --> 01:02:00.000
+With metrics vector multiplication.
+
+01:02:00.000 --> 01:02:15.000
+No, actually W in this case is the result that you get by carrying out this matrix vector multiplication. So it's a value, and that depends on, of course, the coefficients in the matrix and the coefficients in your vector
+
+01:02:15.000 --> 01:02:22.000
+So it's a value. It's not constant anymore. And in computer graphics, we call this homogeneous coordinate
+
+01:02:22.000 --> 01:02:25.000
+But you have to carry out the division
+
+01:02:25.000 --> 01:02:35.000
+After projection, so in this example, actually W equals set, right? But only in this particular example
+
+01:02:35.000 --> 01:02:42.000
+And then if you divide by W, actually we divide by z and that is what we actually want to implement this perspective projection.
+
+01:02:42.000 --> 01:02:50.000
+But of course, that example that I showed you here is still a simple example. It only considers
+
+01:02:50.000 --> 01:02:54.000
+that we know the focal length of the camera, and the rest of the camera
+
+01:02:54.000 --> 01:03:01.000
+is still fixed, right? The camera must be located at the origin of the world coordinate system. It must look along the set axis
+
+01:03:01.000 --> 01:03:02.000
+It
+
+01:03:02.000 --> 01:03:16.000
+Sorry, may I ask a question on this? Why do we need the W if we actually… our aim is to map the 3D to the 2D, which means I would expect to see a vector with just 2 elements x and y on the left side of the equation
+
+01:03:16.000 --> 01:03:17.000
+So, what is the purpose
+
+01:03:17.000 --> 01:03:26.000
+Yeah, because we need to implement a division by set, for example, right? And you cannot implement a division with a matrix vector multiplication.
+
+01:03:26.000 --> 01:03:33.000
+So after the matrix vector multiplication, you get this, and this particular example with this matrix
+
+01:03:33.000 --> 01:03:49.000
+W equals set, right? And then we have to do the step from heterogeneous from homogeneous to heterogeneous coordinates that I explained to you before. We have to take the homogeneous coordinate W equals set in this example
+
+01:03:49.000 --> 01:03:50.000
+and divide
+
+01:03:50.000 --> 01:03:55.000
+And only this division gives us the correct results
+
+01:03:55.000 --> 01:04:01.000
+So the reason why we need this is we cannot implement a division with the matrix vector multiplication.
+
+01:04:01.000 --> 01:04:11.000
+So in other words, can I imagine that this mapping operation on the right-hand side with the matrix times the vector
+
+01:04:11.000 --> 01:04:15.000
+expanded by the unit.
+
+01:04:15.000 --> 01:04:22.000
+Does it mean that we get the result of a vector with three elements
+
+01:04:22.000 --> 01:04:23.000
+Yes, exactly.
+
+01:04:23.000 --> 01:04:32.000
+And that the three elements is because through the device, we get a sort of like distortion of the
+
+01:04:32.000 --> 01:04:33.000
+No.
+
+01:04:33.000 --> 01:04:43.000
+true world that is the result of the of the characteristics of the device, and then we need to adjust it to the two
+
+01:04:43.000 --> 01:04:44.000
+Yes, it will get 331. That's
+
+01:04:44.000 --> 01:04:53.000
+No, no, no, no, no, it's just a 3x4 matrix. And if you multiply a 3x4 matrix by a 4 vector, you get a 3 vector. But the X and Y components now of this three vector are not correct. This is what we need
+
+01:04:53.000 --> 01:05:02.000
+And this is what we get. To get this, we have to divide by z. And the set value is in the homogeneous coordinate. That is where it's stored.
+
+01:05:02.000 --> 01:05:10.000
+So you have to do this division that I explained to you before. You get this this thing which equals this in this example.
+
+01:05:10.000 --> 01:05:19.000
+And you have to divide the x and y components after matrix multiplication by the homogeneous coordinate, and then you will see in this example, you get the correct results.
+
+01:05:19.000 --> 01:05:30.000
+Yeah, you cannot
+
+01:05:30.000 --> 01:05:31.000
+You need… no.
+
+01:05:31.000 --> 01:05:33.000
+Yes, but then I need to somehow not consider any longer the Z because actually my goal is to map the 3D to the 2d right? So actually the F times X f times Y is what I'm interested
+
+01:05:33.000 --> 01:05:50.000
+No, this is wrong. This is the perspective projection equation you need to consider set. The distance of the object matters. We talked about this. If it's further or closer, scales the image. So set matters, we need to divide by set
+
+01:05:50.000 --> 01:05:52.000
+This alone is incorrect
+
+01:05:52.000 --> 01:06:07.000
+And the set is stored in the third component, and because I cannot do division with the matrix vector multiplication, I have to do this with the homogeneous or with the division by the homogeneous coordinate.
+
+01:06:07.000 --> 01:06:21.000
+Yeah, so this result after you have divided by set gives you the correct coordinates in 2D. You need to know the set coordinate of the 3D point
+
+01:06:21.000 --> 01:06:37.000
+Okay, I hope it makes clear, otherwise we have to talk offline to explain it in more detail, but I need to run for a talk in 20 minutes, so I have to maybe go on and finish the lecture before. So if you still don't understand, maybe
+
+01:06:37.000 --> 01:06:39.000
+You contact me and I explain it later on again
+
+01:06:39.000 --> 01:06:40.000
+Thank you.
+
+01:06:40.000 --> 01:06:42.000
+You're welcome.
+
+01:06:42.000 --> 01:06:57.000
+So this is an example for knowing only the focal length f, right? And of course, that focal length would be the same factor in, you know, the X and in the y direction, but that doesn't have to be the case. It can be different factors for
+
+01:06:57.000 --> 01:07:12.000
+X and Y direction, and if you want that, you could extend your camera model by not using the same coefficient at these two places, but there could be two different factors, two different focal length factors for the horizontal and the vertical direction, A and B
+
+01:07:12.000 --> 01:07:30.000
+So this would be a simple extension to our still simple camera model. It would now contain two instead of one intrinsic parameter inside this matrix A and B instead of F
+
+01:07:30.000 --> 01:07:40.000
+But of course, we can also consider the pose of the camera. So what happens when this is my 3D point, this is my world coordinate system
+
+01:07:40.000 --> 01:07:46.000
+Camera was located before here and looked along the set axis, but now the camera is located here.
+
+01:07:46.000 --> 01:07:56.000
+It has a different alignment, and it has a different position relative to the world coordinate system. So we need to consider this. In this example
+
+01:07:56.000 --> 01:08:12.000
+For simplicity, we only consider a translation, so the camera is translated out of the world coordinate system to some other 3D position, so this vector T is a 3D vector, a 3D translation
+
+01:08:12.000 --> 01:08:18.000
+So if this is my point in 3D space and basically
+
+01:08:18.000 --> 01:08:24.000
+This here is the vector from the new camera position to where this point is
+
+01:08:24.000 --> 01:08:26.000
+PC
+
+01:08:26.000 --> 01:08:35.000
+And this is the translation vector T. Then actually there is a relationship and this is the, you know, when the camera would be in the
+
+01:08:35.000 --> 01:08:47.000
+would be located in the world coordinate system, that would be the vector that I would need to consider when the camera looks at this point, when it's inside the world coordinate system, as it was all the time before.
+
+01:08:47.000 --> 01:08:57.000
+So there's a relationship between these three vectors, between what it saw before when the camera is here, and what it sees now when the camera is here
+
+01:08:57.000 --> 01:09:08.000
+and that translation vector. And that relationship is simply a translation in 3D space, right? So Pc equals Pw minus T.
+
+01:09:08.000 --> 01:09:18.000
+That is how we can consider the fact that or how the projection model can be updated for the fact that the camera is not
+
+01:09:18.000 --> 01:09:28.000
+positioned in the word coordinate center, but has its own camera coordinate systems. But this only considers the translation
+
+01:09:28.000 --> 01:09:38.000
+If your camera is also rotated, right, it has even not the same alignment as the world coordinate system, we must consider not only a translation
+
+01:09:38.000 --> 01:09:50.000
+but also a rotation component. So R is the rotation matrix that describes the relative rotation of your camera compared to the world coordinate system
+
+01:09:50.000 --> 01:10:05.000
+So if I know these parameters, the translation parameter of the camera and the rotation parameter of the camera, I can come up with an extended camera model that computes where does a 3D point
+
+01:10:05.000 --> 01:10:09.000
+project into the camera on the image plane to a 2D coordinate.
+
+01:10:09.000 --> 01:10:16.000
+And these parameters here, because they are not constant, they have nothing to do with the camera internals
+
+01:10:16.000 --> 01:10:20.000
+are called extrinsic camera parameters.
+
+01:10:20.000 --> 01:10:23.000
+So let's put this together
+
+01:10:23.000 --> 01:10:39.000
+In form of a matrix vector multiplication again. So I told you the goal is we have a 3D point in space with X, Y, Z components need to be extended to a 4D vector being homogeneous for the reason I explained before
+
+01:10:39.000 --> 01:10:49.000
+Then we need a matrix with some coefficients that if I apply this matrix to this body vector, I get a three vector
+
+01:10:49.000 --> 01:11:01.000
+With the homogeneous coordinate that I need to use as a divisor, I need to divide, basically, the XY components by W to get the correct 2D projection.
+
+01:11:01.000 --> 01:11:04.000
+And now you can actually see
+
+01:11:04.000 --> 01:11:08.000
+how this matrix, which is a 3 by 4 matrix, right?
+
+01:11:08.000 --> 01:11:12.000
+How this 3 by 4 matrix is composed
+
+01:11:12.000 --> 01:11:27.000
+So one part is that matrix that we talked about before, that 3 by 3 matrix, which contains the intrinsic parameters. And for our simple explanation here, we leave it with these two scaling factors
+
+01:11:27.000 --> 01:11:30.000
+as intrinsic parameters
+
+01:11:30.000 --> 01:11:44.000
+And then we have rotation matrix that considers the rotation of the camera in your world coordinate system, which is also 3 by 3. So a rotation in 3D can be described with the 3 by 3 matrix.
+
+01:11:44.000 --> 01:11:50.000
+And then, for considering the translation, we need a 3 by 4 matrix
+
+01:11:50.000 --> 01:11:58.000
+Where the 3 by 3 part here is simply the identity matrix, so it's actually 11 in the diagonal, 000 everywhere else.
+
+01:11:58.000 --> 01:12:04.000
+And that's being extended by the translation vector in the last column
+
+01:12:04.000 --> 01:12:21.000
+And then, if you multiply these three matrices together, you end up with one 3 by 4 matrix that does all of these transformation at once, with one matrix vector multiplication. So you can take this matrix multiply it on this vector
+
+01:12:21.000 --> 01:12:27.000
+Get this, and then you have to do the homogeneous division to compute the correct
+
+01:12:27.000 --> 01:12:29.000
+2D coordinates
+
+01:12:29.000 --> 01:12:37.000
+So principal point and school angle would still be part of the… yeah, that would be part of this matrix, as I mentioned here
+
+01:12:37.000 --> 01:12:39.000
+Please note there's more
+
+01:12:39.000 --> 01:12:46.000
+Intrinsic parameters than just the focal length. So these are other intrinsic parameters that we ignored here for simplicity
+
+01:12:46.000 --> 01:13:00.000
+But all of these intrinsic parameters would be encoded in this intrinsic matrix K in this 3 by 3. This is only the rotation of the camera, this is only the translation of the camera.
+
+01:13:00.000 --> 01:13:13.000
+So this is the mathematics. And this is basically a very simple camera model, the simplest camera model that you can assume. It's basically a mathematical description that describes what your camera does
+
+01:13:13.000 --> 01:13:24.000
+And it ignores a lot of things. For example, it still ignores what your camera, what your lens does in terms of distortion, right? So when you capture
+
+01:13:24.000 --> 01:13:32.000
+An image of your environment through a real lens and not to theoretically infinite thin lens
+
+01:13:32.000 --> 01:13:43.000
+Then you end up with distortion, and that means this projection here, these coordinates are not right because of optical distortion, there are some at some other places.
+
+01:13:43.000 --> 01:14:02.000
+Of course, you can come up in computer vision with significantly more complicated models than this one here, which also consider radial distortion of lens lenses, for example. But then our mathematics will no longer be linear anymore. This is simple linear equations, right?
+
+01:14:02.000 --> 01:14:14.000
+But it would become non-linear because the lens distortion is already a nonlinear function. I don't want to go into this details here because it's a bit more heavy math
+
+01:14:14.000 --> 01:14:22.000
+But you should understand that in computer vision, we have 3D, we have models, mathematical models that describe
+
+01:14:22.000 --> 01:14:31.000
+The imaging process of your camera. And to know these models, or to know the parameters of these models, the coefficients in these matrices
+
+01:14:31.000 --> 01:14:33.000
+is essential.
+
+01:14:33.000 --> 01:14:44.000
+for computer vision, because if you try to do some computations with pixel coordinates and images and want to, for example, relate them to other images
+
+01:14:44.000 --> 01:14:54.000
+And coordinates or want to relate them to 3D coordinates in space, you need to know what you're how your camera actually recorded the environment.
+
+01:14:54.000 --> 01:15:02.000
+And this is a little exercise for you if you want to do this, very simple. If you take your cell phone or any other camera and you want to calibrate
+
+01:15:02.000 --> 01:15:04.000
+your camera, you want to
+
+01:15:04.000 --> 01:15:17.000
+using calibration routine, you want to determine these parameters. You can do this in OpenCV. There's a good web page here that explains which OpenCV function is actually only one
+
+01:15:17.000 --> 01:15:32.000
+You can use to determine these parameters. And the way it works is you have to print out such a checkerboard on a piece of paper, you have to know how big the checkers are, and then you record multiple images from different perspectives
+
+01:15:32.000 --> 01:15:44.000
+And pass these images into this function. And what this function gives you is all of these parameters, including the lens distortion parameters, so that you can play around with
+
+01:15:44.000 --> 01:15:54.000
+It's very simple and that already helps you to understand and to practically do camera calibration
+
+01:15:54.000 --> 01:16:04.000
+Okay, so what do we need all of this for? Again, when we talk about 3D vision, we need to know these things to, for example, go the other way around.
+
+01:16:04.000 --> 01:16:09.000
+So we start with 2D images, maybe one, maybe 2, maybe multiple.
+
+01:16:09.000 --> 01:16:13.000
+Then try to estimate 3D from it.
+
+01:16:13.000 --> 01:16:27.000
+That is not possible unless you use more sophisticated machine learning models to do without these camera parameters. So machine learning model would internally estimate this by learning, right? But if you try to
+
+01:16:27.000 --> 01:16:30.000
+do this with mathematical model
+
+01:16:30.000 --> 01:16:34.000
+You would need to know those camera parameters.
+
+01:16:34.000 --> 01:16:42.000
+And to go from 2D to 3D is not so easy. So especially when you have only a single image
+
+01:16:42.000 --> 01:16:59.000
+Then it should be clear that a single image can be the result of very different 3D projections, right? So you see very different shapes here, all projected to 2D, giving you always the same image. So going from 2D to 3
+
+01:16:59.000 --> 01:17:05.000
+It's not a straightforward way, because you have all sorts of solutions in 3D
+
+01:17:05.000 --> 01:17:15.000
+You have to make sure that you get the right one. So you either use a bit more information than a single image, like multiple images from the same scenery
+
+01:17:15.000 --> 01:17:30.000
+Or you use the background that a neural network has learned about 3D objects. Then you can also try to do this from a single image. And that is what we are going to learn in this course.
+
+01:17:30.000 --> 01:17:33.000
+So besides the optics
+
+01:17:33.000 --> 01:17:41.000
+of your camera, the sensor part of your camera, all the problems that are related with the sensor, and you know how to calibrate your sensor now a bit
+
+01:17:41.000 --> 01:17:45.000
+We also do image processing in in computer vision.
+
+01:17:45.000 --> 01:17:56.000
+And the question is, which pixel information in an image is really important for scene understanding? And obviously, not every pixel is equally important
+
+01:17:56.000 --> 01:18:01.000
+If you look at this region here, where every pixel has pretty much the same color
+
+01:18:01.000 --> 01:18:03.000
+There's not much information
+
+01:18:03.000 --> 01:18:18.000
+Most of the information you get at those edges where you get a steep gradient from one color to another color. So gradients are actually important also for deep learning architectures that learn
+
+01:18:18.000 --> 01:18:23.000
+how to interpret images, because they will learn
+
+01:18:23.000 --> 01:18:27.000
+information from, for example, gradient information.
+
+01:18:27.000 --> 01:18:38.000
+So the way you can calculate gradient is you take your image and compute, for example, piecewise pairwise differences between pixel pairs
+
+01:18:38.000 --> 01:18:54.000
+In horizontal or vertical direction. You basically compute the difference in gradient in intensities from pixel neighbor to pixel neighbor. That is, you can do for the horizontal direction this way, and for the vertical direction
+
+01:18:54.000 --> 01:18:57.000
+And that means for one pixel
+
+01:18:57.000 --> 01:19:04.000
+You get two components that you can compute, the horizontal gradient. So how much does
+
+01:19:04.000 --> 01:19:09.000
+you know, at that pixel, your intensity increase if I go one pixel to the right.
+
+01:19:09.000 --> 01:19:19.000
+And I can also look at the same information in the vertical direction. How much does your pixel intensity increase or decrease if I go one step
+
+01:19:19.000 --> 01:19:21.000
+downwards, for example
+
+01:19:21.000 --> 01:19:35.000
+So every pixel has now two values, actually a vector, right? These two coefficients represent a gradient vector, gives you the information about the gradient and horizontal and vertical direction
+
+01:19:35.000 --> 01:19:40.000
+And in classical computer vision, of course, this is something that a neural network really learns
+
+01:19:40.000 --> 01:19:43.000
+But if you want to use mathematics
+
+01:19:43.000 --> 01:19:52.000
+It's actually called Laplacian operator. Then you can use this vector information per pixel
+
+01:19:52.000 --> 01:19:57.000
+To do some computations, to apply some computations to get a bit more information.
+
+01:19:57.000 --> 01:20:11.000
+For example, you can take the absolute value of these two coefficients, and that tells you how strong is your edge. Is it a, you know, a steep gradient in both directions or not
+
+01:20:11.000 --> 01:20:28.000
+So those pixels here would have a very low value, but if you look at an edge, you would get a really strong value. And you can even find out what is the orientation of the edge. Is the edge orient like this or is it oriented like this or like this? You can get the angle
+
+01:20:28.000 --> 01:20:38.000
+By doing this computation, right? Only by combining the gradient information. You can even compute the normal vector. So basically the vector that's perpendicular to edge
+
+01:20:38.000 --> 01:20:53.000
+using this. So this is all possible using math, simple signal processing and math. But these things is what a neural network actually learns intrinsically when you actually train it on classification. For example.
+
+01:20:53.000 --> 01:20:55.000
+look at this later.
+
+01:20:55.000 --> 01:21:00.000
+The reason why I show you gradients
+
+01:21:00.000 --> 01:21:13.000
+gradients, when you apply this to images, is what you are left with is edges, right? You actually see the edges in the image, and you filter out, you void out those pixels that have no steep gradient
+
+01:21:13.000 --> 01:21:25.000
+Where you have uniform regions is that I would like to show you at the end of this class, basically a very different camera concept that is very different from
+
+01:21:25.000 --> 01:21:28.000
+Those frame cameras that we discussed so far
+
+01:21:28.000 --> 01:21:31.000
+And these kind of cameras
+
+01:21:31.000 --> 01:21:40.000
+Based on basically how our visual perception system
+
+01:21:40.000 --> 01:21:51.000
+Works, right? Because our visual perception system actually does not work exactly like what a camera does in terms of recording. So how do we humans
+
+01:21:51.000 --> 01:22:00.000
+sense light and perceive it and process it, and from a very, you know, broad perspective, we have our eyes
+
+01:22:00.000 --> 01:22:12.000
+There's some optical components in our eyes, like a lens, right? We have basically a convex lens here that can change shape to adjust focus, right?
+
+01:22:12.000 --> 01:22:23.000
+And we have a focal length, just like a camera, except that our image sensor is not planar, but curved. And that is a good idea because when you have a planar image sensor
+
+01:22:23.000 --> 01:22:31.000
+When you capture light from all different directions, actually, you end up with defocus in the periphery
+
+01:22:31.000 --> 01:22:39.000
+Maybe the defocus is sometimes very little because your field of view is very small, but actually it would be much better to have a curved
+
+01:22:39.000 --> 01:22:47.000
+image sensor, then actually every single projected light rate would be in focus, and that is what our eyes actually do.
+
+01:22:47.000 --> 01:22:55.000
+So our retina is curved, and that is where we project where this lens projects the image
+
+01:22:55.000 --> 01:23:05.000
+On the retina, we have photoreceptors that's like the pixels on the sensors of our camera, and there are different types of photoreceptors, rods and cones
+
+01:23:05.000 --> 01:23:11.000
+The roads are sensitive to brightness and the cones are sensitive to color.
+
+01:23:11.000 --> 01:23:26.000
+And actually they make the measurement of brightness. So actually you can think of getting some sort of image projected on the retina, which is forwarded to our visual cortex in the brain for scene understanding. So this is the simple
+
+01:23:26.000 --> 01:23:28.000
+way of thinking about it
+
+01:23:28.000 --> 01:23:37.000
+It's not that simple, right? So in computer vision, we are interested in mimicking this, right? You want to implement machine learning methods that
+
+01:23:37.000 --> 01:23:41.000
+you know, understand this information
+
+01:23:41.000 --> 01:23:43.000
+Just like our brain does.
+
+01:23:43.000 --> 01:23:55.000
+But from a sensing point of view, what our eyes do is fundamentally different to what we get from normal cameras. And I would like we have to dig a little bit deeper here
+
+01:23:55.000 --> 01:24:00.000
+If you… if you take a look at what happens on the retina before the
+
+01:24:00.000 --> 01:24:06.000
+The information that leaves your retina in the eyes goes to your brain
+
+01:24:06.000 --> 01:24:21.000
+Actually, you have these red rods and cones here at the upper layer. This is where light hits your retina and where the photoreceptors convert light to electrical signal and integrate light over time
+
+01:24:21.000 --> 01:24:31.000
+This is what our camera does, right? You have a certain exposure time, you expose everything pixel to light over the same time, and once the time is up
+
+01:24:31.000 --> 01:24:37.000
+You close the sensor, read the values, and send the image out.
+
+01:24:37.000 --> 01:24:47.000
+So every pixel is recording light at the same time for the same amount of time at the same time for the same amount of the time, for the same duration.
+
+01:24:47.000 --> 01:24:56.000
+And that is not the case for our photoreceptors. Here, every photoreceptor works completely asynchronously
+
+01:24:56.000 --> 01:24:59.000
+So every photoreceptor
+
+01:24:59.000 --> 01:25:04.000
+Receives light and determines when enough light is
+
+01:25:04.000 --> 01:25:05.000
+is received
+
+01:25:05.000 --> 01:25:19.000
+to forward the signal to the next layer. So this is not having basically not every photoreceptor has the same exposure time. That is why some photoreceptors can adapt to darker
+
+01:25:19.000 --> 01:25:27.000
+regions at the same time, while other photoreceptors can adapt to brighter regions. That's not possible with a camera.
+
+01:25:27.000 --> 01:25:39.000
+But what happens actually in those layer below is that this continuous signal of how much light is being sensed is converted into events.
+
+01:25:39.000 --> 01:25:43.000
+Actually, these cells here
+
+01:25:43.000 --> 01:25:49.000
+They trigger when they have received enough
+
+01:25:49.000 --> 01:25:55.000
+Signal information from the cells above. So when they reach a certain threshold
+
+01:25:55.000 --> 01:26:01.000
+They trigger and send the information to the brain. So they always trigger
+
+01:26:01.000 --> 01:26:04.000
+And send information about changes
+
+01:26:04.000 --> 01:26:13.000
+So, a camera pixel records the absolute brightness of a point that's being focused on the sensor after the exposure time
+
+01:26:13.000 --> 01:26:22.000
+But what these cells give us, they give us from time to time, only the information about how much brightness changed
+
+01:26:22.000 --> 01:26:29.000
+up and down, right? Brightness increased or decreased. And that is very similar to our gradient information, right?
+
+01:26:29.000 --> 01:26:38.000
+But the gradient here is done over time, and not over spatial. The spatial area of the sensor
+
+01:26:38.000 --> 01:26:45.000
+So what really goes through the brain from your retina is events. Every time
+
+01:26:45.000 --> 01:26:57.000
+such a cell is reaching a threshold, it basically sends a signal telling you what is the difference from the event that was sent before
+
+01:26:57.000 --> 01:27:02.000
+And hope you understand this is very different from what a camera does.
+
+01:27:02.000 --> 01:27:12.000
+But this is actually what a different type of camera does, which is called event cameras. I'll show you this in the next slide before we go here. One more thing
+
+01:27:12.000 --> 01:27:27.000
+I mentioned that already. Our human visual perception system is not linear right? So and linear increasing amount of light is not sensed in a linear way, but in a logarithmic way. And the the good thing about
+
+01:27:27.000 --> 01:27:34.000
+logarithmic sensing is you can adapt better to different brightness levels simultaneously.
+
+01:27:34.000 --> 01:27:46.000
+And of course, for color perception, I also explained to you this is also not linear. It's having a peak in green, and it is less sensitive to red and blue colors.
+
+01:27:46.000 --> 01:27:51.000
+So if you understand all of these visual perception
+
+01:27:51.000 --> 01:27:54.000
+way of image processing
+
+01:27:54.000 --> 01:28:00.000
+The question is, can we get a camera that works in that way, right? And not like a camera that
+
+01:28:00.000 --> 01:28:10.000
+It degrades over fixed exposure time, is completely synchronous for every pixel, and that is what event cameras do. No neuromorphic cameras.
+
+01:28:10.000 --> 01:28:14.000
+They actually use very different image sensors
+
+01:28:14.000 --> 01:28:21.000
+where every pixel is completely independent from other pixels. There's no common exposure time
+
+01:28:21.000 --> 01:28:30.000
+And actually, those pixels report not recorded intensities over a certain time, but they record
+
+01:28:30.000 --> 01:28:35.000
+changes in intensity whenever the change is big enough
+
+01:28:35.000 --> 01:28:48.000
+events, right? So you get actually not images from these cameras, but you get a stream of events telling you a pixel with coordinates X and Y, you had that change of that amount of brightness, positive or negative.
+
+01:28:48.000 --> 01:28:52.000
+And the difference is this is normal cameras
+
+01:28:52.000 --> 01:29:05.000
+At low light conditions with very little information to see, and that's the outcome of event cameras, because it only tells you what changes. And the advantages over event cameras is it's extremely fast
+
+01:29:05.000 --> 01:29:11.000
+So normal frame cameras have frame rates of in the order of hundreds of frames
+
+01:29:11.000 --> 01:29:18.000
+Event cameras have 10,000 or 10,000… 100,000 frames per second, because only
+
+01:29:18.000 --> 01:29:20.000
+those pixels
+
+01:29:20.000 --> 01:29:35.000
+that really detect changes have to be measured and transmitted from the camera to your computer. And that is also why the bandwidth is much lower than the bandwidth that you would need for
+
+01:29:35.000 --> 01:29:48.000
+a normal frame camera, right? Because every time you have to transmit all pixels in the image, and if your resolution is high, you need a lot of bandwidth, here you only transport those pixels that changed
+
+01:29:48.000 --> 01:29:56.000
+And that is a big difference, right? So and that is why these event cameras are very good for high speed
+
+01:29:56.000 --> 01:30:12.000
+recordings, and they're very good for high dynamic range recordings, because they have a logarithmic pixel response and they're much more energy efficient. And if you do neural, basically, if you apply deep learning
+
+01:30:12.000 --> 01:30:22.000
+For a frame camera and an event camera, it would be completely different architectures. So when we look at normal images, we mainly talk about something like
+
+01:30:22.000 --> 01:30:38.000
+I don't know normal CNNs and whatever variations on a CNN level you can get for processing normal images. But for these event cameras, you would actually use spike based neural networks, which are basically more binary
+
+01:30:38.000 --> 01:30:44.000
+having binary weights in the different layers, and they learn, basically, these kind of
+
+01:30:44.000 --> 01:30:53.000
+transition changes. So it's a very different architecture for machine learning for these kind of cameras versus normal cameras.
+
+01:30:53.000 --> 01:31:09.000
+Okay, this is basically what I wanted to share with you today. Of course, this is only the signal processing part and sensing part. Then things go to our brain and then the fun starts. Question is, how do we understand and why does
+
+01:31:09.000 --> 01:31:20.000
+brain understand these things, even these optical illusions. Yeah, because our brain has prior makes prior assumptions. Think about the problem of
+
+01:31:20.000 --> 01:31:31.000
+Understanding 3D from single 2D images, which is mathematically not possible, but our brain can still do it because it knows a lot about
+
+01:31:31.000 --> 01:31:35.000
+It has a lot of prior knowledge about, you know.
+
+01:31:35.000 --> 01:31:49.000
+how a chair looks in 3D and how it appears in 2D. So we can actually, with machine learning, even estimate depth from single images, because we train this prior knowledge into deep neural networks.
+
+01:31:49.000 --> 01:32:06.000
+Okay, I have to run, unfortunately, in 50 minutes I have a talk in Herzal1. If you are there, I'll see you there. I'm sorry I cannot answer questions now, but if you have questions, please send me an email. I will answer them a bit later. Next week, we'll talk about digital image processing
+
+01:32:06.000 --> 01:32:17.000
+And we look a little bit, this was on sensing today, but next week we'll look a little bit more in, you know, how to process images in different domains, not only pixels, but we look also at
+
+01:32:17.000 --> 01:32:27.000
+frequencies and spectral ways of processing images. See you, and maybe I see you and Hersal, one in 10 minutes. Bye-bye.
+
+01:32:27.000 --> 01:32:32.000
+Thank you
+
+01:32:32.000 --> 01:33:02.000
+Thank you.
+
