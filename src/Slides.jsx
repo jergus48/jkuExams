@@ -5,6 +5,7 @@ import "./Slides.css";
 
 import agents from "./agentic.json";
 import Companion from "./Companion";
+import RecordingIndex, { hasIndex } from "./RecordingIndex";
 
 const subjects = Object.keys(notes);
 const offline = location.protocol === "file:";
@@ -83,7 +84,7 @@ export default function Slides({route}) {
       .map(({deck,i}) => {
       const n = saved(i);
       return <a className="deck-row" key={i} href={library(course) + "/" + i}>
-        <strong>{deck.name}</strong><span>{deck.transcript && "Transcript · "}{n ? "Resume · " + n + " / " + deck.pages : deck.pages + " pages"} →</span>
+        <strong>{deck.name}</strong><span>{deck.transcript ? "Transcript · " : hasIndex(course) ? "Slide text & recordings · " : ""}{n ? "Resume · " + n + " / " + deck.pages : deck.pages + " pages"} →</span>
         <progress value={n} max={deck.pages} aria-label={deck.name}/>
       </a>;
     })}
@@ -229,6 +230,8 @@ function SlideDivider() {
 function DocumentReader({id, start}) {
   const deck = deckFor(id);
   const transcriptId = deck.course === "agents" ? id : deck.transcript;
+  const indexed = hasIndex(deck.course);
+  const sidePanel = transcriptId || indexed;
   const [page, setPage] = useState(() => start >= 1 && start <= deck.pages && Number.isInteger(start) ? start : saved(id) || 1);
   const [wide, setWide] = useState(false);
   const [zoom, setZoom] = useState(100);
@@ -263,7 +266,7 @@ function DocumentReader({id, start}) {
         <button disabled={page === deck.pages} onClick={() => setPage(page + 1)}>Next →</button>
       </div>
       <label>Zoom <input type="range" min="60" max="220" step="10" value={zoom} onChange={e => setZoom(+e.target.value)}/></label>
-      {transcriptId && <button className="slide-width" aria-pressed={wide}
+      {sidePanel && <button className="slide-width" aria-pressed={wide}
         onClick={() => setWide(value => !value)}>
         {wide ? "Side by side" : "Full width"}
       </button>}
@@ -273,14 +276,15 @@ function DocumentReader({id, start}) {
       <a href={file(id) + "#page=" + page} target="_blank" rel="noreferrer">Original PDF ↗</a>
     </div>
     <p ref={warning} hidden role="alert">Browser storage is disabled. Your page won’t be saved.</p>
-    <div className={transcriptId ? "lecture-layout" : undefined} data-wide={wide} data-zoomed={zoom > 100}>
+    <div className={sidePanel ? "lecture-layout" : undefined} data-wide={wide} data-zoomed={zoom > 100}>
     <div id="lecture-slide" className="slide-pane" tabIndex={0}>
       <div style={{width:zoom+"%",margin:"auto"}}>
         {(transcriptId || deck.course === 3) ? <LecturePage key={page} id={id} deck={deck} page={page}/> :
           offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
       </div>
     </div>
-    {transcriptId && <SlideDivider/>}
+    {sidePanel && <SlideDivider/>}
+    {indexed && <RecordingIndex id={id} page={page} onPage={setPage}/>}
     {transcriptId && <Companion id={transcriptId} page={page} onPage={setPage}/>}
     </div>
   </section>;
