@@ -71,14 +71,5 @@
 .speech-body mark {background:#fde68a;color:#20242e;border-radius:3px}
 @media(max-width:850px){.speech-body{max-height:50vh}.study .companion{font-size:15px}}
 .slide-controls .page-arrows {display:flex;gap:8px;flex:none;white-space:nowrap}
-
-.recording-index .speech-tabs button {flex:1 0 auto}
-.recording-index :is(select,summary) {font:inherit;font-size:14px;cursor:pointer}
-.recording-index select {color:var(--text-main);background:var(--bg-container);border-radius:8px;padding:8px;border:1px solid var(--border-color)}
-.recording-index a {color:var(--selected-text);font-weight:600}
-.recording-index section {margin-top:12px}
-.recording-index summary {color:var(--selected-text);margin-block:6px}
-.recording-index details p {font-size:14px}
-.recording-index .recording-entry {padding-block:10px;border-top:1px solid var(--border-color)}
-.recording-index .recording-entry strong {font-variant-numeric:tabular-nums;margin-right:6px}
-.recording-index h3 {font-size:16px;margin-bottom:8px}
+.companion select {min-width:0;width:100%;font:inherit;font-size:14px;cursor:pointer;color:var(--text-main);background:var(--bg-container);border-radius:8px;padding:8px;border:1px solid var(--border-color)}
+.speech-body a {color:var(--selected-text);font-weight:600}
