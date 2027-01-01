@@ -574,10 +574,10 @@
         "q": "Question 5 · Choose the matching row.",
         "explanation": "Red-black updates restore black heights and eliminate red-red edges with rotations and recoloring. • PDF p. 7",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "Restructure (single/double rotation) and/or promotion (recoloring)",
+          "Rebuild the whole tree after each update",
+          "Only rotations, never recoloring",
+          "Node splitting like (2,4)-trees only"
         ],
         "ans": [
           0
@@ -591,10 +591,10 @@
         "q": "Question 6 · Choose the matching row.",
         "explanation": "Two consecutive left edges require zick-zick. Rotate the parent above the grandparent then the node above the parent. • PDF p. 7",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "zick",
+          "zick-zack",
+          "promotion (recoloring)",
+          "zick-zick"
         ],
         "ans": [
           3
@@ -608,10 +608,10 @@
         "q": "Question 7 · Choose the matching row.",
         "explanation": "Inorder traversal sorts keys and heap edges compare priorities. • PDF p. 8",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "BST by priority and heap by key",
+          "Only heap order by priority",
+          "BST by key and heap by priority",
+          "Only BST order by key"
         ],
         "ans": [
           2
@@ -1198,11 +1198,11 @@
         "q": "Three-vertex cliques",
         "explanation": "The five triangles are 123, 567, 678, (9,10,11) and (10,11,12). • PDF p. 24",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4",
-          "Option 5"
+          "5",
+          "6",
+          "None of the other options",
+          "0",
+          "3"
         ],
         "ans": [
           0
@@ -3698,10 +3698,10 @@
         "q": "1.4 · Select the true claims",
         "explanation": "Ground terms name themselves, so different ground terms cannot co-denote. Predicates are determined by true ground atoms, and finite restrictions map variables to ground terms. • PDF p. 4",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "Every ground term denotes itself.",
+          "Each predicate symbol stands for the set of ground atoms we want to be true.",
+          "Two distinct ground terms may have the same semantics.",
+          "The restriction of a variable assignment to a finite set of variables is a substitution."
         ],
         "ans": [
           0,
@@ -4096,12 +4096,12 @@
         "q": "2.1 · Select all rows marked yes",
         "explanation": "Rows 3, 5 and 6 instantiate to the target. Rows 1, 2 and 4 force incompatible repeated subterms. Rename pattern variables apart before matching. • PDF p. 3",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4",
-          "Option 5",
-          "Option 6"
+          "f(g(X,Y),h(X))",
+          "f(X,h(h(X)))",
+          "f(X,h(h(Y)))",
+          "f(g(X,Y),h(h(Y)))",
+          "f(g(Y,X),h(h(Y)))",
+          "X"
         ],
         "ans": [
           2,
@@ -4167,12 +4167,12 @@
         "q": "4.1 · Select all true rows",
         "explanation": "A theory is closed under logical consequence. Arbitrary subsets and supersets can break closure. Truth in the fixed natural number structure decides every sentence semantically. Decidability does not imply finite axiomatizability. • PDF p. 5",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4",
-          "Option 5",
-          "Option 6"
+          "Every subset of a theory is a theory.",
+          "Every superset of a theory is a theory.",
+          "The set of all valid formulas is a theory.",
+          "The theory of (ℕ, =, +, ×) is complete.",
+          "Every decidable theory is finitely axiomatizable.",
+          "The set of all logical consequences of ∀x p(x) is a theory."
         ],
         "ans": [
           2,
@@ -5886,21 +5886,23 @@
         }
       },
       {
-        "q": "Weekly quizzes · Measure bounds",
-        "explanation": "Use inclusion-exclusion and bound the intersection between zero and each individual measure. Read the feedback beneath the response fields for the key. The filled fields show the original attempt. • PDF p. 10",
-        "opts": [],
-        "ans": [],
-        "multi": false,
-        "figures": [
-          "./exam-art/weekly-10-0.webp"
+        "q": "Weekly quizzes · Sixth σ-algebra test. For Ω = {15, 2, 7, 6}, is {∅, Ω} a σ-algebra?",
+        "explanation": "Yes. Complements interchange the two sets. Any countable union is ∅ if all terms are empty, and Ω otherwise. This is the trivial σ-algebra. • PDF p. 10",
+        "opts": [
+          "Yes",
+          "No"
         ],
+        "ans": [
+          0
+        ],
+        "multi": false,
         "solutionFigures": [
           "./exam-art/55-10-0-320-64-1000.webp"
         ]
       },
       {
-        "q": "Weekly quizzes · Union bounds",
-        "explanation": "For probability measures the union is at least the larger marginal and at most the smaller of one and the sum. Nested and minimally overlapping events attain the two extremes. Read the feedback beneath the response fields for the key. The filled fields show the original attempt. • PDF p. 10",
+        "q": "Weekly quizzes · Intersection bounds for μ(A) = 0.7, μ(B) = 0.5 and μ(Ω) = 1",
+        "explanation": "The largest intersection occurs when B ⊆ A, giving 0.5. The smallest is 0.7 + 0.5 − 1 = 0.2 by inclusion-exclusion, attained when the union fills Ω. In printed order enter 0.5 then 0.2. • PDF p. 10",
         "opts": [],
         "ans": [],
         "multi": false,
@@ -6585,10 +6587,10 @@
         "q": "2 · Select all bases",
         "explanation": "Sets 1 and 3 have four independent degree directions. Set 2 has five members. In set 4 the last polynomial equals minus three times the second. • PDF p. 1",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "{1+x+x²+x³, 1+x+x², 1+x, 1}",
+          "{1+x, x³, x², 1+x², 2x}",
+          "{1, 2x, 3x², 4x³}",
+          "{2+3x+x²+5x³, 2+x+x², −6+x, −6−3x−3x²}"
         ],
         "ans": [
           0,
@@ -6603,10 +6605,10 @@
         "q": "3 · Select all true statements",
         "explanation": "A maximum of squares is nonnegative and vanishes only for the zero polynomial. Multiplication is symmetric. For f=x and g=1, negating f leaves maximum 1, violating linearity. • PDF p. 1",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "M is an inner product over V.",
+          "M(f,f) ≥ 0, and M(f,f) = 0 implies f is the zero polynomial.",
+          "M(f,g) = M(g,f).",
+          "M(λf,g) = λM(f,g)."
         ],
         "ans": [
           1,
@@ -6649,10 +6651,10 @@
         "q": "2 · Select the 1-periodic functions",
         "explanation": "cos(8πx) completes four cycles. The other trigonometric expressions have a sign change in at least one component. The real exponential grows. • PDF p. 1",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "sin(πx)",
+          "cos(8πx)",
+          "sin(2πx) + i cos(5πx)",
+          "3 exp(8πx)"
         ],
         "ans": [
           1
@@ -6676,10 +6678,10 @@
         "q": "4 · Select all true statements",
         "explanation": "Reflection gives antisymmetry of coefficients for odd functions. Even cos(2πx) has a nonzero first coefficient. Changing one point preserves coefficients. Absolute summability gives uniform convergence to the continuous representative. • PDF p. 1",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4"
+          "For odd f, f̂(k) = −f̂(−k) for all integers k.",
+          "For even f, f̂(k) = 0 for all odd integers k.",
+          "Sₙf converges to f(x) at every x ∈ (0,1).",
+          "If the periodic extension is continuous and the Fourier series is absolutely convergent, Sₙf converges uniformly to f."
         ],
         "ans": [
           0,
@@ -7808,17 +7810,17 @@
         }
       },
       {
-        "q": "Question 3 · Select all true statements.",
+        "q": "Question 3 · Convolutional networks — Select all true statements.",
         "explanation": "Convolution reuses a filter, computes weighted patch sums and can learn many channels. Transfer learning reuses trained weights. ResNet uses shortcuts. Output width uses A−R, and pooling grows the receptive field. • PDF p. 3",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Applying the same kernel weight matrix to all input positions is weight sharing.",
+          "Transfer learning allows use of pretrained kernels from networks trained on different data sets.",
+          "For input A, kernel R, padding P and stride S the feature map dimension is (A + R + 2P)/S + 1.",
+          "Pooling decreases the receptive field through the network.",
+          "ResNet owes its performance to skip connections.",
+          "CNNs usually alternate between convolutional and fully connected layers throughout their depth.",
+          "For kernel w of size R and image x, preactivation is s[a,b] = Σᵢ Σⱼ w[i,j] x[a+i,b+j], both sums running from 0 to R−1.",
+          "Each convolutional layer always uses exactly one kernel."
         ],
         "ans": [
           0,
@@ -7826,10 +7828,7 @@
           4,
           6
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-63-3-130.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 4 · Enter the requested results.",
@@ -7920,17 +7919,17 @@
         }
       },
       {
-        "q": "Question 6 · Select all true statements.",
+        "q": "Question 6 · Decision trees, random forests and boosting — Select all true statements.",
         "explanation": "Recursive splitting, bootstrap sampling, pure children and maximum entropy ln M are the intended answers. The course key rejects mean decrease in accuracy here, though permutation importance can use it. XGBoost stands for Extreme Gradient Boosting. • PDF p. 5",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Information gain is a common splitting criterion for regression.",
+          "Decision tree learning algorithms recursively split the training set into subsets.",
+          "Mean decrease in accuracy is a common variable importance measure in random forests.",
+          "Each random forest tree is built on a random bootstrap sample of the original data.",
+          "The Extreme regulariZed Boosting algorithm remains a state-of-the-art supervised learning method on tabular data.",
+          "A split maximizes information gain if the resulting subsets are completely homogeneous.",
+          "The maximal entropy of a data set with M classes is ln M.",
+          "Boosting assigns larger weights to well-classified samples in the next iteration."
         ],
         "ans": [
           1,
@@ -7938,10 +7937,7 @@
           5,
           6
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-63-5-134.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 7 · Enter the requested results.",
@@ -7968,40 +7964,37 @@
         }
       },
       {
-        "q": "Question 8 · Select all true statements.",
+        "q": "Question 8 · Neural networks — Select all true statements.",
         "explanation": "Linear layers alone compose to a linear map without biases. Backpropagation is reverse-mode differentiation. The approximation theorem concerns continuous targets on compact domains. Gradient descent subtracts the gradient. • PDF p. 6",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Using suitable loss functions can avoid vanishing gradients.",
+          "Without activation functions neural networks can only model linear functions.",
+          "Dropout and weight decay aim to prevent underfitting.",
+          "For η > 0, gradient descent uses w_new = w_old + η∇w R.",
+          "For layer Jacobian Jˡ and input layer 0 the recursion is (δˡ⁺¹)ᵀ = (δˡ)ᵀ Jˡ.",
+          "OR cannot be solved by a single-layer network.",
+          "Backpropagation is reverse-mode automatic differentiation.",
+          "The universal approximation theorem guarantees that neural networks can in principle approximate any continuous function on [0,1]ᵐ arbitrarily well."
         ],
         "ans": [
           1,
           6,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-63-6-137.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 9 · Select all true statements.",
-        "explanation": "For fixed queries, permuting keys and values together preserves their weighted sum. Query and key feature sizes agree and sequence lengths may differ. LSTMs gate a memory cell. Idealized RNNs are universal computers. Stability involves the activation derivative. • PDF p. 6",
+        "q": "Question 9 · Sequence models — Select all true statements.",
+        "explanation": "For fixed queries, permuting keys and values together preserves their weighted sum. Query and key feature sizes agree and sequence lengths may differ. LSTMs gate a memory cell. Idealized RNNs are universal computers. Stability involves the activation derivative. • PDF p. 6 Query and key sequence lengths can differ in cross-attention. Equal lengths are also possible, as in self-attention.",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "The computational demand of transformers scales exponentially in sequence length.",
+          "Classifying the sentiment of a text is a many-to-many task.",
+          "The current hidden state of an RNN depends on the current input and previous output.",
+          "Attention queries and keys have the same feature dimension but different lengths.",
+          "RNNs are Turing complete.",
+          "For stable gradients we need ‖R diag(f(s(t−1)))‖ ≈ 1, where f is the activation and s the preactivation.",
+          "Attention is invariant to simultaneous permutation of keys and values.",
+          "LSTMs use an integrator for storage and gates for remembering, communicating and potentially forgetting."
         ],
         "ans": [
           3,
@@ -8009,10 +8002,7 @@
           6,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-63-6-514.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 10 · Enter the requested results.",
@@ -8163,27 +8153,24 @@
         }
       },
       {
-        "q": "Question 14 · Select all true statements.",
+        "q": "Question 14 · Logistic regression — Select all true statements.",
         "explanation": "Momentum carries updates through flat regions. Softmax generalizes the sigmoid. Gradient descent can optimize logistic loss. The Bernoulli likelihood multiplies the two powers. Minimizing Gaussian negative log likelihood minimizes squared error. • PDF p. 10",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "The Bernoulli likelihood is ∏ᵢ [g(xᵢ;W)^(yᵢ) + (1−g(xᵢ;W))^(1−yᵢ)].",
+          "Momentum in gradient descent is particularly helpful in flat regions of the loss.",
+          "With Gaussian noise around g(x), maximizing negative log-likelihood is equivalent to minimizing squared error.",
+          "The logistic sigmoid is σ(z) = (1 − exp(z))⁻¹.",
+          "Softmax generalizes the sigmoid and is suitable for multiclass classification.",
+          "Gradient descent can minimize logistic regression loss.",
+          "Logistic regression has a closed-form solution.",
+          "Logistic regression is non-convex as shown by the positive semidefinite Hessian."
         ],
         "ans": [
           1,
           4,
           5
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-63-10-133.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 15 · Enter the requested results.",
@@ -8218,27 +8205,24 @@
     "description": "Original exam questions · Worked answers",
     "questions": [
       {
-        "q": "Question 2 · Select all true statements.",
+        "q": "Question 2 · Ensemble methods — Select all true statements.",
         "explanation": "Mean decrease in Gini impurity measures accumulated split gains. Forests bootstrap samples. Forward stagewise methods fit successive corrections for different losses. • PDF p. 2",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Random forests generally have smaller bias than individual trees.",
+          "Mean decrease in Gini impurity is a common random forest variable importance measure.",
+          "Less accurate AdaBoost classifiers have greater influence.",
+          "Each random forest tree is built on a random bootstrap sample of the original data.",
+          "Gradient boosted trees are generally easier to tune than random forests.",
+          "Forward stagewise additive modelling is a robust boosting method applicable to different losses.",
+          "Boosting assigns larger weights to well-classified samples in the next iteration.",
+          "Ensembles generally aim to reduce bias and increase variance."
         ],
         "ans": [
           1,
           3,
           5
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-64-2-134.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 3 · Enter the requested results.",
@@ -8265,27 +8249,24 @@
         }
       },
       {
-        "q": "Question 5 · Select all true statements.",
+        "q": "Question 5 · Logistic regression — Select all true statements.",
         "explanation": "Momentum carries updates through flat regions. Softmax generalizes the sigmoid. Gradient descent can optimize logistic loss. The Bernoulli likelihood multiplies the two powers. Minimizing Gaussian negative log likelihood minimizes squared error. • PDF p. 3",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Gradient descent can minimize logistic regression loss.",
+          "Logistic regression is non-convex as shown by the positive semidefinite Hessian.",
+          "The logistic sigmoid is σ(z) = (1 − exp(z))⁻¹.",
+          "With Gaussian noise around g(x), maximizing negative log-likelihood is equivalent to minimizing squared error.",
+          "The Bernoulli likelihood is ∏ᵢ [g(xᵢ;W)^(yᵢ) + (1−g(xᵢ;W))^(1−yᵢ)].",
+          "Momentum in gradient descent is particularly helpful in flat regions of the loss.",
+          "Logistic regression has a closed-form solution.",
+          "Softmax generalizes the sigmoid and is suitable for multiclass classification. It is also known as the Boltzmann distribution."
         ],
         "ans": [
           0,
           5,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-64-3-400.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 6 · Enter the requested results.",
@@ -8312,48 +8293,42 @@
         }
       },
       {
-        "q": "Question 8 · Select all true statements.",
+        "q": "Question 8 · Perceptron learning with threshold θ and η > 0 — Select all true statements.",
         "explanation": "For a missed positive the update adds ηx. Linear separability gives convergence under repeated presentation. A single perceptron is a linear threshold unit. • PDF p. 5",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f"
+          "If g(xᵢ;w,θ) = 0 and yᵢ = 1, update w ← w + ηxᵢ.",
+          "For linearly separable data a stopping condition exists such that with probability 1 the perceptron terminates and solves the task.",
+          "If g(xᵢ;w,θ) = 1 and yᵢ = 0, update θ ← θ − η.",
+          "A perceptron can solve XOR in certain instances when training terminates.",
+          "The final w and θ are always unique.",
+          "The perceptron is a simple linear threshold unit."
         ],
         "ans": [
           0,
           1,
           5
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-64-5-111.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 9 · Select all true statements.",
-        "explanation": "MLPs are fully connected feed-forward networks. Suitable activations allow approximation of continuous functions. Without nonlinearities the input-output map stays linear in the bias-free case, which is the intended reading of e. • PDF p. 5",
+        "q": "Question 9 · Neural networks — Select all true statements.",
+        "explanation": "MLPs are fully connected feed-forward networks. Suitable activations allow approximation of continuous functions. Without nonlinearities the input-output map stays linear in the bias-free case, which is the intended reading of e. • PDF p. 5 The source accepts E. More precisely, the network is linear in each matrix separately with other matrices fixed and no biases, not jointly in all weights.",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "In double descent test risk decreases, rises to the interpolation threshold, then decreases in the overparameterized regime where there are more data points than parameters.",
+          "Multi-layer perceptrons are equivalent to fully connected feed-forward neural networks.",
+          "For η > 0, gradient descent uses w_new = w_old + η∇w R.",
+          "The universal approximation theorem guarantees that neural networks can in principle approximate any continuous function on [0,1]ᵐ arbitrarily well.",
+          "Without activation functions, neural networks are linear functions with respect to their weights.",
+          "For layer Jacobian Jˡ and input layer 0 the recursion is (δˡ⁺¹)ᵀ = (δˡ)ᵀ Jˡ.",
+          "Dropout and weight decay aim to prevent underfitting.",
+          "Using suitable loss functions can avoid vanishing gradients."
         ],
         "ans": [
           1,
           3,
           4
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-64-5-535.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 10 · Enter the requested results.",
@@ -8434,17 +8409,17 @@
         }
       },
       {
-        "q": "Question 14 · Select all true statements.",
+        "q": "Question 14 · Convolutional networks — Select all true statements.",
         "explanation": "Convolution reuses a filter, computes weighted patch sums and can learn many channels. Transfer learning reuses trained weights. ResNet uses shortcuts. Output width uses A−R, and pooling grows the receptive field. • PDF p. 8",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Applying the same kernel weight matrix to all input positions is weight sharing.",
+          "For kernel w of size R and image x, preactivation is s[a,b] = Σᵢ Σⱼ w[i,j] x[a+i,b+j], both sums running from 0 to R−1.",
+          "Augmentation can help with limited data quantity or diversity.",
+          "AlexNet owes its performance to skip connections.",
+          "For input A, kernel R, padding P and stride S the feature map dimension is (A + R + 2P)/S + 1.",
+          "Each convolutional layer always uses exactly one kernel.",
+          "Transfer learning allows use of pretrained kernels from networks trained on different data sets.",
+          "Pooling decreases the receptive field through the network."
         ],
         "ans": [
           0,
@@ -8452,10 +8427,7 @@
           2,
           6
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-64-8-404.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 15 · Enter the requested results.",
@@ -8502,17 +8474,17 @@
         }
       },
       {
-        "q": "Question 17 · Select all true statements.",
+        "q": "Question 17 · Recurrent networks — Select all true statements.",
         "explanation": "Recurrent training uses backpropagation through time with shared weights. Stable gradients require products of Jacobians involving activation derivatives. RNNs are Turing complete in the theoretical model. • PDF p. 10",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "The LSTM constant error carousel must use a nonlinear activation to avoid vanishing gradients.",
+          "For stable gradients we need ‖R diag(f′(s(t−1)))‖ ≈ 1 for recurrent weights R, activation f and preactivation s.",
+          "RNNs can be trained by backpropagation through time.",
+          "The input weight gradient is ∂L/∂W = Σₜ δ(t) x(t−1)ᵀ.",
+          "LSTMs use gates to store information in a constant error carousel.",
+          "Each RNN hidden unit can only connect to itself and its directly neighboring unit.",
+          "RNNs are Turing complete.",
+          "RNNs share the hidden-layer weight matrix across time steps."
         ],
         "ans": [
           1,
@@ -8520,10 +8492,7 @@
           6,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-64-10-111.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 18 · Enter the requested results.",
@@ -8646,17 +8615,17 @@
         }
       },
       {
-        "q": "Question 3 · Select all true statements.",
-        "explanation": "For fixed queries, permuting keys and values together preserves their weighted sum. Query and key feature sizes agree and sequence lengths may differ. LSTMs gate a memory cell. Idealized RNNs are universal computers. Stability involves the activation derivative. • PDF p. 2",
+        "q": "Question 3 · Sequence models — Select all true statements.",
+        "explanation": "For fixed queries, permuting keys and values together preserves their weighted sum. Query and key feature sizes agree and sequence lengths may differ. LSTMs gate a memory cell. Idealized RNNs are universal computers. Stability involves the activation derivative. • PDF p. 2 Query and key sequence lengths can differ in cross-attention. Equal lengths are also possible, as in self-attention.",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "The computational demand of transformers scales exponentially in sequence length.",
+          "For stable gradients we need ‖R diag(f(s(t−1)))‖ ≈ 1, where f is the activation and s the preactivation.",
+          "RNNs are Turing complete.",
+          "The current hidden state of an RNN depends on the current input and previous output.",
+          "Attention is invariant to simultaneous permutation of keys and values.",
+          "Attention queries and keys have the same feature dimension but different lengths.",
+          "Classifying the sentiment of a text is a many-to-many task.",
+          "LSTMs use an integrator for storage and gates for remembering, communicating and potentially forgetting."
         ],
         "ans": [
           2,
@@ -8664,10 +8633,7 @@
           5,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-65-2-562.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 4 · Enter the requested results.",
@@ -8798,17 +8764,17 @@
         }
       },
       {
-        "q": "Question 8 · Select all true statements.",
+        "q": "Question 8 · Convolutional networks — Select all true statements.",
         "explanation": "Convolution reuses a filter, computes weighted patch sums and can learn many channels. Transfer learning reuses trained weights. ResNet uses shortcuts. Output width uses A−R, and pooling grows the receptive field. • PDF p. 5",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "CNNs usually alternate between convolutional and fully connected layers throughout their depth.",
+          "ResNet owes its performance to skip connections.",
+          "Applying the same kernel weight matrix to all input positions is weight sharing.",
+          "Each convolutional layer always uses exactly one kernel.",
+          "Pooling decreases the receptive field through the network.",
+          "For kernel w of size R and image x, preactivation is s[a,b] = Σᵢ Σⱼ w[i,j] x[a+i,b+j], both sums running from 0 to R−1.",
+          "Transfer learning allows use of pretrained kernels from networks trained on different data sets.",
+          "For input A, kernel R, padding P and stride S the feature map dimension is (A + R + 2P)/S + 1."
         ],
         "ans": [
           1,
@@ -8816,23 +8782,20 @@
           5,
           6
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-65-5-653.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 9 · Select all true statements.",
+        "q": "Question 9 · Decision trees, random forests and boosting — Select all true statements.",
         "explanation": "Recursive splitting, bootstrap sampling, pure children and maximum entropy ln M are the intended answers. The course key rejects mean decrease in accuracy here, though permutation importance can use it. XGBoost stands for Extreme Gradient Boosting. • PDF p. 6",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Information gain is a common splitting criterion for regression.",
+          "A split maximizes information gain if the resulting subsets are completely homogeneous.",
+          "Decision tree learning algorithms recursively split the training set into subsets.",
+          "Mean decrease in accuracy is a common variable importance measure in random forests.",
+          "Each random forest tree is built on a random bootstrap sample of the original data.",
+          "Boosting assigns larger weights to well-classified samples in the next iteration.",
+          "The Extreme regulariZed Boosting algorithm remains a state-of-the-art supervised learning method on tabular data.",
+          "The maximal entropy of a data set with M classes is ln M."
         ],
         "ans": [
           1,
@@ -8840,10 +8803,7 @@
           4,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-65-6-110.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 10 · Enter the requested results.",
@@ -8880,27 +8840,24 @@
         }
       },
       {
-        "q": "Question 11 · Select all true statements.",
+        "q": "Question 11 · Logistic regression — Select all true statements.",
         "explanation": "Momentum carries updates through flat regions. Softmax generalizes the sigmoid. Gradient descent can optimize logistic loss. The Bernoulli likelihood multiplies the two powers. Minimizing Gaussian negative log likelihood minimizes squared error. • PDF p. 8",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Logistic regression has a closed-form solution.",
+          "The Bernoulli likelihood is ∏ᵢ [g(xᵢ;W)^(yᵢ) + (1−g(xᵢ;W))^(1−yᵢ)].",
+          "Logistic regression is non-convex as shown by the positive semidefinite Hessian.",
+          "Momentum in gradient descent is particularly helpful in flat regions of the loss.",
+          "Gradient descent can minimize logistic regression loss.",
+          "Softmax generalizes the sigmoid and is suitable for multiclass classification.",
+          "The logistic sigmoid is σ(z) = (1 − exp(z))⁻¹.",
+          "With Gaussian noise around g(x), maximizing negative log-likelihood is equivalent to minimizing squared error."
         ],
         "ans": [
           3,
           4,
           5
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-65-8-105.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 12 · Enter the requested results.",
@@ -8971,27 +8928,24 @@
         }
       },
       {
-        "q": "Question 14 · Select all true statements.",
+        "q": "Question 14 · Neural networks — Select all true statements.",
         "explanation": "Linear layers alone compose to a linear map without biases. Backpropagation is reverse-mode differentiation. The approximation theorem concerns continuous targets on compact domains. Gradient descent subtracts the gradient. • PDF p. 9",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Using suitable loss functions can avoid vanishing gradients.",
+          "For layer Jacobian Jˡ and input layer 0 the recursion is (δˡ⁺¹)ᵀ = (δˡ)ᵀ Jˡ.",
+          "The universal approximation theorem guarantees that neural networks can in principle approximate any continuous function on [0,1]ᵐ arbitrarily well.",
+          "Backpropagation is reverse-mode automatic differentiation.",
+          "Dropout and weight decay aim to prevent underfitting.",
+          "For η > 0, gradient descent uses w_new = w_old + η∇w R.",
+          "OR cannot be solved by a single-layer network.",
+          "Without activation functions neural networks can only model linear functions."
         ],
         "ans": [
           2,
           3,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/mc-65-9-426.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 15 · Enter the requested results.",
@@ -9148,14 +9102,14 @@
         "q": "k-nearest neighbors · Second plot",
         "explanation": "For k=1 the closest point is red. At three neighbors and at the full sample the printed positive votes hold. The method also supports regression by averaging. • PDF p. 4",
         "opts": [
-          "Option 1",
-          "Option 2",
-          "Option 3",
-          "Option 4",
-          "Option 5",
-          "Option 6",
-          "Option 7",
-          "Option 8"
+          "For k = 1, ŷ₀ = −1.",
+          "For k = 3, ŷ₀ = −1.",
+          "For k = n, ŷ₀ = −1.",
+          "k = 1 leads to underfitting.",
+          "k = n corresponds to large model complexity.",
+          "k-NN can also be used for regression.",
+          "k-NN uses a distance measure for closeness.",
+          "k-NN can work with labeled and unlabeled data."
         ],
         "ans": [
           1,
@@ -10260,40 +10214,37 @@
     "description": "Original exam questions · Worked answers",
     "questions": [
       {
-        "q": "Question 2 · Choose the true statements in printed order.",
+        "q": "Question 2 · Generalization error and empirical risk — Select all true statements.",
         "explanation": "Generalization is expected future loss. A large independent identically distributed sample helps estimate it. Uniform inputs and differentiable losses are unnecessary. • PDF p. 1",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "The generalization error is the expected loss on future data for a given model.",
+          "The generalization error has the form ∫∫ L(y,g(x;w)) p(x)p(y) dy dx.",
+          "The empirical risk on n samples is (1/n) ∏ᵢ L(yᵢ,g(xᵢ;w)).",
+          "A common assumption for estimating generalization error via empirical risk is that data are independent and identically distributed (i.i.d.).",
+          "A good estimation generally requires uniformly distributed data points.",
+          "A good estimation generally requires a large number of samples.",
+          "A good estimation generally requires a differentiable loss function.",
+          "Using an unseen test set avoids underfitting."
         ],
         "ans": [
           0,
           3,
           5
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-2-1.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 3 · Choose the true statements in printed order.",
+        "q": "Question 3 · Supervised learning — Select all true statements.",
         "explanation": "Overfitting produces a train-test gap. ROC summarizes class-conditional rates. Supervision uses labels and Bayes classification maximizes posterior probability under zero-one loss. • PDF p. 1",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "A small training error but a large test error indicates overfitting.",
+          "Bias increases with increasing model class complexity.",
+          "ROC curves allow evaluation independent of class distribution and misclassification cost.",
+          "Model variance decreases with increasing model class complexity.",
+          "Supervised learning uses supervisory signals (labels) for predictive modeling.",
+          "The more degrees of freedom, the lower the risk of fitting noise.",
+          "The Bayes optimal classifier makes the most probable prediction for a new sample.",
+          "Supervised learning uses explicit knowledge to design models deductively."
         ],
         "ans": [
           0,
@@ -10301,41 +10252,35 @@
           4,
           6
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-3-1.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 4 · Choose the true statements in printed order.",
+        "q": "Question 4 · Probability and the Bayes classifier — Select all true statements.",
         "explanation": "The smaller posterior at each x is the conditional error of choosing the more likely class. Integrate against p(x). Marginalization requires a joint density or a weighted conditional. • PDF p. 1",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d"
+          "Under binary zero-one loss the minimal risk is ∫ min{p(−1 given x), p(+1 given x)} p(x) dx.",
+          "Bayes’ theorem gives p(b given a) = p(a given b)p(a)/p(b).",
+          "The Bayes optimal classifier minimizes the misclassification probability.",
+          "The marginal is obtained as p(a) = ∫ p(a given b) db over all real b."
         ],
         "ans": [
           0,
           2
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-4-1.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 5 · Choose the true statements in printed order.",
-        "explanation": "The three closest neighbors have a positive majority. The full sample is majority positive. Set k and a distance before predicting. • PDF p. 1",
+        "q": "Question 5 · k-nearest neighbors — Select all true statements.",
+        "explanation": "The nearest point is red (+1), but two of the three closest points are blue (−1), giving −1 for k = 3. With k = n the overall red majority wins. The method uses labeled neighbors, a distance measure and a chosen k. • PDF pp. 1–2",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "For k = 1, ŷ₀ = −1.",
+          "For k = 3, ŷ₀ = −1.",
+          "For k = n, ŷ₀ = −1.",
+          "k = 1 leads to underfitting.",
+          "k = n corresponds to large model complexity.",
+          "k must be specified before classification.",
+          "k-NN requires a distance measure for closeness.",
+          "k-NN can work with labeled and unlabeled data."
         ],
         "ans": [
           1,
@@ -10421,17 +10366,17 @@
         }
       },
       {
-        "q": "Question 12 · Choose the true statements in printed order.",
+        "q": "Question 12 · Support vector machines — Select all true statements.",
         "explanation": "Positive dual coefficients identify support vectors. KKT requires complementary slackness. The convex program has a global optimum. Regression uses the magnitude of the fitted output. • PDF p. 2",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Kernels transform data into a lower-dimensional space to make separation easier.",
+          "A sample xᵢ is a support vector if αᵢ > 0.",
+          "SVMs work effectively when the number of features greatly exceeds the number of samples.",
+          "The linear classifier is g(x) = sign(Σᵢ αᵢ xᵢ · x − b).",
+          "One KKT condition is αᵢ hᵢ(w*) = 0 for each i.",
+          "The constrained convex optimization problem has a global solution.",
+          "Support vector regression uses the magnitude as well as the sign of the discriminant function.",
+          "SVMs provide a probabilistic explanation for classification."
         ],
         "ans": [
           1,
@@ -10440,11 +10385,7 @@
           5,
           6
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-12-2.webp",
-          "./exam-art/retry-12-3.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 13 · Enter the requested results.",
@@ -10481,14 +10422,14 @@
         }
       },
       {
-        "q": "Question 15 · Choose the true statements in printed order.",
+        "q": "Question 15 · Linear C-SVM — Select all true statements.",
         "explanation": "By complementary slackness positive slack forces a positive dual variable. A zero multiplier therefore forces zero slack. • PDF p. 3",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e"
+          "If αᵢ = 0, the slack variable ξᵢ must be 0.",
+          "Exactly four red points are misclassified and lie inside the margin.",
+          "If ξᵢ > 0, then αᵢ > 0.",
+          "Exactly two blue support vectors exist, both outside the margin in red territory.",
+          "Exactly seven points require positive slack and lie inside the margin."
         ],
         "ans": [
           0,
@@ -10500,36 +10441,33 @@
         ]
       },
       {
-        "q": "Question 16 · Choose the true statements in printed order.",
+        "q": "Question 16 · Multiclass SVMs with M classes — Select all true statements.",
         "explanation": "One-versus-one trains one classifier per unordered pair, and one-versus-rest trains one per class. • PDF p. 3",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e"
+          "One-versus-one uses M(M−1)/2 classifiers.",
+          "One-versus-all uses M classifiers.",
+          "One-versus-one chooses the class producing the largest classifier value.",
+          "One-versus-all uses a majority vote.",
+          "Pairwise classifiers usually cost more to train due to larger training sets."
         ],
         "ans": [
           0,
           1
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-16-3.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 17 · Choose the true statements in printed order.",
+        "q": "Question 17 · Decision trees — Select all true statements.",
         "explanation": "Regression commonly reduces variance. Depth changes flexibility. Leaves estimate class probabilities. Pure children have zero entropy. • PDF p. 3",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Variance reduction is a common splitting criterion for regression.",
+          "Shallow trees tend to underfit and deep trees tend to overfit.",
+          "Decision trees only work with categorical attributes.",
+          "For classification, a new input can be assigned a class or a conditional probability.",
+          "The number of leaves cannot be larger than twice the number of internal nodes.",
+          "All decision tree learning algorithms are non-recursive.",
+          "The maximal Gini impurity with M classes is ln M.",
+          "A split maximizes information gain if the resulting subsets are completely homogeneous."
         ],
         "ans": [
           0,
@@ -10537,11 +10475,7 @@
           3,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-17-3.webp",
-          "./exam-art/retry-17-4.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 18 · Enter the requested results.",
@@ -10568,17 +10502,17 @@
         }
       },
       {
-        "q": "Question 20 · Choose the true statements in printed order.",
+        "q": "Question 20 · Ensemble methods — Select all true statements.",
         "explanation": "AdaBoost weights stronger classifiers more heavily. Averaging reduces variance for weakly correlated trees. This sitting accepts mean decrease in accuracy for permutation importance. Forests bootstrap samples. • PDF p. 4",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "In AdaBoost, more accurate weak classifiers have more influence on the classification output.",
+          "Random forests are generally harder to tune than gradient boosted trees.",
+          "Forward stagewise additive modelling is a robust boosting method that specifically depends on quadratic loss.",
+          "A random forest has smaller variance than individual trees if the correlation between trees is small.",
+          "Boosting assigns larger weights to well-classified samples in the next iteration.",
+          "Ensembles generally aim to reduce bias and increase variance.",
+          "Mean decrease in accuracy is a common variable importance measure in random forests.",
+          "Each random forest tree is built on a random bootstrap sample of the original data."
         ],
         "ans": [
           0,
@@ -10586,19 +10520,16 @@
           6,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-20-4.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 21 · Choose the true statements in printed order.",
-        "explanation": "Start with equal weights, minimize weighted error, increase the relative mass of mistakes and use a signed weighted vote. • PDF p. 4",
+        "q": "Question 21 · AdaBoost — Select all true statements.",
+        "explanation": "Fit the best available weak rule to the weighted data. In the update convention used here only errors get a larger relative weight before normalization. The final vote is weighted by αₙ. • PDF p. 4",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d"
+          "At each step compute the misclassification error and classifier weight αₙ. Leave correctly classified sample weights unchanged and increase misclassified sample weights.",
+          "Final output g(x) = sign(Σₙ αₙ gₙ(x)).",
+          "Initial weights are equal and sum to 1.",
+          "At each step find the optimal classifier gₙ(x) for the weighted training data."
         ],
         "ans": [
           0,
@@ -10606,33 +10537,27 @@
           2,
           3
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-21-4.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 22 · Choose the true statements in printed order.",
+        "q": "Question 22 · Logistic regression — Select all true statements.",
         "explanation": "Optimize logistic likelihood numerically. Gaussian negative log likelihood gives squared error. Ordinary logistic regression has no general closed-form estimator. • PDF p. 4",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Logistic loss can be minimized numerically by gradient descent or conjugate gradient.",
+          "Under Gaussian noise around g(x), minimizing negative log-likelihood is equivalent to minimizing squared error.",
+          "The sigmoid is σ(z) = (1 − exp(−z))⁻¹.",
+          "Logistic regression has no closed-form solution.",
+          "The Bernoulli likelihood is ∏ᵢ g(xᵢ;W)ʸⁱ (1 − g(xᵢ;W))ʸⁱ.",
+          "Momentum is particularly helpful in steep regions of the loss.",
+          "Softmax generalizes the sigmoid and is suitable for regression.",
+          "Logistic regression is non-convex."
         ],
         "ans": [
           0,
           1,
           3
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-22-4.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 23 · Enter the requested results.",
@@ -10679,17 +10604,17 @@
         }
       },
       {
-        "q": "Question 25 · Choose the true statements in printed order.",
-        "explanation": "Backpropagation applies Jacobians in reverse order. MLPs are fully connected. Activations affect gradient flow. The marked last statement uses linearity in inputs with no biases, not joint linearity in the weights. • PDF p. 5",
+        "q": "Question 25 · Neural networks — Select all true statements.",
+        "explanation": "Backpropagation applies Jacobians in reverse order. MLPs are fully connected. Activations affect gradient flow. The marked last statement uses linearity in inputs with no biases, not joint linearity in the weights. • PDF p. 5 The paper accepts H. Strictly, without nonlinearities the network is linear in its input without biases, and linear in each weight matrix separately, but generally not jointly linear in all weights.",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Dropout and weight decay aim to prevent underfitting.",
+          "For η > 0, gradient descent uses w_new = w_old + η∇w R.",
+          "The delta recursion is (δˡ⁻¹)ᵀ = (δˡ)ᵀ Jˡ, with Jˡ the layer Jacobian.",
+          "Multi-layer perceptrons are equivalent to fully connected feed-forward neural networks.",
+          "Suitable activation functions can mitigate vanishing gradients.",
+          "The perceptron is a simple non-linear classifier.",
+          "The universal approximation theorem guarantees a small VC dimension.",
+          "Without activation functions, neural networks are linear functions with respect to their weights."
         ],
         "ans": [
           2,
@@ -10697,31 +10622,25 @@
           4,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-25-5.webp"
-        ]
+        "multi": true
       },
       {
-        "q": "Question 26 · Choose the true statements in printed order.",
+        "q": "Question 26 · Perceptron learning with threshold θ and η > 0 — Select all true statements.",
         "explanation": "Separable samples permit convergence. A false positive raises a subtracted threshold. Initialization can select different separating planes. • PDF p. 5",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f"
+          "For linearly separable data a stopping condition exists such that with probability 1 the perceptron terminates and solves the task.",
+          "If g(xᵢ;w,θ) = 1 and yᵢ = 0, update θ ← θ + η.",
+          "The perceptron is a non-linear classifier.",
+          "The final w and θ may depend on initialization.",
+          "A perceptron can solve XOR in certain instances, with a non-unique solution.",
+          "If g(xᵢ;w,θ) = 0 and yᵢ = 1, update w ← w − ηxᵢ."
         ],
         "ans": [
           0,
           1,
           3
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-26-5.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 27 · Enter the requested results.",
@@ -10778,17 +10697,17 @@
         }
       },
       {
-        "q": "Question 29 · Choose the true statements in printed order.",
+        "q": "Question 29 · Convolutional networks — Select all true statements.",
         "explanation": "Augmentation diversifies training data. Shared filters create multiple channels. ResNet uses shortcuts, and pooling grows receptive fields. • PDF p. 6",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Augmentation can help with limited data quantity or diversity.",
+          "Feature map preactivation is sₐᵦ = Σᵢ Σⱼ wᵢⱼ xₐᵦ, summing both indices from 0 to R−1.",
+          "For input A, kernel R, padding P and stride S the feature map dimension is (A + R + 2P)/S + 1.",
+          "Reusing a kernel matrix at all image positions is weight sharing.",
+          "A convolutional layer can use multiple kernels.",
+          "ResNet owes its performance to skip connections.",
+          "Transfer learning means using a kernel from one convolutional layer in the next neighboring layer.",
+          "Pooling increases the receptive field through the network."
         ],
         "ans": [
           0,
@@ -10797,10 +10716,7 @@
           5,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-29-6.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 30 · Enter the requested results.",
@@ -10847,17 +10763,17 @@
         }
       },
       {
-        "q": "Question 32 · Choose the true statements in printed order.",
+        "q": "Question 32 · Recurrent networks — Select all true statements.",
         "explanation": "Unroll to train with BPTT. Gate access to LSTM memory. Reuse weights across steps to classify or generate sequences. • PDF p. 6",
         "opts": [
-          "Statement a",
-          "Statement b",
-          "Statement c",
-          "Statement d",
-          "Statement e",
-          "Statement f",
-          "Statement g",
-          "Statement h"
+          "Hidden units in an RNN are all connected to each other but cannot connect to themselves.",
+          "The LSTM constant error carousel must use a nonlinear activation to avoid vanishing gradients.",
+          "RNNs can be trained by backpropagation through time.",
+          "For stable gradients we need ‖R diag(f(s(t−1)))‖ ≈ 1, where f is the activation and s the preactivation.",
+          "Feedforward neural networks are Turing complete.",
+          "LSTMs use an integrator for storage and gates for remembering, communicating and potentially forgetting.",
+          "RNNs share the hidden-layer weight matrix across time steps.",
+          "RNNs are typically useful for sequence classification and generation."
         ],
         "ans": [
           2,
@@ -10865,11 +10781,7 @@
           6,
           7
         ],
-        "multi": true,
-        "figures": [
-          "./exam-art/retry-32-6.webp",
-          "./exam-art/retry-32-7.webp"
-        ]
+        "multi": true
       },
       {
         "q": "Question 33 · Enter the requested results.",
