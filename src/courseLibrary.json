@@ -396,6 +396,54 @@
       "pages": 50,
       "lecture": 10,
       "transcript": "cv10"
+    },
+    {
+      "name": "UE Topic 01 · Uninformed Search (Recap)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/slides_topic01_recap.pdf",
+      "pages": 35
+    },
+    {
+      "name": "UE Topic 01 · Uninformed Search (Pen & Paper)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/slides_topic01_pen_paper.pdf",
+      "pages": 8
+    },
+    {
+      "name": "UE Topic 02 · Heuristic Search (Recap)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/slides_topic02_recap.pdf",
+      "pages": 23
+    },
+    {
+      "name": "UE Topic 02 · Heuristic Search (Pen & Paper)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/slides_topic02_pen_paper.pdf",
+      "pages": 7
+    },
+    {
+      "name": "UE Topic 03 · Game Playing (Recap)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/slides_topic3_recap.pdf",
+      "pages": 21
+    },
+    {
+      "name": "UE Topic 03 · Game Playing (Pen & Paper)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/slides_topic03_pen_paper.pdf",
+      "pages": 6
+    },
+    {
+      "name": "UE Topic 04 · Decision Trees (Recap)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/UE AI - Topic 4.pdf",
+      "pages": 28
+    },
+    {
+      "name": "UE Topic 04 · Decision Trees (Quiz)",
+      "course": 1,
+      "path": "Artificial intelligence/slides/UE AI - Topic 4 - quiz.pdf",
+      "pages": 7
     }
   ],
   "figures": {
