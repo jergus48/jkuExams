@@ -23,7 +23,7 @@ export default function RecordingIndex({id,page,onPage}) {
   const [picked,setPicked]=useState(null);
   const lectures=useMemo(()=>passages(recordings,id),[recordings,id]);
   const local=useMemo(()=>lectures.flat().filter(t=>t.n!=null).sort((a,b)=>a.n-b.n),[lectures]);
-  const pdf=useMemo(()=>pages[id].map((text,i)=>({
+  const pdf=useMemo(()=>(pages[id] ?? []).map((text,i)=>({
     n:i+1,text:text.replace(/[\d\s]/g,"")?text:"See the diagram on this slide.",
     start:i,stamp:"PDF · Page "+(i+1),visible:true
   })),[pages,id]);
