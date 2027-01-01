@@ -35,7 +35,8 @@ export default function Companion({id,page,onPage}) {
   if (!data) return <aside className="companion" role="status">{error ?
     <button onClick={()=>{setError(false);setRetry(n=>n+1);}}>Retry loading transcript</button> : "Loading transcript…"}</aside>;
   const entries = Object.entries(data).flatMap(([n,blocks])=>blocks.map(block=>({...block,n:Number(n)}))).sort((a,b)=>a.start-b.start);
-  const direct = entries.filter(t=>t.n===page);
+  const includesPage = ({n,endPage=n}) => n <= page && page <= endPage;
+  const direct = entries.filter(includesPage);
   const nearby = !direct.length && !full;
   const previous = entries.filter(t=>t.n<page).at(-1);
   const following = entries.find(t=>t.n>page);
@@ -52,13 +53,13 @@ export default function Companion({id,page,onPage}) {
       "English transcript · Slide boundaries are approximate."}</small>
     <div className="speech-body" ref={body}>
       {!shown.length && <p>No matching passages.</p>}
-      {shown.map(({n,start,stamp,text,visible,demo})=>
-        <section key={start} aria-current={page===n}>
+      {shown.map(({n,start,stamp,text,visible,demo,endPage,note})=>
+        <section key={start} aria-current={includesPage({n,endPage})}>
           <div className="speech-time">
             {(nearby||full) && <button onClick={()=>select(n)}>Slide {n} →</button>}
             <strong>{stamp}</strong>
           </div>
-          {!visible && <small>{demo ? "Live demo · Related backup slide" : "Estimated from speech and slide order"}</small>}
+          {!visible && <small>{note || (endPage ? "Slides "+n+"–"+endPage+" · Shared explanation" : demo ? "Live demo · Related backup slide" : "Estimated from speech and slide order")}</small>}
           <p>{highlight(text,query)}</p>
         </section>)}
     </div>

@@ -110,20 +110,28 @@ function PdfCanvas({id, page}) {
     if (!doc) return;
     let closed = false, render;
     const target = canvas.current;
-    target.hidden = true;
+    // Keep the displayed canvas in the layout until the replacement is complete.
+    const buffer = document.createElement("canvas");
     doc.getPage(page).then(async sheet => {
       if (closed) return;
       report("Rendering page…");
       const viewport = sheet.getViewport({ scale: 1900 / sheet.getViewport({scale:1}).width });
-      target.width = viewport.width;
-      target.height = viewport.height;
-      render = sheet.render({canvasContext:target.getContext("2d"), viewport});
+      buffer.width = viewport.width;
+      buffer.height = viewport.height;
+      render = sheet.render({canvasContext:buffer.getContext("2d"), viewport});
       await render.promise;
-      if (!closed) { target.hidden = false; report(""); }
+      if (closed) return;
+      target.width = buffer.width;
+      target.height = buffer.height;
+      target.getContext("2d").drawImage(buffer, 0, 0);
+      report("");
     }).catch(() => { if (!closed) report("Page unavailable. Open the original PDF above."); });
     return () => { closed = true; render?.cancel(); };
   }, [doc, page]);
-  return <>{status && <p role="status">{status}</p>}<canvas aria-label={"PDF page " + page} ref={canvas}/></>;
+  return <div className="pdf-frame">
+    {status && <span role="status">{status}</span>}
+    <canvas aria-label={"PDF page " + page} ref={canvas}/>
+  </div>;
 }
 
 function LecturePage({id, page, deck}) {
@@ -225,9 +233,7 @@ function DocumentReader({id, start}) {
   const [wide, setWide] = useState(false);
   const [zoom, setZoom] = useState(100);
   const warning = useRef(null);
-  const pane = useRef(null);
   useEffect(() => {
-    pane.current.scrollTop = 0;
     try { localStorage.setItem(pageKey(id), String(page)); }
     catch { warning.current.hidden = false; }
     function arrow(e) {
@@ -268,7 +274,7 @@ function DocumentReader({id, start}) {
     </div>
     <p ref={warning} hidden role="alert">Browser storage is disabled. Your page won’t be saved.</p>
     <div className={transcriptId ? "lecture-layout" : undefined} data-wide={wide} data-zoomed={zoom > 100}>
-    <div ref={pane} id="lecture-slide" className="slide-pane" tabIndex={0}>
+    <div id="lecture-slide" className="slide-pane" tabIndex={0}>
       <div style={{width:zoom+"%",margin:"auto"}}>
         {(transcriptId || deck.course === 3) ? <LecturePage key={page} id={id} deck={deck} page={page}/> :
           offline ? <img src={image(id+"."+page)} alt={deck.name+" page "+page}/> : <PdfCanvas id={id} page={page}/>}
